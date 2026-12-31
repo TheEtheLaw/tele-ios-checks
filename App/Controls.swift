@@ -37,6 +37,9 @@ struct RemoteKey<S: Shape, Label: View>: View {
     }
 
     private func down() {
+        #if DEBUG
+        NSLog("TELE key %@ down", name)
+        #endif
         Feel.press()
         held = false
         if hold == .repeats { press(code, .short) }
@@ -52,6 +55,9 @@ struct RemoteKey<S: Shape, Label: View>: View {
 
     /// The finger lifted (not called when iOS takes the touch away).
     private func lifted(_ g: DragGesture.Value) {
+        #if DEBUG
+        NSLog("TELE key %@ lifted at %.0f %.0f", name, g.location.x, g.location.y)
+        #endif
         let off = max(abs(g.translation.width), abs(g.translation.height)) > 60
         if !held, !off, hold != .repeats { press(code, .short) }
     }

@@ -74,6 +74,38 @@ final class ScreensTests: XCTestCase {
         XCTFail("no play key")
     }
 
+    /// For finding out: what each touch does.
+    func testTouch() async throws {
+        app.launch()
+        see(app.staticTexts["Pick your TV"])
+        app.buttons["No TV here? Try the demo"].tap()
+        see(app.staticTexts["Type the code on your TV"])
+        type("482913")
+        see(app.staticTexts["One more code"])
+        type("7C41E9")
+        see(tv)
+        func note(_ s: String) {
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+            print("TOUCH \(s): \(title.label) | \(line.label) | \(tv.value ?? "")")
+        }
+        for n in ["Pause", "Back", "Right", "OK", "Volume up", "Mute", "Home", "Type", "track"] {
+            let e = app.descendants(matching: .any)[n].firstMatch
+            print("TOUCH frame of \(n): \(e.exists ? "\(e.frame) \(e.elementType.rawValue) hittable \(e.isHittable)" : "none")")
+        }
+        note("start")
+        press("Back"); note("Back")
+        picture("t1")
+        press("Right"); note("Right")
+        press("Volume up"); note("Volume up")
+        pressPlay(); note("Play")
+        press("Back", 0.5); note("Back held")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.615)).tap(); note("the middle of the ring")
+        tab("Browse"); note("Browse")
+        tab("Remote"); note("Remote")
+        press("Back"); note("Back")
+        picture("t2")
+    }
+
     // MARK: - The demo TV
 
     func testDemo() async throws {

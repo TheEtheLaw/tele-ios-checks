@@ -141,9 +141,9 @@ struct Drawn: Shape {
 
 /// Tele's icons: lines two units wide with round ends on a 24-unit grid, and a few filled ones (what plays).
 struct Glyph: View {
-    static let up = "up", down = "down", left = "left", right = "right", back = "back", home = "home", menu = "menu", power = "power", keyboard = "keyboard"
-    static let search = "search", check = "check", plus = "plus", minus = "minus", x = "x", tv = "tv", remote = "remote", grid = "grid"
-    static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert"
+    nonisolated static let up = "up", down = "down", left = "left", right = "right", back = "back", home = "home", menu = "menu", power = "power", keyboard = "keyboard"
+    nonisolated static let search = "search", check = "check", plus = "plus", minus = "minus", x = "x", tv = "tv", remote = "remote", grid = "grid"
+    nonisolated static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert"
 
     private let name: String
     private let size, line: CGFloat

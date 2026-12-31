@@ -1,2 +1,1 @@
-iPhone 17 Pro
-iPhone 17 Pro dark|HomeRemoteUITests/ScreensTests/testDemo
+iPhone 17 Pro|HomeRemoteUITests/ScreensTests/testTouch

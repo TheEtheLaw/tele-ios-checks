@@ -83,7 +83,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            pages.ignoresSafeArea()
+            if !home.tvs.isEmpty { pages.ignoresSafeArea().transition(.opacity) }
             if home.picking {
                 FindView().ignoresSafeArea().transition(.opacity).zIndex(1)
             }
