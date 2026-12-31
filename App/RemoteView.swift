@@ -60,7 +60,7 @@ struct RemoteView: View {
                 }
                 .padding(.horizontal, 18).padding(.bottom, home.foot + 12)
                 .frame(width: z.column)
-                corners.padding(.horizontal, 18).padding(.top, home.edges.top + (home.edges.top > 50 ? 6 : 10)).frame(width: z.column)
+                corners(room: g.size.height > 720).padding(.horizontal, 18).padding(.top, home.edges.top + (home.edges.top > 50 ? 6 : 10)).frame(width: z.column)
             }
             .frame(width: g.size.width, height: g.size.height, alignment: .top)
             .animation(.easeOut(duration: 0.2), value: remote.state)
@@ -111,7 +111,8 @@ struct RemoteView: View {
 
     // MARK: - The corners
 
-    private var corners: some View {
+    /// `room`: there's some under them (on a short iPhone the film's name is right there).
+    private func corners(room: Bool) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
                 Button {
@@ -141,7 +142,7 @@ struct RemoteView: View {
                         .overlay(Circle().strokeBorder(Look.chipEdge, lineWidth: asleep ? 0 : 1).allowsHitTesting(false))
                 }
             }
-            if let new = home.others.first(where: { !home.seen.contains($0.id) }) { // one he hasn't seen on the TVs' page
+            if room, let new = home.others.first(where: { !home.seen.contains($0.id) }) { // one he hasn't seen on the TVs' page
                 Button("Pair \(new.name)") { home.pair(new) }.buttonStyle(Pill(height: 38))
             }
         }

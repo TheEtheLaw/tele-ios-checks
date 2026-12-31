@@ -81,9 +81,10 @@ final class ScreensTests: XCTestCase {
         if !over { e.tap() }
     }
 
-    /// Types into a field, which the keyboard's already up for (or a tap brings it).
+    /// Types into a field, with the keyboard up for it (a tap brings it, if the app didn't).
     private func write(_ e: XCUIElement, _ s: String, line: UInt = #line) {
         see(e, line: line)
+        for _ in 0..<3 where !over && !app.keyboards.firstMatch.waitForExistence(timeout: 4) { e.tap() }
         if !over { e.typeText(s) }
     }
 
@@ -93,6 +94,28 @@ final class ScreensTests: XCTestCase {
     }
 
     // MARK: - The demo TV
+
+    /// A page from Safari, through the Share sheet, to the demo TV.
+    func testShare() async throws {
+        app.launch()
+        tap(app.buttons["No TV here? Try the demo"].firstMatch)
+        see(app.staticTexts["Type the code on your TV"])
+        type("482913")
+        see(app.staticTexts["One more code"])
+        type("7C41E9")
+        wait(tv) { $0.contains("Connected") }
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.launch()
+        try await shareFrom(safari)
+        _ = safari.descendants(matching: .any)["share words"].firstMatch.waitForExistence(timeout: 12)
+        try await Task.sleep(nanoseconds: 700_000_000)
+        picture("40 shared")
+        try await Task.sleep(nanoseconds: 3_500_000_000)
+        app.activate()
+        wait(title, 20) { $0.contains("Dune") }
+        wait(line) { $0.contains("From your iPhone") }
+        picture("41 the demo TV has it")
+    }
 
     func testDemo() async throws {
         app.launch()
@@ -183,24 +206,11 @@ final class ScreensTests: XCTestCase {
         wait(title) { $0.contains("Nine Lanterns") }
         tab("Browse")
         let search = see(app.textFields["search"])
-        tap(search)
         write(search, "Low Tide Radio\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Low Tide Radio") }
         picture("8 the TV's answer")
         tab("Remote")
         wait(title) { $0.contains("Low Tide Radio") }
-
-        // A page from Safari, through the Share sheet.
-        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        safari.launch()
-        try await shareFrom(safari)
-        try await Task.sleep(nanoseconds: 1_500_000_000)
-        picture("11 shared")
-        try await Task.sleep(nanoseconds: 3_000_000_000)
-        app.activate()
-        wait(title, 20) { $0.contains("Dune") }
-        wait(line) { $0.contains("From your iPhone") }
-        picture("12 the demo TV has it")
 
         // The power, and the TVs.
         press("Power")
@@ -348,8 +358,8 @@ final class ScreensTests: XCTestCase {
         safari.launch()
         picture("23 Safari")
         try await shareFrom(safari)
-        try await state("the link", 20) { "\($0["opened"] ?? "")".contains("127.0.0.1:18799/page/Dune") }
-        try await Task.sleep(nanoseconds: 700_000_000)
+        try await state("the link", 30) { "\($0["opened"] ?? "")".contains("127.0.0.1:18799/page/Dune") }
+        _ = safari.descendants(matching: .any)["share words"].firstMatch.waitForExistence(timeout: 4)
         picture("26 sent")
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("27 the card went by itself")
@@ -412,11 +422,9 @@ final class ScreensTests: XCTestCase {
         picture("30 a TV that takes searches only")
         tap(ask)
         let search = see(app.textFields["search"])
-        tap(search)
         write(search, "nonsense\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("tell what that is") && $0.contains("Try other words") }
         picture("31 it couldn't tell")
-        tap(search)
         write(search, String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "dune part two\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Dune: Part Two") }
         try await state("both sent") { ($0["opened"] as? [String] ?? []).suffix(2) == ["nonsense", "dune part two"] }

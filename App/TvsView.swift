@@ -22,7 +22,7 @@ struct TvsView: View {
                             Feel.press()
                             home.pair(f)
                         } label: {
-                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20) { roof(.warm, false) }
+                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20) { roof(.warm, false, big: false) }
                                 .overlay(alignment: .topTrailing) { Mark(icon: Glyph.plus) }
                                 .frame(height: 148)
                         }
@@ -57,7 +57,7 @@ struct TvsView: View {
                 if now.on, let art = now.art, !away {
                     TvPicture(tv: t, number: art, sign: now.sign)
                 } else {
-                    roof(away || now.asleep ? .night : t.sendOnly ? .warm : Sky.now(scheme) == .night ? .evening : .now(scheme), away || now.asleep)
+                    roof(away || now.asleep ? .night : t.sendOnly ? .warm : Sky.now(scheme) == .night ? .evening : .now(scheme), away || now.asleep, big: big)
                 }
             }
             .overlay(alignment: .topTrailing) {
@@ -70,8 +70,8 @@ struct TvsView: View {
         .accessibilityAddTraits(big && !editing ? .isSelected : [])
     }
 
-    private func roof(_ sky: Sky, _ asleep: Bool) -> some View {
-        Rooftop(sky: sky, asleep: asleep, across: 0.62, ridge: 0.62, size: 0.115 * 336 / 148)
+    private func roof(_ sky: Sky, _ asleep: Bool, big: Bool) -> some View {
+        Rooftop(sky: sky, asleep: asleep, across: big ? 0.62 : 0.5, ridge: 0.62, size: 0.115 * 336 / 148)
     }
 
     private func words(_ t: Tv, _ now: Now, _ away: Bool) -> String {
