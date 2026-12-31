@@ -27,11 +27,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
-        #if DEBUG
-        let w = TracingWindow(windowScene: scene)
-        #else
         let w = UIWindow(windowScene: scene)
-        #endif
         w.rootViewController = Screen(home)
         w.backgroundColor = UIColor(Look.ground)
         w.tintColor = UIColor(Look.lake)
@@ -44,19 +40,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneWillResignActive(_ s: UIScene) { home.phase(.inactive) }
     func sceneDidEnterBackground(_ s: UIScene) { home.phase(.background) }
 }
-
-#if DEBUG
-/// For finding out where a touch went.
-private final class TracingWindow: UIWindow {
-    override func sendEvent(_ e: UIEvent) {
-        for t in e.allTouches ?? [] where t.phase == .began || t.phase == .ended || t.phase == .cancelled {
-            let p = t.location(in: self), kinds = (t.gestureRecognizers ?? []).map { "\(type(of: $0)):\($0.state.rawValue)" }.joined(separator: " ")
-            NSLog("TELE touch %ld at %.0f %.0f on %@ [%@]", t.phase.rawValue, p.x, p.y, t.view.map { "\(type(of: $0)) \($0.frame)" } ?? "nothing", kinds)
-        }
-        super.sendEvent(e)
-    }
-}
-#endif
 
 /// The app's one screen: it knows the edges the iPhone keeps for itself, and whether the clock over it is dark or light.
 private final class Screen: UIHostingController<AnyView> {

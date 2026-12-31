@@ -47,9 +47,7 @@ while IFS='|' read -r PHONE TESTS; do
     echo "== $PHONE" | tee -a out/tests.txt
     grep -E "Test Case .*(passed|failed)|error: |Executed |TEST FAILED|crashed" "out/test-$N.log" | sed "s#$PWD/##" | head -80 | tee -a out/tests.txt
     xcrun simctl spawn "$SIM" log show --last 20m --style compact --predicate 'process CONTAINS "HomeRemote" AND subsystem != "com.apple.dt.xctest"' 2>/dev/null \
-        | grep -vE 'CoreAnimation|RunningBoard|BackBoard|TextInput|com.apple.dt.xctest' > "build/phone.all" || true
-    grep 'TELE' build/phone.all > "out/tele-$N.log" || true
-    tail -400 build/phone.all > "out/phone-$N.log" || true
+        | grep -vE 'CoreAnimation|RunningBoard|BackBoard|TextInput|com.apple.dt.xctest' | tail -400 > "out/phone-$N.log" || true
     mkdir -p "out/pictures-$N"
     xcrun xcresulttool export attachments --path "out/$N.xcresult" --output-path "out/pictures-$N" > /dev/null 2>&1 || true
     xcrun simctl shutdown "$SIM"

@@ -5,6 +5,8 @@ import XCTest
 @MainActor
 final class ScreensTests: XCTestCase {
     private var app: XCUIApplication!
+    /// Something wasn't as it should be: the rest is let go of quickly.
+    private var over = false
 
     override func setUp() async throws {
         continueAfterFailure = false
@@ -25,20 +27,24 @@ final class ScreensTests: XCTestCase {
         add(a)
     }
 
-    @discardableResult private func see(_ e: XCUIElement, _ seconds: Double = 8) -> XCUIElement {
-        if !e.waitForExistence(timeout: seconds) {
-            picture("missing")
-            XCTFail("\(e)")
-        }
+    @discardableResult private func see(_ e: XCUIElement, _ seconds: Double = 8, line: UInt = #line) -> XCUIElement {
+        if !over, !e.exists, !e.waitForExistence(timeout: seconds) { fail("\(e) isn't there", line) }
         return e
     }
 
-    private func type(_ code: String) { for c in code { app.buttons[String(c)].firstMatch.tap() } }
+    private func fail(_ s: String, _ line: UInt) {
+        picture("99 not as wanted, line \(line)")
+        over = true
+        XCTFail(s, line: line)
+    }
+
+    private func type(_ code: String) { for c in code where !over { app.buttons[String(c)].firstMatch.tap() } }
 
     private var tv: XCUIElement { app.buttons["tv"].firstMatch }
 
     /// Waits until an element's value and label are as wanted.
-    private func wait(_ e: XCUIElement, _ seconds: Double = 8, _ ok: (String) -> Bool) {
+    private func wait(_ e: XCUIElement, _ seconds: Double = 8, line: UInt = #line, _ ok: (String) -> Bool) {
+        if over { return }
         let end = Date().addingTimeInterval(seconds)
         var said = "it isn't there"
         repeat {
@@ -46,19 +52,21 @@ final class ScreensTests: XCTestCase {
             if ok(said) { return }
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         } while Date() < end
-        picture("not as wanted")
-        XCTFail("\(e): \(said)")
+        fail("\(e): \(said)", line)
     }
 
-    private func gone(_ e: XCUIElement, _ seconds: Double = 8) {
+    private func gone(_ e: XCUIElement, _ seconds: Double = 8, line: UInt = #line) {
+        if over { return }
         let end = Date().addingTimeInterval(seconds)
         while e.exists, Date() < end { RunLoop.current.run(until: Date().addingTimeInterval(0.2)) }
-        XCTAssertFalse(e.exists, "\(e) is still there")
+        if e.exists { fail("\(e) is still there", line) }
     }
 
     /// A press on a key, where it's drawn (an arrow is a part of the ring).
-    private func press(_ key: String, _ seconds: Double = 0) {
-        let k = see(app.buttons[key].firstMatch).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+    private func press(_ key: String, _ seconds: Double = 0, line: UInt = #line) {
+        let b = see(app.buttons[key].firstMatch, line: line)
+        if over { return }
+        let k = b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         if seconds > 0 { k.press(forDuration: seconds) } else { k.tap() }
     }
 
@@ -66,53 +74,22 @@ final class ScreensTests: XCTestCase {
     private var title: XCUIElement { app.staticTexts["title"].firstMatch }
     private var line: XCUIElement { app.staticTexts["line"].firstMatch }
 
-    private func tab(_ name: String) { see(app.buttons[name].firstMatch).tap() }
+    private func tab(_ name: String, line: UInt = #line) { tap(app.buttons[name].firstMatch, line: line) }
+
+    private func tap(_ e: XCUIElement, _ seconds: Double = 8, line: UInt = #line) {
+        see(e, seconds, line: line)
+        if !over { e.tap() }
+    }
+
+    /// Types into a field, which the keyboard's already up for (or a tap brings it).
+    private func write(_ e: XCUIElement, _ s: String, line: UInt = #line) {
+        see(e, line: line)
+        if !over { e.typeText(s) }
+    }
 
     /// Play or pause, whatever it says it does now.
     private func pressPlay() {
-        for n in ["Pause", "Play", "Play or pause"] where app.buttons[n].firstMatch.exists { return press(n) }
-        XCTFail("no play key")
-    }
-
-    /// For finding out: what each touch does.
-    func testTouch() async throws {
-        app.launch()
-        see(app.staticTexts["Pick your TV"])
-        app.buttons["No TV here? Try the demo"].tap()
-        see(app.staticTexts["Type the code on your TV"])
-        type("482913")
-        see(app.staticTexts["One more code"])
-        type("7C41E9")
-        see(tv)
-        func note(_ s: String) {
-            RunLoop.current.run(until: Date().addingTimeInterval(1))
-            print("TOUCH \(s): \(title.exists ? title.label : "-") | \(line.exists ? line.label : "-") | \(tv.exists ? "\(tv.value ?? "")" : "-")")
-        }
-        func frames(_ names: [String]) {
-            for n in names {
-                let e = app.descendants(matching: .any)[n].firstMatch
-                print("TOUCH frame of \(n): \(e.exists ? "\(e.frame) \(e.elementType.rawValue) hittable \(e.isHittable)" : "none")")
-            }
-        }
-        frames(["Pause", "Back", "Right", "OK", "Volume up", "Mute", "Home", "Type", "track", "Browse", "Remote"])
-        note("start")
-        press("Back"); note("Back")
-        press("Right"); note("Right")
-        press("Volume up"); note("Volume up")
-        tab("Browse"); note("Browse")
-        frames(["Remote", "Browse", "TVs", "search", "Nine Lanterns"])
-        tab("Remote"); note("Remote")
-        if !title.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.917)).tap(); note("Remote by its place") }
-        picture("t1")
-        if !title.exists { app.buttons["Nine Lanterns"].firstMatch.tap(); note("Nine Lanterns") }
-        press("Volume up"); note("Volume up")
-        tab("TVs"); note("TVs")
-        app.buttons["Add a TV"].firstMatch.tap(); note("Add a TV")
-        app.buttons["Close"].firstMatch.tap(); note("Close")
-        tab("Remote"); note("Remote")
-        press("Volume up"); note("Volume up")
-        press("Home"); note("Home")
-        picture("t2")
+        for n in ["Pause", "Play", "Play or pause"] where !over && app.buttons[n].firstMatch.exists { return press(n) }
     }
 
     // MARK: - The demo TV
@@ -122,7 +99,7 @@ final class ScreensTests: XCTestCase {
         see(app.staticTexts["Pick your TV"])
         try await Task.sleep(nanoseconds: 700_000_000)
         picture("1 first screen")
-        app.buttons["No TV here? Try the demo"].tap()
+        tap(app.buttons["No TV here? Try the demo"].firstMatch)
         see(app.staticTexts["Type the code on your TV"])
         type("111111")
         wait(app.staticTexts["pairing line"]) { $0.contains("not the code") }
@@ -153,10 +130,10 @@ final class ScreensTests: XCTestCase {
         wait(tv) { !$0.contains("volume 36%") && !$0.contains("volume 37%") }
         // The volume's bar and the film's line, dragged.
         let bar = see(app.buttons["Mute"].firstMatch)
-        bar.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+        if !over { bar.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))) }
         wait(tv) { $0.range(of: "volume (6|7|8)[0-9]%", options: .regularExpression) != nil }
         let track = see(app.descendants(matching: .any)["track"].firstMatch)
-        track.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap()
+        if !over { track.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap() }
         wait(track) { $0.contains("20%") }
         picture("5 playing")
         press("Home")
@@ -171,11 +148,10 @@ final class ScreensTests: XCTestCase {
         // Typing on the TV.
         press("Type")
         let field = see(app.textFields["typing"])
-        field.typeText("orch")
+        write(field, "orch")
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("6 typing")
-        field.typeText(XCUIKeyboardKey.delete.rawValue + XCUIKeyboardKey.delete.rawValue + XCUIKeyboardKey.delete.rawValue)
-        field.typeText("rbit\n")
+        write(field, String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3) + "rbit\n")
         gone(field)
         wait(title) { $0.contains("Orbit Street") }
 
@@ -187,7 +163,7 @@ final class ScreensTests: XCTestCase {
         wait(title) { $0.contains("Search") }
         press("OK")
         see(app.textFields["typing"])
-        app.buttons["Close"].firstMatch.tap()
+        tap(app.buttons["Close"].firstMatch)
         gone(app.textFields["typing"])
 
         // What to watch.
@@ -196,12 +172,12 @@ final class ScreensTests: XCTestCase {
         see(app.buttons["Nine Lanterns"].firstMatch)
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("7 browse")
-        app.buttons["Nine Lanterns"].firstMatch.tap()
+        tap(app.buttons["Nine Lanterns"].firstMatch)
         wait(title) { $0.contains("Nine Lanterns") }
         tab("Browse")
         let search = see(app.textFields["search"])
-        search.tap()
-        search.typeText("Low Tide Radio\n")
+        tap(search)
+        write(search, "Low Tide Radio\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Low Tide Radio") }
         picture("8 the TV's answer")
         tab("Remote")
@@ -226,16 +202,26 @@ final class ScreensTests: XCTestCase {
         picture("9 asleep")
         press("Power")
         wait(tv) { $0.contains("Connected") }
-        tv.tap()
+        tap(tv)
         see(app.staticTexts["Your TV"])
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("10 TVs")
-        app.buttons["Edit"].firstMatch.tap()
-        see(app.buttons["Forget Demo TV"].firstMatch).tap()
+        // The TVs on this Wi-Fi over it, and back: the keys still work after that.
+        tap(app.buttons["Add a TV"].firstMatch)
+        see(app.buttons["Add a TV by its address"].firstMatch)
+        try await Task.sleep(nanoseconds: 500_000_000)
+        picture("10a add a TV")
+        tap(app.buttons["Close"].firstMatch)
+        tab("Remote")
+        press("Home")
+        wait(line) { $0.contains("Nothing’s playing") }
+        tab("TVs")
+        tap(app.buttons["Edit"].firstMatch)
+        tap(app.buttons["Forget Demo TV"].firstMatch)
         see(app.staticTexts["Forget Demo TV?"])
         try await Task.sleep(nanoseconds: 400_000_000)
         picture("10b forget it")
-        app.buttons["Forget"].firstMatch.tap()
+        tap(app.buttons["Forget"].firstMatch)
         see(app.staticTexts["Pick your TV"])
     }
 
@@ -256,12 +242,12 @@ final class ScreensTests: XCTestCase {
         }
     }
 
-    private func state(_ what: String, _ seconds: Double = 8, _ ok: ([String: Any]) -> Bool) async throws {
+    private func state(_ what: String, _ seconds: Double = 8, line: UInt = #line, _ ok: ([String: Any]) -> Bool) async throws {
         let end = Date().addingTimeInterval(seconds)
-        while true {
+        while !over {
             let s = try await standIn("/state")
             if ok(s) { return }
-            if Date() > end { return XCTFail("\(what): \(s)") }
+            if Date() > end { return fail("\(what): \(s)", line) }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
     }
@@ -274,13 +260,13 @@ final class ScreensTests: XCTestCase {
         if pair.waitForExistence(timeout: 12) {
             try await Task.sleep(nanoseconds: 500_000_000)
             picture("20 found")
-            pair.tap()
+            tap(pair)
         } else {
             XCTContext.runActivity(named: "Not found by itself: by its address") { _ in }
-            see(app.buttons["Add a TV by its address"].firstMatch).tap()
-            see(app.textFields["address"]).typeText("127.0.0.1:18791")
+            tap(app.buttons["Add a TV by its address"].firstMatch)
+            write(app.textFields["address"], "127.0.0.1:18791")
             picture("20 by its address")
-            app.buttons["Next"].firstMatch.tap()
+            tap(app.buttons["Next"].firstMatch)
         }
         wait(app.staticTexts["pairing line"], 15) { $0.contains("Living Room is showing six numbers") }
         try await state("a code") { ($0["code"] as? String)?.count == 6 }
@@ -316,7 +302,7 @@ final class ScreensTests: XCTestCase {
         // The film, moved to its middle.
         try await standIn("/do?what=play&film=0&at=1500000")
         let track = see(app.descendants(matching: .any)["track"].firstMatch, 10)
-        track.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        if !over { track.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         try await state("moved") { ($0["at"] as? NSNumber)?.int64Value ?? 0 > 2_400_000 }
 
         // What it has to watch, with the TV's own pictures; one opened there.
@@ -324,17 +310,17 @@ final class ScreensTests: XCTestCase {
         see(app.staticTexts["Keep watching"], 15)
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("21b browse")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'min left'")).element(boundBy: 1).tap()
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'min left'")).element(boundBy: 1))
         wait(title, 12) { $0.contains("Low Tide Radio") }
         try await state("opened from the shelf") { "\($0["opened"] ?? "")".contains("cw:tt0000001") }
 
         // The TV's text field opens the keyboard here by itself.
         try await standIn("/do?what=typing")
         let field = see(app.textFields["typing"], 10)
-        field.typeText("Dune")
+        write(field, "Dune")
         try await state("typing") { ($0["field"] as? String ?? "").hasSuffix("Dune") }
         picture("22 typing")
-        app.buttons["Close"].firstMatch.tap()
+        tap(app.buttons["Close"].firstMatch)
         gone(field)
 
         // The TVs' page.
@@ -369,11 +355,11 @@ final class ScreensTests: XCTestCase {
         wait(tv, 15) { $0.contains("Connected") }
 
         // Forgotten here, forgotten there.
-        tv.tap()
-        see(app.buttons["Edit"].firstMatch).tap()
-        see(app.buttons["Forget Living Room"].firstMatch).tap()
+        tap(tv)
+        tap(app.buttons["Edit"].firstMatch)
+        tap(app.buttons["Forget Living Room"].firstMatch)
         see(app.staticTexts["Forget Living Room?"])
-        app.buttons["Forget"].firstMatch.tap()
+        tap(app.buttons["Forget"].firstMatch)
         see(app.staticTexts["Pick your TV"])
         try await state("forgotten there") { ($0["phones"] as? Int ?? 1) == 0 }
     }
@@ -381,6 +367,7 @@ final class ScreensTests: XCTestCase {
     /// Opens a page in Safari and shares it with Tele. In iOS 26's Safari, Share is in the "more" menu, and a tip can
     /// be in front of it the first time.
     private func shareFrom(_ safari: XCUIApplication) async throws {
+        if over { return }
         let bar = safari.textFields["Address"].firstMatch
         see(bar, 20).tap() // the first time, Safari takes a while
         for _ in 0..<3 where !safari.keyboards.firstMatch.waitForExistence(timeout: 4) { bar.tap() }
@@ -416,14 +403,14 @@ final class ScreensTests: XCTestCase {
         let ask = see(app.buttons["Search on it"].firstMatch, 15)
         try await Task.sleep(nanoseconds: 700_000_000)
         picture("30 a TV that takes searches only")
-        ask.tap()
+        tap(ask)
         let search = see(app.textFields["search"])
-        search.tap()
-        search.typeText("nonsense\n")
+        tap(search)
+        write(search, "nonsense\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("tell what that is") && $0.contains("Try other words") }
         picture("31 it couldn't tell")
-        search.tap()
-        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "dune part two\n")
+        tap(search)
+        write(search, String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "dune part two\n")
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Dune: Part Two") }
         try await state("both sent") { ($0["opened"] as? [String] ?? []).suffix(2) == ["nonsense", "dune part two"] }
     }
