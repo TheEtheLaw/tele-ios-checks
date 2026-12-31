@@ -27,7 +27,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
+        #if DEBUG
+        let w = TracingWindow(windowScene: scene)
+        #else
         let w = UIWindow(windowScene: scene)
+        #endif
         w.rootViewController = Screen(home)
         w.backgroundColor = UIColor(Look.ground)
         w.tintColor = UIColor(Look.lake)
@@ -40,6 +44,19 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneWillResignActive(_ s: UIScene) { home.phase(.inactive) }
     func sceneDidEnterBackground(_ s: UIScene) { home.phase(.background) }
 }
+
+#if DEBUG
+/// For finding out where a touch went.
+private final class TracingWindow: UIWindow {
+    override func sendEvent(_ e: UIEvent) {
+        for t in e.allTouches ?? [] where t.phase == .began || t.phase == .ended || t.phase == .cancelled {
+            let p = t.location(in: self), kinds = (t.gestureRecognizers ?? []).map { "\(type(of: $0)):\($0.state.rawValue)" }.joined(separator: " ")
+            NSLog("TELE touch %ld at %.0f %.0f on %@ [%@]", t.phase.rawValue, p.x, p.y, t.view.map { "\(type(of: $0)) \($0.frame)" } ?? "nothing", kinds)
+        }
+        super.sendEvent(e)
+    }
+}
+#endif
 
 /// The app's one screen: it knows the edges the iPhone keeps for itself, and whether the clock over it is dark or light.
 private final class Screen: UIHostingController<AnyView> {
@@ -83,15 +100,16 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            if !home.tvs.isEmpty { pages.ignoresSafeArea().transition(.opacity) }
-            if home.picking {
-                FindView().ignoresSafeArea().transition(.opacity).zIndex(1)
-            }
+            // One at a time, never one over another: what's under a page that scrolls would lose its touches.
             if let p = home.pairing {
-                PairView(pairing: p).ignoresSafeArea().transition(.opacity).zIndex(2)
+                PairView(pairing: p).ignoresSafeArea().transition(.opacity)
+            } else if home.picking {
+                FindView().ignoresSafeArea().transition(.opacity)
+            } else {
+                pages.ignoresSafeArea().transition(.opacity)
             }
-            panel.zIndex(3)
-            toast.zIndex(4)
+            panel
+            toast
         }
         .background(Look.ground.ignoresSafeArea())
         .animation(.easeOut(duration: 0.2), value: home.picking)
@@ -124,7 +142,6 @@ struct RootView: View {
                 .frame(maxWidth: 444).padding(.horizontal, 18).padding(.bottom, home.foot - 60)
         }
         .animation(.easeOut(duration: 0.18), value: home.page)
-        .accessibilityHidden(home.picking || home.pairing != nil)
     }
 
     /// At the foot, over a veil: typing on the TV, an address, a question.

@@ -86,23 +86,32 @@ final class ScreensTests: XCTestCase {
         see(tv)
         func note(_ s: String) {
             RunLoop.current.run(until: Date().addingTimeInterval(1))
-            print("TOUCH \(s): \(title.label) | \(line.label) | \(tv.value ?? "")")
+            print("TOUCH \(s): \(title.exists ? title.label : "-") | \(line.exists ? line.label : "-") | \(tv.exists ? "\(tv.value ?? "")" : "-")")
         }
-        for n in ["Pause", "Back", "Right", "OK", "Volume up", "Mute", "Home", "Type", "track"] {
-            let e = app.descendants(matching: .any)[n].firstMatch
-            print("TOUCH frame of \(n): \(e.exists ? "\(e.frame) \(e.elementType.rawValue) hittable \(e.isHittable)" : "none")")
+        func frames(_ names: [String]) {
+            for n in names {
+                let e = app.descendants(matching: .any)[n].firstMatch
+                print("TOUCH frame of \(n): \(e.exists ? "\(e.frame) \(e.elementType.rawValue) hittable \(e.isHittable)" : "none")")
+            }
         }
+        frames(["Pause", "Back", "Right", "OK", "Volume up", "Mute", "Home", "Type", "track", "Browse", "Remote"])
         note("start")
         press("Back"); note("Back")
-        picture("t1")
         press("Right"); note("Right")
         press("Volume up"); note("Volume up")
-        pressPlay(); note("Play")
-        press("Back", 0.5); note("Back held")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.615)).tap(); note("the middle of the ring")
         tab("Browse"); note("Browse")
+        frames(["Remote", "Browse", "TVs", "search", "Nine Lanterns"])
         tab("Remote"); note("Remote")
-        press("Back"); note("Back")
+        if !title.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.917)).tap(); note("Remote by its place") }
+        picture("t1")
+        if !title.exists { app.buttons["Nine Lanterns"].firstMatch.tap(); note("Nine Lanterns") }
+        press("Volume up"); note("Volume up")
+        tab("TVs"); note("TVs")
+        app.buttons["Add a TV"].firstMatch.tap(); note("Add a TV")
+        app.buttons["Close"].firstMatch.tap(); note("Close")
+        tab("Remote"); note("Remote")
+        press("Volume up"); note("Volume up")
+        press("Home"); note("Home")
         picture("t2")
     }
 

@@ -17,6 +17,8 @@ struct RemoteKey<S: Shape, Label: View>: View {
     let name: String
     var hold = Hold.none
     let shape: S
+    /// VoiceOver finds it by its name here; if not, by a place of its own (`Spoken`), for a key that's drawn as a part of something.
+    var spoken = true
     let press: (Int, Atv.Press) -> Void
     @ViewBuilder let label: (Bool) -> Label
 
@@ -30,10 +32,8 @@ struct RemoteKey<S: Shape, Label: View>: View {
             .gesture(DragGesture(minimumDistance: 0).updating($touched) { _, on, _ in on = true }.onEnded(lifted))
             .onChange(of: touched) { _, now in now ? down() : up() }
             .animation(.easeOut(duration: touched ? 0.05 : 0.2), value: touched)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(name)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction { press(code, .short) }
+            .accessibilityHidden(true)
+            .overlay { if spoken { Spoken(name: name) { press(code, .short) } } }
     }
 
     private func down() {
@@ -125,7 +125,7 @@ private struct CornerKey: View {
     var body: some View {
         GeometryReader { g in
             let u = g.size.height / Face.shape.height, shape = Corner(right: right, low: low), x = right ? g.size.width - 36 : 36, y = low ? g.size.height - 36 : 36
-            RemoteKey(code: 0, name: name, shape: shape, press: { _, how in if how == .short { act() } }) { pressed in
+            RemoteKey(code: 0, name: name, shape: shape, spoken: false, press: { _, how in if how == .short { act() } }) { pressed in
                 ZStack {
                     Corner(right: right, low: low, wider: 1).fill(Look.line)
                     shape.fill(pressed ? Look.on : Look.card)
@@ -133,7 +133,6 @@ private struct CornerKey: View {
                         .position(x: x, y: y)
                 }
             }
-            .accessibilityHidden(true)
             Spoken(name: name) { act() }
                 .frame(width: 56 * u, height: 56 * u)
                 .position(x: x, y: y)
@@ -187,14 +186,13 @@ private struct Ring: View {
 
     private func arrow(_ code: Int, _ icon: String, _ degrees: Double, _ x: CGFloat, _ y: CGFloat) -> some View {
         let quarter = Quarter(middle: .degrees(degrees), hole: 0.45)
-        return RemoteKey(code: code, name: icon, hold: .repeats, shape: quarter, press: press) { pressed in
+        return RemoteKey(code: code, name: icon, hold: .repeats, shape: quarter, spoken: false, press: press) { pressed in
             ZStack {
                 quarter.fill(Look.on).opacity(pressed ? 1 : 0)
                 Glyph(icon, 24, 2.2).foregroundStyle(pressed ? Look.onText : Look.sub).offset(x: x * out, y: y * out)
             }
         }
         .frame(width: size, height: size)
-        .accessibilityHidden(true)
     }
 
     private func spoken(_ code: Int, _ name: String, _ x: CGFloat, _ y: CGFloat) -> some View {
