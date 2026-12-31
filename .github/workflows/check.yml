@@ -1,0 +1,37 @@
+# Builds Tele and tries it on a simulated iPhone, with a stand-in TV (standin/) on the same Mac. The code comes as
+# update.tgz and is unpacked into the repository first. What it found and each screen's picture go to the "results" branch.
+# One upload is one run, so changes are collected first, and ci/what.txt names only the tests that matter. An upload whose
+# message says [skip ci] starts nothing (the Release run unpacks it then).
+name: Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [update.tgz]
+concurrency:
+  group: check
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          test -f update.tgz || exit 0
+          tar xzf update.tgz -C "$RUNNER_TEMP"
+          rm update.tgz
+          rsync -a --delete --exclude .git --exclude .github "$RUNNER_TEMP/ios/" ./
+          git add -A
+          git -c user.name=TheEtheLaw -c user.email=TheEtheLaw@users.noreply.github.com commit -q -m "$(cat ci/message.txt)"
+          git push -q
+      - name: Check
+        run: bash ci/check.sh
+      - name: Results
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: bash ci/results.sh
