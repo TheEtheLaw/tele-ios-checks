@@ -1,24 +1,34 @@
 #!/bin/bash
-# check.sh PHONE [TESTS]: builds the app and its tests, starts the stand-in TV, and runs the tests (none named: all) on a new
-# simulated iPhone of that name ("iPhone 17 Pro dark": with it dark). "archive" for its name builds the app for real iPhones.
+# check.sh PHONE [TESTS [IOS [OLDER]]]: builds the app and its tests, starts the stand-in TV, and runs the tests (none named:
+# all) on a new simulated iPhone of that name ("iPhone 17 Pro dark": with it dark). IOS ("27.2"): with that iOS, by the Xcode
+# of that number. OLDER: the app isn't built here, it's in build/Build/Products as an older Xcode built it ("build" for the
+# phone's name makes that). "archive" for the name builds the app for real iPhones.
 set -o pipefail
 PHONE=$1
 TESTS=$2
+IOS=$3
+OLDER=$4
+[ -n "$IOS" ] && export DEVELOPER_DIR=/Applications/Xcode_$IOS.app/Contents/Developer
 mkdir -p out build
 xcodebuild -version | tee out/xcode.txt
 if [ "$PHONE" = archive ]; then
     bash ci/archive.sh 2>&1 | tee out/archive.txt
     exit
 fi
+build() {
+    xcodebuild build-for-testing -project HomeRemote.xcodeproj -scheme HomeRemote -destination 'generic/platform=iOS Simulator' \
+        -derivedDataPath build ONLY_ACTIVE_ARCH=YES ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO > out/build.log 2>&1
+    BUILT=$?
+    grep -E '(error|warning): ' out/build.log | sed "s#$PWD/##" | sort -u | head -120 | tee out/build.txt
+    [ $BUILT = 0 ] || exit 1
+    echo "Built."
+}
+[ "$PHONE" = build ] && { build; exit; }
 # It takes minutes to start the first time, so it starts now, while the app is built.
-SIM=$(xcrun simctl create "Phone" "${PHONE% dark}") || exit 1
+SIM=$(xcrun simctl create "Phone" "${PHONE% dark}" ${IOS:+"com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"}) || exit 1
 xcrun simctl boot "$SIM"
-xcodebuild build-for-testing -project HomeRemote.xcodeproj -scheme HomeRemote -destination 'generic/platform=iOS Simulator' \
-    -derivedDataPath build ONLY_ACTIVE_ARCH=YES ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO > out/build.log 2>&1
-BUILT=$?
-grep -E '(error|warning): ' out/build.log | sed "s#$PWD/##" | sort -u | head -120 | tee out/build.txt
-[ $BUILT = 0 ] || exit 1
-echo "Built."
+WHAT=(-project HomeRemote.xcodeproj -scheme HomeRemote -derivedDataPath build)
+if [ -n "$OLDER" ]; then WHAT=(-xctestrun "$(ls build/Build/Products/*.xctestrun | head -1)"); else build; fi
 
 nohup standin/run.sh "Living Room" 18791 6467 6466 18799 > out/standin.txt 2>&1 &
 for i in $(seq 60); do curl -s http://127.0.0.1:18799/state > /dev/null && break; sleep 1; done
@@ -26,15 +36,15 @@ ID=$(curl -s http://127.0.0.1:18799/state | python3 -c 'import json,sys; print(j
 nohup dns-sd -R "Living Room" _ethanhome._tcp local 18791 "id=$ID" v=1 > out/bonjour.txt 2>&1 &
 
 xcrun simctl bootstatus "$SIM" -b > /dev/null
-echo "$(date +%T) $PHONE is up" | tee out/tests.txt
+echo "$(date +%T) $PHONE is up${IOS:+, with iOS $IOS}" | tee out/tests.txt
 [ "$PHONE" = "${PHONE% dark}" ] || xcrun simctl ui "$SIM" appearance dark
 xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4 --operatorName "" || true
 # Without iOS's own first-time tips over the keyboard.
 xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
 FILTER=()
 for t in $TESTS; do FILTER+=("-only-testing:$t"); done
-xcodebuild test-without-building -project HomeRemote.xcodeproj -scheme HomeRemote -destination "id=$SIM" \
-    -derivedDataPath build -resultBundlePath out/tests.xcresult ${FILTER[@]+"${FILTER[@]}"} > out/test.log 2>&1
+xcodebuild test-without-building "${WHAT[@]}" -destination "id=$SIM" -resultBundlePath out/tests.xcresult \
+    ${FILTER[@]+"${FILTER[@]}"} > out/test.log 2>&1
 GOOD=$?
 grep -E "Test Case .*(passed|failed)|error: |Executed |TEST FAILED|crashed" out/test.log | sed "s#$PWD/##" | head -80 | tee -a out/tests.txt
 xcrun simctl spawn "$SIM" log show --last 20m --style compact --predicate 'process CONTAINS "HomeRemote" AND subsystem != "com.apple.dt.xctest"' 2>/dev/null \

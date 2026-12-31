@@ -1,1 +1,1 @@
-Tele 1.1: the clock stays readable over a title's page
+On iOS 27.2 too, as Xcode 26 and as Xcode 27 build it
