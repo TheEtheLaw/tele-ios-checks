@@ -284,7 +284,7 @@ final class ScreensTests: XCTestCase {
         tap(app.buttons["Edit"].firstMatch)
         try await Task.sleep(nanoseconds: 400_000_000)
         picture("10c changing them")
-        tap(app.buttons["Change Demo TV"].firstMatch)
+        press("Change Demo TV") // in its middle, not on its cross
         see(app.buttons["Lighthouse"].firstMatch)
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("10d its place on the street")

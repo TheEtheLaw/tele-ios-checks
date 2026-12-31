@@ -255,6 +255,7 @@ final class TalkTests: XCTestCase {
         try await wait("the keys") { $0["keys"] as? [String] == ["19", "23 down", "23 up", "24", "164"] }
         session.key(Key.mute)
         session.key(Key.volumeDown)
+        try await wait("the last keys") { ($0["keys"] as? [String] ?? []).suffix(2) == ["164", "25"] } // before the stand-in is cleared
         // The TV wants typing; what's typed goes as it changes.
         _ = try await Self.control("/do?what=typing&value=Blu&label=Search")
         let asked = await news.wait { $0 == .typing(value: "Blu", label: "Search") }

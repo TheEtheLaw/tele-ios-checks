@@ -46,6 +46,9 @@ struct TitleView: View {
             }
         }
         .scrollIndicators(.hidden)
+        .overlay(alignment: .top) { // scrolled, the clock stays readable
+            Look.ground.opacity(scrolled ? 0.94 : 0).frame(height: home.edges.top).allowsHitTesting(false).animation(.easeOut(duration: 0.18), value: scrolled)
+        }
         .overlay(alignment: .topLeading) {
             RoundButton(icon: Glyph.back, name: "Back", fill: Look.chip, color: Look.chipText) { finding.close() }
                 .padding(.leading, 18).padding(.top, home.edges.top + 12)
