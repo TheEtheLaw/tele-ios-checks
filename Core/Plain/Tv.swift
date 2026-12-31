@@ -1,0 +1,96 @@
+import Foundation
+
+/// A TV this iPhone is paired with.
+struct Tv: Codable, Equatable, Identifiable, Sendable {
+    /// The TV's own id, and its name as it says it.
+    var id, name: String
+    /// Where it was last.
+    var address: Address
+    /// The pair's key: every request to the TV is signed with it.
+    var key: [UInt8]
+    /// When it was used last (the one used last opens first).
+    var used: Date
+    /// Its own remote's fingerprint, once a remote session has worked (nil: not yet).
+    var pin: String?
+    /// It has no remote of Android TV's (a Samsung TV): it takes what's sent to it, not keys.
+    var sendOnly = false
+
+    /// The demo: a TV that's only in the app, for anyone without a TV that runs Tele.
+    static let demoId = String(repeating: "0", count: 32)
+    static func demo() -> Tv { Tv(id: demoId, name: "Demo TV", address: Address(host: "0.0.0.0", port: 0), key: [], used: Date()) }
+    var isDemo: Bool { id == Self.demoId }
+}
+
+/// Something sent to the demo TV.
+struct DemoSent: Codable, Equatable {
+    let name: String
+    let link: Bool
+    let at: Date
+}
+
+/// All that Tele keeps, on this iPhone only: the TVs, and what they know this iPhone by. Deleting the app deletes it.
+struct Kept: Codable, Equatable {
+    /// This iPhone's id on the link.
+    var phone = Wire.newId()
+    /// This iPhone's key and certificate for the TVs' own remotes (made when first needed).
+    var remoteKey: Data?
+    var remoteCertificate: Data?
+    var tvs = [Tv]()
+    /// What was sent to the demo TV last, for its screen.
+    var demo: DemoSent?
+    /// TVs on this Wi-Fi that he has seen offered and hasn't paired (by id): they aren't offered on the remote's page again.
+    var seen: [String]?
+
+    /// The TVs, the one used last first.
+    var inOrder: [Tv] { tvs.sorted { $0.used > $1.used } }
+
+    /// Adds a TV, or takes the place of the one with its id.
+    mutating func put(_ tv: Tv) {
+        if let i = tvs.firstIndex(where: { $0.id == tv.id }) { tvs[i] = tv } else { tvs.append(tv) }
+    }
+
+    /// Changes a TV if it's still kept.
+    mutating func change(_ id: String, _ how: (inout Tv) -> Void) {
+        if let i = tvs.firstIndex(where: { $0.id == id }) { how(&tvs[i]) }
+    }
+
+    mutating func forget(_ id: String) { tvs.removeAll { $0.id == id } }
+}
+
+/// What went wrong, in words for the person holding the iPhone.
+enum Words {
+    static func why(_ e: Error, _ tv: String) -> String {
+        if case LinkError.refused(_, let why) = e {
+            switch why {
+            case "unpaired": return "\(tv) doesn’t know this iPhone anymore. Pair it again."
+            case "busy": return "Another phone is pairing with \(tv) right now. Try again in a few minutes."
+            case "wait": return "Try again in a moment."
+            case "code": return "That’s not the code on \(tv). Try again."
+            case "tries": return "That was three tries. Pair again for a new code."
+            case "no pairing": return "The code ran out. Pair again for a new one."
+            case "time": return "This iPhone’s clock and \(tv)’s are far apart. Check the time on both."
+            case "empty": return "There was nothing to send."
+            case "gone": return "That isn’t on \(tv) anymore."
+            default: return "\(tv) said no (\(why))."
+            }
+        }
+        if case LinkError.notAllowed = e { return "Tele isn’t allowed on your local network. Turn it on in Settings." }
+        return "Couldn’t reach \(tv). Is it on, and is this iPhone on the same Wi-Fi?"
+    }
+
+    /// What the TV made of something sent to it: what it is, and what it did.
+    static func answer(_ d: TvCall.Did, _ tv: String) -> (title: String, line: String, ok: Bool) {
+        if d.ok { return (d.name.isEmpty ? "Sent to \(tv)" : d.name, d.said, true) }
+        return (d.said.isEmpty ? "Couldn’t tell what that is" : d.said, "Try other words, or another link.", false)
+    }
+
+    /// The same for the TV's own remote.
+    static func remote(_ e: Error, _ tv: String) -> String {
+        switch e {
+        case LinkError.notAllowed: return "Local network is off for Tele. Turn it on in Settings."
+        case LinkError.unreachable, LinkError.timedOut: return "Is \(tv) on, and is this iPhone on its Wi-Fi?"
+        case AtvError.notReady, AtvError.quiet: return "\(tv)’s remote isn’t answering. Trying again."
+        default: return "Couldn’t connect to \(tv)’s remote. Trying again."
+        }
+    }
+}

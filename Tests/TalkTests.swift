@@ -1,0 +1,270 @@
+import XCTest
+#if canImport(HomeRemote)
+@testable import HomeRemote
+#else
+@testable import Core
+#endif
+
+/// The app's code talking to the stand-in TV (standin/): the TV app's own end of the phone link, and a pretend Android TV remote.
+final class TalkTests: XCTestCase {
+    private let call = TvCall(dialer: TestNet())
+    private let at = Address(host: TestNet.host, port: TestNet.link)
+
+    /// What the stand-in says about itself, or asks it to do something.
+    static func control(_ path: String) async throws -> [String: Any] {
+        let a = Address(host: TestNet.host, port: TestNet.control)
+        let l = try await TestNet().open(a, seconds: 5)
+        defer { l.close() }
+        l.send(TvCall.request(a, "GET", path, [], nil, 0))
+        var got = [UInt8]()
+        while true {
+            let more = try await l.receive()
+            got += more ?? []
+            if let r = try TvCall.reply(got, over: more == nil) { return try JSONSerialization.jsonObject(with: Data(r.1)) as? [String: Any] ?? [:] }
+            if more == nil { throw LinkError.odd("the stand-in closed the line") }
+        }
+    }
+
+    private func state() async throws -> [String: Any] { try await Self.control("/state") }
+
+    /// Waits until the stand-in's state is as wanted.
+    private func wait(_ what: String, _ seconds: Double = 5, _ ok: ([String: Any]) -> Bool) async throws {
+        let end = Date().addingTimeInterval(seconds)
+        while true {
+            let s = try await state()
+            if ok(s) { return }
+            if Date() > end { return XCTFail("\(what): \(s)") }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+    }
+
+    private func refused(_ what: String, _ work: () async throws -> Void) async {
+        do {
+            try await work()
+            XCTFail("not refused (\(what))")
+        } catch LinkError.refused(_, let why) {
+            XCTAssertEqual(why, what)
+        } catch {
+            XCTFail("\(what): \(error)")
+        }
+    }
+
+    /// Asks for a code; the TV takes one start every 4 s.
+    private func start(_ phone: String) async throws -> TvCall.Hello {
+        for _ in 0..<20 {
+            do {
+                let r = try await call.startPairing(at, phone: phone, phoneName: "A phone")
+                XCTAssertEqual(r.digits, 6)
+                return r.tv
+            } catch LinkError.refused(_, let why) where why == "wait" || why == "busy" { try await Task.sleep(nanoseconds: 500_000_000) }
+        }
+        throw LinkError.timedOut
+    }
+
+    private func paired() async throws -> TvCall.Signer {
+        let phone = Wire.newId(), tv = try await start(phone)
+        let code = try await state()["code"] as? String ?? ""
+        return .init(phone: phone, key: try await call.pair(at, phone: phone, tv: tv.id, code: code))
+    }
+
+    func testPairingAndSending() async throws {
+        _ = try await Self.control("/do?what=clock&ms=0")
+        let phone = Wire.newId(), hello = try await call.hello(at)
+        XCTAssertEqual(hello.name, "Living Room")
+        XCTAssertNil(hello.paired)
+        let tv = try await start(phone)
+        XCTAssertEqual(tv.id, hello.id)
+        let code = try await state()["code"] as? String ?? ""
+        XCTAssertEqual(code.count, 6)
+        // Another iPhone can't cut in, and a wrong code doesn't pair.
+        await refused("busy") { _ = try await self.call.startPairing(self.at, phone: Wire.newId(), phoneName: "x") }
+        await refused("code") { _ = try await self.call.pair(self.at, phone: phone, tv: tv.id, code: code == "111111" ? "222222" : "111111") }
+        let me = TvCall.Signer(phone: phone, key: try await call.pair(at, phone: phone, tv: tv.id, code: code))
+        let again = try await call.hello(at, as: me)
+        XCTAssertEqual(again.paired, true)
+        let stranger = try await call.hello(at, as: .init(phone: Wire.newId(), key: me.key))
+        XCTAssertEqual(stranger.paired, false)
+        // Sending: a film, a video, words, nonsense, nothing.
+        let film = try await call.send(at, as: me, text: "https://www.imdb.com/title/tt15239678/", subject: "Dune: Part Two (2024)")
+        XCTAssertEqual(film, .init(ok: true, name: "Dune: Part Two", said: "Showing it on Living Room"))
+        let words = try await call.send(at, as: me, text: "بلویی 🐶", subject: nil)
+        XCTAssertEqual(words.name, "\u{201C}بلویی 🐶\u{201D}")
+        let odd = try await call.send(at, as: me, text: "nonsense", subject: "")
+        XCTAssertFalse(odd.ok)
+        await refused("empty") { _ = try await self.call.send(self.at, as: me, text: " ", subject: nil) }
+        let opened = try await state()["opened"] as? [String]
+        XCTAssertEqual(opened?.suffix(3), ["https://www.imdb.com/title/tt15239678/ | Dune: Part Two (2024)", "بلویی 🐶", "nonsense"])
+        // The TV's clock ten minutes off: the request goes again on the TV's time.
+        _ = try await Self.control("/do?what=clock&ms=600000")
+        let late = try await call.send(at, as: me, text: "Bluey", subject: nil)
+        XCTAssertTrue(late.ok)
+        _ = try await Self.control("/do?what=clock&ms=0")
+        // The remote open, and typing.
+        try await call.remote(at, as: me, true)
+        try await call.typing(at, as: me, true)
+        try await wait("remote open and typing") { $0["remote"] as? Bool == true && $0["typing"] as? Bool == true }
+        try await call.typing(at, as: me, false)
+        try await call.remote(at, as: me, false)
+        try await call.note(at, as: me, "remote: a check")
+        try await wait("closed, and the note") { s in
+            s["remote"] as? Bool == false && s["typing"] as? Bool == false && (s["log"] as? [String] ?? []).contains { $0.hasSuffix("says: remote: a check") }
+        }
+        // Forgotten: it has to pair again.
+        try await call.forget(at, as: me)
+        await refused("unpaired") { _ = try await self.call.send(self.at, as: me, text: "Bluey", subject: nil) }
+    }
+
+    /// What's on, what there is to pick from, and moving it (the TV app from 4.66 on).
+    func testWhatsOn() async throws {
+        let me = try await paired(), clock: @Sendable () -> Double = { Date().timeIntervalSince1970 }
+        _ = try await Self.control("/do?what=old&on=0")
+        _ = try await Self.control("/do?what=play&film=0&at=2530000")
+        let n = try await call.whatsOn(at, as: me, clock: clock)
+        XCTAssertTrue(n.on && n.hasPlace && n.seek && !n.paused)
+        XCTAssertEqual(n.title, "The Quiet Orchard")
+        XCTAssertEqual(n.words(at: n.at(clock())), "1 h 22 min left")
+        let picture = try await call.art(at, as: me, try XCTUnwrap(n.art), 390, 336)
+        XCTAssertEqual(picture.prefix(3), [0xFF, 0xD8, 0xFF]) // a JPEG
+        await refused("no picture") { _ = try await self.call.art(self.at, as: me, "0123456789abcdef", 390, 336) }
+        let moved = try await call.seek(at, as: me, 3_600_000)
+        XCTAssertTrue(moved)
+        let later = try await call.whatsOn(at, as: me, clock: clock)
+        XCTAssertTrue(later.at >= 3_600_000 && later.at < 3_610_000)
+        let shelf = try await call.shelf(at, as: me)
+        XCTAssertEqual(shelf.rows.map(\.name), ["Keep watching", "Tonight"])
+        XCTAssertEqual(shelf.rows.map(\.items.count), [2, 6])
+        XCTAssertEqual(shelf.rows[0].items[0].done, 34)
+        let did = try await call.go(at, as: me, shelf.rows[1].items[0].id)
+        XCTAssertEqual(did, .init(ok: true, name: "Nine Lanterns", said: "Playing on Living Room"))
+        await refused("gone") { _ = try await self.call.go(self.at, as: me, "t:tt0000099:movie") }
+        // A TV from before that doesn't say, and the app takes it as not known.
+        _ = try await Self.control("/do?what=old&on=1")
+        let old = try? await call.whatsOn(at, as: me, clock: clock)
+        XCTAssertNil(old)
+        _ = try await Self.control("/do?what=old&on=0")
+        try await call.forget(at, as: me)
+    }
+
+    func testTooManyTries() async throws {
+        let phone = Wire.newId(), tv = try await start(phone)
+        let code = try await state()["code"] as? String ?? "", wrong = code == "111111" ? "222222" : "111111"
+        for _ in 0..<3 { await refused("code") { _ = try await self.call.pair(self.at, phone: phone, tv: tv.id, code: wrong) } }
+        await refused("tries") { _ = try await self.call.pair(self.at, phone: phone, tv: tv.id, code: code) }
+        await refused("no pairing") { _ = try await self.call.pair(self.at, phone: phone, tv: tv.id, code: code) }
+    }
+
+    func testNobodyThere() async throws {
+        do {
+            _ = try await call.hello(Address(host: TestNet.host, port: 18790), seconds: 3)
+            XCTFail("answered")
+        } catch { XCTAssertEqual(error as? LinkError, .nobodyHome) }
+    }
+
+    /// What a session said, kept in order.
+    private final class News: @unchecked Sendable {
+        private let lock = NSLock()
+        private var all = [AtvSession.News]()
+        func add(_ n: AtvSession.News) { lock.withLock { all.append(n) } }
+        var said: [AtvSession.News] { lock.withLock { all } }
+
+        func wait(_ seconds: Double = 5, _ ok: (AtvSession.News) -> Bool) async -> Bool {
+            let end = Date().addingTimeInterval(seconds)
+            while Date() < end {
+                if said.contains(where: ok) { return true }
+                try? await Task.sleep(nanoseconds: 30_000_000)
+            }
+            return false
+        }
+    }
+
+    func testRemote() async throws {
+        let me = try TestNet.Me()
+        // Before pairing, the TV just ends the session.
+        do {
+            _ = try await AtvSession.start(try await me.line(TestNet.remote), pin: nil) { _ in }
+            XCTFail("a session before pairing")
+        } catch { XCTAssertEqual(error as? AtvError, .needsPairing) }
+        let p = try await AtvPairing(try await me.line(TestNet.pair), mine: me.key, name: "Tele on iPhone")
+        let s = try await state(), code = s["remoteCode"] as? String ?? ""
+        XCTAssertEqual(code.count, 6)
+        XCTAssertEqual(s["client"] as? String, "Tele on iPhone")
+        let first = UInt8(code.prefix(2), radix: 16)!
+        let typo = try await p.finish(Bits.hex([first &+ 1]) + code.suffix(4))
+        XCTAssertFalse(typo)
+        let short = try await p.finish("12")
+        XCTAssertFalse(short)
+        let right = try await p.finish(code.lowercased())
+        XCTAssertTrue(right)
+        p.close()
+
+        let news = News()
+        let session = try await AtvSession.start(try await me.line(TestNet.remote), pin: nil) { news.add($0) }
+        XCTAssertEqual([session.model, session.maker, session.version], ["Living Room", "Qwerno", "6.3"])
+        XCTAssertEqual(news.said.first, .ready(on: true))
+        let loud = await news.wait { $0 == .volume(level: 35, max: 100, muted: false) }
+        XCTAssertTrue(loud)
+        let front = await news.wait { $0 == .front("com.ethan.home") }
+        XCTAssertTrue(front)
+        _ = try await Self.control("/do?what=clear")
+        session.key(Key.up)
+        session.key(Key.ok, .start)
+        session.key(Key.ok, .end)
+        session.key(Key.volumeUp)
+        session.key(Key.mute)
+        let louder = await news.wait { $0 == .volume(level: 40, max: 100, muted: true) }
+        XCTAssertTrue(louder)
+        try await wait("the keys") { $0["keys"] as? [String] == ["19", "23 down", "23 up", "24", "164"] }
+        session.key(Key.mute)
+        session.key(Key.volumeDown)
+        // The TV wants typing; what's typed goes as it changes.
+        _ = try await Self.control("/do?what=typing&value=Blu&label=Search")
+        let asked = await news.wait { $0 == .typing(value: "Blu", label: "Search") }
+        XCTAssertTrue(asked)
+        _ = try await Self.control("/do?what=clear")
+        var had = ""
+        for t in ["B", "Bl", "Blue", "Bluey", "Blu", "Blu 😀", "Blu سلام"] {
+            session.edit(TypeDiff(from: had, to: t))
+            had = t
+        }
+        try await wait("the typing") { $0["field"] as? String == "Blu سلام" && ($0["keys"] as? [String] ?? []).allSatisfy { $0 == "67" } }
+        // The TV's screen off, and on.
+        _ = try await Self.control("/do?what=screen&to=off")
+        let off = await news.wait { $0 == .ready(on: false) }
+        XCTAssertTrue(off)
+        _ = try await Self.control("/do?what=screen&to=on")
+        // Another TV at its address is turned away; the same one isn't.
+        do {
+            _ = try await AtvSession.start(try await me.line(TestNet.remote), pin: String(repeating: "0", count: 64)) { _ in }
+            XCTFail("another TV's session")
+        } catch { XCTAssertEqual(error as? AtvError, .notSameTv) }
+        // Closed here: nothing's said. Cut by the TV: said.
+        session.close()
+        XCTAssertFalse(session.isOpen)
+        let two = News()
+        let second = try await AtvSession.start(try await me.line(TestNet.remote), pin: session.pin) { two.add($0) }
+        XCTAssertFalse(news.said.contains(.ended))
+        _ = try await Self.control("/do?what=cut")
+        let ended = await two.wait { $0 == .ended }
+        XCTAssertTrue(ended)
+        XCTAssertFalse(second.isOpen)
+        // A TV gone quiet.
+        _ = try await Self.control("/do?what=silent")
+        let three = News()
+        let third = try await AtvSession.start(try await me.line(TestNet.remote), pin: session.pin, quiet: 1.5) { three.add($0) }
+        let gone = await three.wait { $0 == .ended }
+        XCTAssertTrue(gone)
+        XCTAssertFalse(third.isOpen)
+        _ = try await Self.control("/do?what=silent&to=off")
+    }
+
+    func testCertificate() throws {
+        let me = try TestNet.Me()
+        let read = Der.rsaKey(certificate: me.certificate)
+        XCTAssertEqual(read?.key, me.key)
+        XCTAssertEqual(me.key.modulus.count, 256)
+        XCTAssertEqual(me.key.exponent, [1, 0, 1])
+        XCTAssertEqual(AtvSession.pin(me.certificate)?.count, 64)
+        XCTAssertNil(Der.rsaKey(certificate: Array(me.certificate.dropLast(5))).map { _ in 1 })
+        XCTAssertNil(Der.rsaKey(certificate: [1, 2, 3]).map { _ in 1 })
+    }
+}

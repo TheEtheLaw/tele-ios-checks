@@ -1,0 +1,284 @@
+package com.ethan.homeremote;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.math.BigInteger;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.security.KeyStore;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.security.cert.Certificate;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.security.interfaces.RSAPublicKey;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLServerSocket;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
+
+/**
+ * A pretend Android TV remote service, as the Android Home Remote's own tests have it: pairing with a code over TLS with
+ * client certificates, then sessions that keep the keys pressed and what's been typed, a text field that asks for typing,
+ * the volume and the screen. A remote it doesn't know is turned away the way Android TV does it: the session just ends.
+ */
+public final class StandInRemote {
+    /** The TV's side hears each key pressed (or held). */
+    public static volatile java.util.function.IntConsumer onKey;
+    private final String name;
+    private final boolean plain;
+    private AtvCert id;
+    private final Set<String> paired = ConcurrentHashMap.newKeySet();
+    private final List<String> keys = new ArrayList<>();
+    private volatile String code = "", field = "", label = "", client = "";
+    private volatile boolean on = true, muted, wantsTyping, silent;
+    private volatile int volume = 35, fieldCounter = 9;
+    private volatile OutputStream session;
+    private volatile Socket sessionSocket;
+    private final List<ServerSocket> open = new ArrayList<>();
+
+    public StandInRemote(String name, int pairPort, int remotePort, boolean plain) throws Exception {
+        this.name = name;
+        this.plain = plain;
+        id = AtvCert.make("atvremote-tv");
+        ServerSocket pair = listen(pairPort), remote = listen(remotePort);
+        open.add(pair);
+        open.add(remote);
+        run("pair", () -> {
+            while (true) pairing(pair.accept());
+        });
+        run("remote", () -> {
+            while (true) {
+                Socket s = remote.accept();
+                run("session", () -> session(s));
+            }
+        });
+    }
+
+    private interface Job {
+        void run() throws Exception;
+    }
+
+    private static void run(String what, Job j) {
+        Thread t = new Thread(() -> {
+            try {
+                j.run();
+            } catch (Exception e) {
+                System.out.println("stand-in remote, " + what + ": " + e);
+            }
+        }, what);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private ServerSocket listen(int port) throws Exception {
+        if (plain) return new ServerSocket(port);
+        KeyStore ks = KeyStore.getInstance("PKCS12");
+        ks.load(null, null);
+        ks.setKeyEntry("tv", id.key, "pw".toCharArray(), new Certificate[]{id.cert});
+        KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+        kmf.init(ks, "pw".toCharArray());
+        TrustManager anyone = new X509TrustManager() {
+            public void checkClientTrusted(X509Certificate[] c, String a) { }
+            public void checkServerTrusted(X509Certificate[] c, String a) { }
+            public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
+        };
+        SSLContext ctx = SSLContext.getInstance("TLS");
+        ctx.init(kmf.getKeyManagers(), new TrustManager[]{anyone}, new SecureRandom());
+        SSLServerSocket s = (SSLServerSocket) ctx.getServerSocketFactory().createServerSocket(port);
+        s.setNeedClientAuth(true);
+        return s;
+    }
+
+    /** Who's calling: over TLS its certificate; without it (Linux), both sides say their certificates first. */
+    private X509Certificate caller(Socket s) throws Exception {
+        if (!plain) {
+            ((SSLSocket) s).startHandshake();
+            return (X509Certificate) ((SSLSocket) s).getSession().getPeerCertificates()[0];
+        }
+        DataInputStream in = new DataInputStream(s.getInputStream());
+        byte[] b = new byte[in.readInt()];
+        in.readFully(b);
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+        byte[] mine = id.cert.getEncoded();
+        out.writeInt(mine.length);
+        out.write(mine);
+        out.flush();
+        return (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(new java.io.ByteArrayInputStream(b));
+    }
+
+    private void pairing(Socket s) {
+        try (Socket sock = s) {
+            X509Certificate c = caller(sock);
+            c.verify(c.getPublicKey()); // the iPhone's own certificate, signed right
+            InputStream in = sock.getInputStream();
+            OutputStream out = sock.getOutputStream();
+            client = Proto.In.parse(Proto.read(in)).msg(10).str(2);
+            Proto.write(out, AtvOut.ok(11, new Proto.Out().str(1, name)));
+            Proto.read(in);
+            Proto.write(out, AtvOut.ok(20, new Proto.Out().msg(1, new Proto.Out().num(1, 3).num(2, 6)).num(3, 1)));
+            Proto.read(in);
+            byte[] nonce = new byte[2];
+            new SecureRandom().nextBytes(nonce);
+            RSAPublicKey a = (RSAPublicKey) c.getPublicKey(), b = (RSAPublicKey) id.cert.getPublicKey();
+            MessageDigest h = MessageDigest.getInstance("SHA-256");
+            for (BigInteger v : new BigInteger[]{a.getModulus(), a.getPublicExponent(), b.getModulus(), b.getPublicExponent()}) h.update(AtvCert.unsigned(v));
+            h.update(nonce);
+            byte[] want = h.digest();
+            code = String.format("%02X%02X%02X", want[0] & 0xFF, nonce[0] & 0xFF, nonce[1] & 0xFF);
+            Proto.write(out, AtvOut.ok(31, new Proto.Out()));
+            byte[] secret = Proto.In.parse(Proto.read(in)).msg(40).raw(1);
+            if (Arrays.equals(secret, want)) {
+                paired.add(Arrays.toString(c.getEncoded()));
+                Proto.write(out, AtvOut.ok(41, new Proto.Out().bytes(1, secret)));
+            } else {
+                Proto.write(out, new Proto.Out().num(1, 2).num(2, 402));
+            }
+        } catch (Exception e) {
+            System.out.println("stand-in remote, pairing ended: " + e);
+        } finally {
+            code = "";
+        }
+    }
+
+    private void session(Socket s) {
+        try (Socket sock = s) {
+            X509Certificate c = caller(sock);
+            if (!paired.contains(Arrays.toString(c.getEncoded()))) return;
+            InputStream in = sock.getInputStream();
+            OutputStream out = sock.getOutputStream();
+            send(out, new Proto.Out().msg(1, new Proto.Out().num(1, 1023).msg(2, new Proto.Out().str(1, name).str(2, "Qwerno").num(3, 1).str(4, "1")
+                    .str(5, "com.google.android.tv.remote.service").str(6, "6.3"))));
+            Proto.read(in);
+            send(out, new Proto.Out().msg(2, new Proto.Out()));
+            Proto.read(in);
+            session = out;
+            sessionSocket = sock;
+            send(out, new Proto.Out().msg(40, new Proto.Out().bool(1, on)));
+            volume(out);
+            send(out, new Proto.Out().msg(20, new Proto.Out().msg(1, new Proto.Out().num(1, 5).str(12, "com.ethan.home")).msg(2, new Proto.Out())));
+            sock.setSoTimeout(500);
+            long last = System.currentTimeMillis();
+            while (true) {
+                try {
+                    got(Proto.In.parse(Proto.read(in)), out);
+                } catch (SocketTimeoutException e) {
+                    // nothing just now
+                }
+                if (!silent && System.currentTimeMillis() - last > 5000) {
+                    send(out, new Proto.Out().msg(8, new Proto.Out().num(1, 7).num(2, 3)));
+                    last = System.currentTimeMillis();
+                }
+            }
+        } catch (Exception e) {
+            // the iPhone went
+        }
+    }
+
+    private void got(Proto.In m, OutputStream out) throws IOException {
+        if (m.has(10)) {
+            int key = (int) m.msg(10).num(1), how = (int) m.msg(10).num(2);
+            synchronized (this) {
+                keys.add(key + (how == 1 ? " down" : how == 2 ? " up" : ""));
+                if (key == 67 && !field.isEmpty()) field = field.substring(0, field.offsetByCodePoints(field.length(), -1));
+            }
+            if (how == 2) return;
+            if (onKey != null) onKey.accept(key);
+            if (key == 24 || key == 25) {
+                volume = Math.max(0, Math.min(100, volume + (key == 24 ? 5 : -5)));
+                volume(out);
+            } else if (key == 164) {
+                muted = !muted;
+                volume(out);
+            } else if (key == 26) {
+                on = !on;
+                send(out, new Proto.Out().msg(40, new Proto.Out().bool(1, on)));
+            }
+        } else if (m.has(21)) {
+            Proto.In b = m.msg(21);
+            synchronized (this) {
+                if (b.num(1) != 5 || b.num(2) != fieldCounter) keys.add("typed with the wrong counters " + b.num(1) + " " + b.num(2));
+                field += b.msg(3).msg(2).str(3);
+            }
+        }
+    }
+
+    private void volume(OutputStream out) throws IOException {
+        send(out, new Proto.Out().msg(50, new Proto.Out().num(6, 100).num(7, volume).bool(8, muted)));
+    }
+
+    private static void send(OutputStream out, Proto.Out m) throws IOException {
+        synchronized (out) {
+            Proto.write(out, m);
+        }
+    }
+
+    public synchronized void state(JSONObject o) {
+        o.put("remoteCode", code).put("remotes", paired.size()).put("client", client).put("keys", new JSONArray(keys)).put("field", field)
+                .put("on", on).put("volume", volume).put("muted", muted);
+    }
+
+    /** What a test asks: a text field that wants typing (value, label), the screen off or on, the session cut, a silent TV, forgetting. */
+    public void act(String what, Map<String, String> q) {
+        try {
+            OutputStream out = session;
+            switch (what) {
+                case "typing":
+                    fieldCounter++;
+                    field = q.getOrDefault("value", "");
+                    label = q.getOrDefault("label", "");
+                    if (out != null) send(out, new Proto.Out().msg(22, new Proto.Out().msg(2, new Proto.Out().num(1, fieldCounter).str(2, field).str(6, label))));
+                    break;
+                case "screen":
+                    on = "on".equals(q.get("to"));
+                    if (out != null) send(out, new Proto.Out().msg(40, new Proto.Out().bool(1, on)));
+                    break;
+                case "cut":
+                    if (sessionSocket != null) sessionSocket.close();
+                    break;
+                case "silent":
+                    silent = !"off".equals(q.get("to"));
+                    break;
+                case "noremote": // a TV without a remote service (Samsung's): nobody answers there
+                    for (ServerSocket s : open) s.close();
+                    if (sessionSocket != null) sessionSocket.close();
+                    break;
+                case "newremote": // the TV's remote was reset: another certificate, and nobody paired
+                    paired.clear();
+                    break;
+                case "clear":
+                    synchronized (this) {
+                        keys.clear();
+                        field = "";
+                    }
+                    break;
+                default:
+                    break;
+            }
+        } catch (IOException e) {
+            System.out.println("stand-in remote, " + what + ": " + e);
+        }
+    }
+
+    private static final class AtvOut {
+        static Proto.Out ok(int field, Proto.Out part) {
+            return new Proto.Out().num(1, 2).num(2, 200).msg(field, part);
+        }
+    }
+}

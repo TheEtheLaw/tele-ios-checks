@@ -1,0 +1,460 @@
+import Combine
+import SwiftUI
+import UIKit
+
+/// The app's TVs: which are paired, whether each answers and what's on it, which one the remote is for, what it has to watch,
+/// and pairing another.
+@MainActor
+final class HomeModel: ObservableObject {
+    enum Page: Int, CaseIterable {
+        case remote, browse, tvs
+
+        var name: String {
+            switch self {
+            case .remote: return "Remote"
+            case .browse: return "Browse"
+            case .tvs: return "TVs"
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .remote: return Glyph.remote
+            case .browse: return Glyph.grid
+            case .tvs: return Glyph.tv
+            }
+        }
+    }
+
+    /// A question at the foot of the page.
+    enum Ask: Equatable {
+        case address
+        case forget(Tv)
+    }
+
+    /// What the TV said to something sent to it.
+    struct Answer: Equatable {
+        let name, said: String
+        var bad = false
+    }
+
+    /// The page that's up.
+    @Published private(set) var page = Page.remote
+    /// The TVs this iPhone is paired with, the one used last first.
+    @Published private(set) var tvs = [Tv]()
+    /// Whether each TV answered when last asked (none: asking), and what each says is on it.
+    @Published private(set) var answers = [String: Bool]()
+    @Published private(set) var nows = [String: Now]()
+    /// What the remote's TV has to pick from (nil: asked for), and whether it could be reached for it.
+    @Published private(set) var shelf: Shelf?
+    @Published private(set) var shelfAway = false
+    /// What the TV said to what was sent from Browse, and whether something's on its way.
+    @Published var answer: Answer?
+    @Published private(set) var sending = false
+    /// "Add a TV" is up (with no TV yet, it always is).
+    @Published private(set) var adding = false
+    /// A pairing on screen.
+    @Published private(set) var pairing: Pairing?
+    @Published var asks: Ask?
+    /// Something said once, at the foot of the page.
+    @Published private(set) var said: String?
+    /// The TVs on this Wi-Fi that he has seen on the TVs' page: the remote's page doesn't offer them.
+    @Published private(set) var seen = Set(Store.shared.read().seen ?? [])
+
+    /// The edges the iPhone keeps for itself (the clock, the bar at the foot).
+    @Published var edges = UIEdgeInsets.zero
+    /// The picture on top of the remote's page is dark; and so the clock over it is light.
+    @Published var darkTop = false
+    @Published var lightClock = false
+
+    let remote = RemoteModel()
+    let finder = Finder()
+    private var active = false
+    private var follow: Task<Void, Never>?, polling: Task<Void, Never>?, soonAsk: Task<Void, Never>?, quiet: Task<Void, Never>?
+    private var asking = Set<String>()
+    private var shelfOf = "", shelfAt = 0.0
+    private var moment = UIBackgroundTaskIdentifier.invalid
+
+    /// The TVs to pick from are up.
+    var picking: Bool { tvs.isEmpty || adding }
+    /// From the foot of the screen to the tabs' top.
+    var foot: CGFloat { max(edges.bottom + 8, 18) + 60 }
+
+    /// Seconds, for how long ago something was said.
+    nonisolated static var clock: Double { Date().timeIntervalSinceReferenceDate }
+
+    init() {
+        remote.home = self
+        tvs = Store.shared.read().inOrder
+        remote.show(tvs.first)
+    }
+
+    func phase(_ p: ScenePhase) {
+        switch p {
+        case .active:
+            finder.inFront = true
+            guard !active else { return }
+            active = true
+            reload() // the Share sheet may have changed something
+            finder.start()
+            remote.wake()
+            check()
+            if page == .browse { fetchShelf() }
+            follow = Task { [weak self] in
+                guard let found = self?.finder.$found.values else { return }
+                for await f in found { self?.moved(f) }
+            }
+            poll()
+        case .background:
+            active = false
+            follow?.cancel()
+            polling?.cancel()
+            soonAsk?.cancel()
+            finder.stop()
+            aMoment { remote.sleep() }
+        default:
+            finder.inFront = false // the Control Center, or iOS asking something: the remote stays
+        }
+    }
+
+    /// iOS stops the app soon after it leaves the screen; this asks for the moment it takes to tell the TV.
+    private func aMoment(_ work: () -> Void) {
+        momentOver()
+        moment = UIApplication.shared.beginBackgroundTask { [weak self] in
+            MainActor.assumeIsolated { self?.momentOver() }
+        }
+        let mine = moment
+        work()
+        Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            if moment == mine { momentOver() }
+        }
+    }
+
+    private func momentOver() {
+        if moment != .invalid { UIApplication.shared.endBackgroundTask(moment) }
+        moment = .invalid
+    }
+
+    // MARK: - The pages
+
+    func go(to p: Page) {
+        let moved = p != page
+        page = p
+        if moved { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+        if p == .browse { fetchShelf() }
+        if p == .tvs {
+            if moved { check() }
+            see()
+        }
+    }
+
+    /// Says something once.
+    func say(_ s: String) {
+        said = s
+        UIAccessibility.post(notification: .announcement, argument: s)
+        quiet?.cancel()
+        quiet = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(max(2.6, Double(s.count) * 0.055) * 1_000_000_000))
+            if !Task.isCancelled { self?.said = nil }
+        }
+    }
+
+    private func hush() {
+        quiet?.cancel()
+        said = nil
+    }
+
+    // MARK: - Whether they're there
+
+    func reload() {
+        tvs = Store.shared.read().inOrder
+        let using = tvs.first { $0.id == remote.tv?.id } ?? tvs.first
+        remote.show(using)
+    }
+
+    /// A TV found at another address than it was: kept, for the remote and what's sent.
+    private func moved(_ found: [Found]) {
+        var changed = false
+        for f in found {
+            guard let t = tvs.first(where: { $0.id == f.id }), t.address != f.address || t.name != f.name else { continue }
+            Store.shared.change {
+                $0.change(f.id) {
+                    $0.address = f.address
+                    $0.name = f.name
+                }
+            }
+            changed = true
+        }
+        if changed { reload() }
+        if page == .tvs { see() }
+    }
+
+    /// Asks each TV whether it's there and still knows this iPhone.
+    func check() {
+        for t in tvs {
+            if t.isDemo {
+                answers[t.id] = true
+                ask(t)
+                continue
+            }
+            Task {
+                do {
+                    let h = try await TvLink.call.hello(t.address, as: TvLink.signer(t), seconds: 4)
+                    guard h.id == t.id else {
+                        answers[t.id] = false
+                        return
+                    }
+                    if h.paired == false {
+                        forgetHere(t)
+                        say("\(t.name) doesn’t know this iPhone anymore. Pair it again.")
+                    } else {
+                        answers[t.id] = true
+                        if h.name != t.name {
+                            Store.shared.change { $0.change(t.id) { $0.name = h.name } }
+                            reload()
+                        }
+                        ask(t)
+                    }
+                } catch { answers[t.id] = false }
+            }
+        }
+    }
+
+    /// The remote for this TV from now on.
+    func use(_ t: Tv) {
+        Store.shared.change { $0.change(t.id) { $0.used = Date() } }
+        tvs = Store.shared.read().inOrder
+        if shelfOf != t.id { answer = nil }
+        remote.show(tvs.first { $0.id == t.id })
+        ask(t)
+    }
+
+    // MARK: - What's on
+
+    func now(_ t: Tv?) -> Now { t.flatMap { nows[$0.id] } ?? Now() }
+
+    /// Asks what's on every few seconds: the remote's TV on its page, all of them on theirs.
+    private func poll() {
+        polling?.cancel()
+        polling = Task { [weak self] in
+            var round = 0
+            while !Task.isCancelled {
+                guard let self else { return }
+                if self.page == .remote, let t = self.remote.tv { self.ask(t) }
+                if self.page == .tvs, round % 2 == 0 { for t in self.tvs { self.ask(t) } }
+                round += 1
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+            }
+        }
+    }
+
+    /// Something was pressed: what's on may have changed in a moment.
+    func soon() {
+        guard let t = remote.tv, !t.isDemo else { return demoNow() }
+        soonAsk?.cancel()
+        soonAsk = Task { [weak self] in
+            for wait in [500_000_000, 1_200_000_000] as [UInt64] {
+                try? await Task.sleep(nanoseconds: wait)
+                if Task.isCancelled { return }
+                self?.ask(t)
+            }
+        }
+    }
+
+    private func ask(_ t: Tv) {
+        if t.isDemo { return demoNow() }
+        guard asking.insert(t.id).inserted else { return }
+        Task {
+            var got: Now?, there = true
+            do {
+                got = try await TvLink.call.whatsOn(t.address, as: TvLink.signer(t)) { HomeModel.clock }
+            } catch LinkError.refused {
+                got = Now() // from before 4.66: it doesn't say
+            } catch { there = false }
+            asking.remove(t.id)
+            guard tvs.contains(where: { $0.id == t.id }) else { return }
+            if nows[t.id] != got { nows[t.id] = got }
+            if answers[t.id] != there { answers[t.id] = there }
+        }
+    }
+
+    /// What's on the demo TV.
+    func demoNow() {
+        guard let d = remote.demo else { return }
+        nows[Tv.demoId] = d.now
+        answers[Tv.demoId] = true
+    }
+
+    /// Play or pause was pressed: said here at once; the TV says so itself in a moment.
+    func turned() {
+        guard let t = remote.tv, !t.isDemo, var n = nows[t.id], n.on, remote.state == .on else { return }
+        n.at = n.at(Self.clock)
+        n.heard = Self.clock
+        n.paused.toggle()
+        nows[t.id] = n
+    }
+
+    /// What's on, moved to a place in it (ms).
+    func seek(_ ms: Int64) {
+        guard let t = remote.tv else { return }
+        if t.isDemo {
+            remote.demo?.seek(ms)
+            return demoNow()
+        }
+        if var n = nows[t.id] {
+            n.at = ms
+            n.heard = Self.clock
+            nows[t.id] = n
+        }
+        Task {
+            do { _ = try await TvLink.call.seek(t.address, as: TvLink.signer(t), ms) } catch { say("Couldn’t move it on \(t.name).") }
+        }
+        soon()
+    }
+
+    // MARK: - What to watch
+
+    /// The TV's shelf, when it's another TV's or a minute old.
+    func fetchShelf() {
+        guard let t = remote.tv else { return }
+        let clock = Self.clock
+        if t.id == shelfOf, clock - shelfAt < 60 { return }
+        if t.id != shelfOf {
+            shelf = nil // the last ones stay while the same TV is asked again
+            answer = nil
+        }
+        shelfOf = t.id
+        shelfAt = clock
+        if t.isDemo {
+            shelf = DemoTv.shelf
+            shelfAway = false
+            return
+        }
+        Task {
+            var got = Shelf(), away = false
+            do {
+                got = try await TvLink.call.shelf(t.address, as: TvLink.signer(t))
+            } catch LinkError.refused {
+                // from before 4.66, or a Samsung TV: it has none
+            } catch { away = true }
+            guard shelfOf == t.id else { return }
+            if away { shelfAt = 0 }
+            if !away || shelf == nil { shelf = got }
+            shelfAway = away
+        }
+    }
+
+    /// Something from the shelf, opened on the TV; the remote comes up with it.
+    func open(_ i: Shelf.Item) {
+        guard let t = remote.tv, !sending else { return }
+        if t.isDemo {
+            remote.demo?.go(i.id)
+            demoNow()
+            return go(to: .remote)
+        }
+        sending = true
+        say("Opening \(i.title) on \(t.name)…")
+        Task {
+            defer { sending = false }
+            do {
+                let d = try await TvLink.call.go(t.address, as: TvLink.signer(t), i.id)
+                guard d.ok else { return say(d.said.isEmpty ? "\(t.name) couldn’t open it." : d.said) }
+                hush()
+                go(to: .remote)
+                soon()
+            } catch { say(Words.why(error, t.name)) }
+        }
+    }
+
+    /// Words or a link, to the TV. Whether it took them.
+    func send(_ text: String) async -> Bool {
+        guard let t = remote.tv, !sending else { return false }
+        sending = true
+        answer = Answer(name: "", said: "Sending to \(t.name)…")
+        defer { sending = false }
+        do {
+            let d = try await TvLink.send(t, text: text)
+            let a = Words.answer(d, t.name)
+            answer = Answer(name: a.title, said: a.line, bad: !a.ok)
+            UINotificationFeedbackGenerator().notificationOccurred(d.ok ? .success : .warning)
+            if t.isDemo { remote.demo?.look() }
+            soon()
+            return d.ok
+        } catch {
+            answer = Answer(name: "Not sent", said: Words.why(error, t.name), bad: true)
+            UINotificationFeedbackGenerator().notificationOccurred(.error)
+            reload() // a TV that no longer knows this iPhone is forgotten here too
+            return false
+        }
+    }
+
+    // MARK: - Pairing and forgetting
+
+    /// TVs found on this Wi-Fi that aren't paired.
+    var others: [Found] { finder.found.filter { f in !tvs.contains { $0.id == f.id } } }
+
+    func add(_ on: Bool) {
+        adding = on
+        if on { finder.lookAgain() } else { see() }
+    }
+
+    /// The TVs on this Wi-Fi are on a page of their own now, so they aren't new.
+    private func see() {
+        let all = seen.union(finder.found.map(\.id))
+        guard all != seen else { return }
+        seen = all
+        Store.shared.change { $0.seen = all.sorted() }
+    }
+
+    func pair(_ f: Found) { pairing = Pairing(found: f, home: self) }
+
+    func pair(at a: Address) { pair(Found(id: "", name: "your TV", address: a)) }
+
+    /// Only the TV's own remote, for a TV that's paired already. `again`: another remote answered there, and he says it's all right.
+    func pairRemote(_ t: Tv, again: Bool = false) {
+        if again { Store.shared.change { $0.change(t.id) { $0.pin = nil } } }
+        pairing = Pairing(remoteOf: t, home: self)
+    }
+
+    func tryDemo() { pair(Found(id: Tv.demoId, name: "Demo TV", address: Tv.demo().address)) }
+
+    /// A TV just paired: kept, and the remote's from now on.
+    func paired(_ t: Tv) {
+        Store.shared.change { $0.put(t) }
+        answers[t.id] = true
+        adding = false
+        page = .remote
+        tvs = Store.shared.read().inOrder
+        remote.show(t, connect: false) // the remote's own pairing comes next
+        ask(t)
+    }
+
+    /// Pairing is over, one way or the other.
+    func pairingDone() {
+        pairing = nil
+        reload()
+        remote.wake()
+        if let t = remote.tv { ask(t) }
+    }
+
+    func forget(_ t: Tv) {
+        if !t.isDemo {
+            let who = TvLink.signer(t)
+            Task { try? await TvLink.call.forget(t.address, as: who) } // out of reach: the TV keeps it until it's forgotten there
+        }
+        forgetHere(t)
+    }
+
+    private func forgetHere(_ t: Tv) {
+        Store.shared.change { $0.forget(t.id) }
+        answers[t.id] = nil
+        nows[t.id] = nil
+        if shelfOf == t.id { shelfOf = "" }
+        reload()
+        if tvs.isEmpty {
+            page = .remote
+            finder.lookAgain()
+        }
+    }
+}

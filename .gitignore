@@ -1,0 +1,9 @@
+build/
+out/
+*.xcuserdata
+xcuserdata/
+.DS_Store
+standin/out/
+*.p8
+*.p12
+*.mobileprovision
