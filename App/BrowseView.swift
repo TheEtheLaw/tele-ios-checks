@@ -234,7 +234,7 @@ struct Paste: UIViewRepresentable {
 
         override func paste(itemProviders: [NSItemProvider]) {
             guard let p = itemProviders.first(where: { $0.canLoadObject(ofClass: NSString.self) }) else { return }
-            _ = p.loadObject(ofClass: NSString.self) { s, _ in
+            _ = p.loadObject(ofClass: NSString.self) { [weak self] s, _ in
                 guard let s = s as? String, !s.isEmpty else { return }
                 DispatchQueue.main.async { [weak self] in self?.got(s) }
             }

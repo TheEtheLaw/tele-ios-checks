@@ -1,1 +1,1 @@
-On iOS 27.2 too, as Xcode 26 and as Xcode 27 build it
+The keys: a touch told the same way on every iOS

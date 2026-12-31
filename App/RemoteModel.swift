@@ -146,15 +146,20 @@ final class RemoteModel: ObservableObject {
                     return
                 }
                 connected(s, t, at)
-                Task { [weak self] in
-                    for await n in news {
-                        guard let self, mine == self.turn else { break }
-                        self.heard(n)
-                    }
-                }
+                listen(news, mine)
             } catch {
                 guard mine == turn else { return }
                 failed(error, t)
+            }
+        }
+    }
+
+    /// What the TV says, until another connection takes this one's place.
+    private func listen(_ news: AsyncStream<AtvSession.News>, _ mine: Int) {
+        Task { [weak self] in
+            for await n in news {
+                guard let self, mine == self.turn else { break }
+                self.heard(n)
             }
         }
     }

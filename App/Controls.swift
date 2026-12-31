@@ -22,21 +22,21 @@ struct RemoteKey<S: Shape, Label: View>: View {
     let press: (Int, Atv.Press) -> Void
     @ViewBuilder let label: (Bool) -> Label
 
-    @GestureState private var touched = false
+    @State private var touched = false
     @State private var held = false
     @State private var holding: Task<Void, Never>?
 
     var body: some View {
         label(touched)
             .contentShape(shape)
-            .gesture(DragGesture(minimumDistance: 0).updating($touched) { _, on, _ in on = true }.onEnded(lifted))
-            .onChange(of: touched) { _, now in now ? down() : up() }
+            .modifier(Touching(start: { _ in down() }, end: up))
             .animation(.easeOut(duration: touched ? 0.05 : 0.2), value: touched)
             .accessibilityHidden(true)
             .overlay { if spoken { Spoken(name: name) { press(code, .short) } } }
     }
 
     private func down() {
+        touched = true
         Feel.press()
         held = false
         if hold == .repeats { press(code, .short) }
@@ -50,17 +50,61 @@ struct RemoteKey<S: Shape, Label: View>: View {
         }
     }
 
-    /// The finger lifted (not called when iOS takes the touch away).
-    private func lifted(_ g: DragGesture.Value) {
-        let off = max(abs(g.translation.width), abs(g.translation.height)) > 60
-        if !held, !off, hold != .repeats { press(code, .short) }
+    /// The finger lifted (where: `g`), or iOS took the touch away (nil).
+    private func up(_ g: DragGesture.Value?) {
+        holding?.cancel()
+        if held {
+            press(code, .end)
+        } else if let g, hold != .repeats, max(abs(g.translation.width), abs(g.translation.height)) <= 60 {
+            press(code, .short)
+        }
+        held = false
+        touched = false
+    }
+}
+
+/// A finger on something, told the same way on every iOS: its start once, each move, and one end, with nil if iOS took the touch
+/// away. A gesture's own end and its state's come in one order on iOS 26 and may come in the other on 27, and a quick tap can be
+/// over before a view heard of its start: nothing here counts on either.
+private struct Touching: ViewModifier {
+    let start: (DragGesture.Value) -> Void
+    var move: (DragGesture.Value) -> Void = { _ in }
+    let end: (DragGesture.Value?) -> Void
+
+    @GestureState private var on = false
+    /// Between a start and its end; which touch it is, counted.
+    @State private var live = false
+    @State private var turn = 0
+
+    func body(content: Content) -> some View {
+        content
+            .gesture(DragGesture(minimumDistance: 0).updating($on) { _, on, _ in on = true }
+                .onChanged { v in
+                    begin(v)
+                    move(v)
+                }
+                .onEnded { v in
+                    begin(v)
+                    live = false
+                    end(v)
+                })
+            .onChange(of: on) { _, on in
+                guard !on, live else { return }
+                // Its own end may be about to be said; if it isn't, there is none.
+                let mine = turn
+                DispatchQueue.main.async {
+                    guard live, turn == mine else { return }
+                    live = false
+                    end(nil)
+                }
+            }
     }
 
-    /// The touch is over, one way or the other.
-    private func up() {
-        holding?.cancel()
-        if held, hold != .none { press(code, .end) }
-        held = false
+    private func begin(_ v: DragGesture.Value) {
+        guard !live else { return }
+        live = true
+        turn += 1
+        start(v)
     }
 }
 
@@ -222,9 +266,10 @@ struct VolumeBar: View {
     /// What the finger is on.
     private enum On { case nothing, minus, middle, plus, bar }
 
-    @GestureState private var touch: CGPoint?
     @State private var on = On.nothing
+    /// Where the finger came down, and where it is, of the whole.
     @State private var from: CGFloat = 0
+    @State private var last: CGFloat = 0
     @State private var again: Task<Void, Never>?
 
     var body: some View {
@@ -253,12 +298,7 @@ struct VolumeBar: View {
             }
             .foregroundStyle(Look.text)
             .contentShape(Capsule())
-            .gesture(DragGesture(minimumDistance: 0).updating($touch) { v, t, _ in t = v.location }.onEnded { _ in if on == .middle { press(Key.mute) } })
-            .onChange(of: touch) { was, now in
-                guard let now else { return up() }
-                if was == nil { down(now.x, w) }
-                move(now.x, w)
-            }
+            .modifier(Touching(start: { down($0.startLocation.x, w) }, move: { move($0.location.x, w) }, end: up))
             .accessibilityHidden(true)
             Spoken(name: "Volume down") { press(Key.volumeDown) }.frame(width: 72)
             Spoken(name: "Mute") { press(Key.mute) }.accessibilityValue(volume.max > 0 ? "Volume \(volume.percent(volume.level))%\(volume.muted ? ", muted" : "")" : "")
@@ -293,13 +333,13 @@ struct VolumeBar: View {
         last = x / max(1, w)
     }
 
-    @State private var last: CGFloat = 0
-
     private func step(_ x: CGFloat, _ w: CGFloat) -> Int { max(0, min(volume.max, Int((CGFloat(volume.max) * x / max(1, w)).rounded()))) }
 
-    private func up() {
+    /// The finger lifted, or iOS took the touch away (nil).
+    private func up(_ g: DragGesture.Value?) {
         again?.cancel()
         if on == .bar { drag(step(last, 1), true) }
+        if on == .middle, g != nil { press(Key.mute) }
         on = .nothing
     }
 

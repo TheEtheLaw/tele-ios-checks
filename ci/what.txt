@@ -1,2 +1,3 @@
-iPhone 16 Pro Max||27.2|26
-iPhone 16 Pro Max|HomeRemoteUITests/ScreensTests/testDemo|27.2
+iPhone 16 Pro Max|HomeRemoteUITests/ScreensTests/testDemo HomeRemoteUITests/ScreensTests/testQuick HomeRemoteUITests/ScreensTests/testTv|27.2|26
+iPhone 17 Pro|HomeRemoteUITests/ScreensTests/testDemo HomeRemoteUITests/ScreensTests/testQuick HomeRemoteUITests/ScreensTests/testTv
+iPhone 16 Pro|HomeRemoteUITests/ScreensTests/testQuick|27.2

@@ -169,6 +169,10 @@ final class ScreensTests: XCTestCase {
         let bar = see(app.buttons["Mute"].firstMatch)
         if !over { bar.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))) }
         wait(tv) { $0.range(of: "volume (6|7|8)[0-9]%", options: .regularExpression) != nil }
+        press("Mute")
+        wait(tv) { $0.contains("muted") }
+        press("Mute")
+        wait(tv) { $0.range(of: "volume (6|7|8)[0-9]%", options: .regularExpression) != nil }
         let track = see(app.descendants(matching: .any)["track"].firstMatch)
         if !over { track.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap() }
         wait(track) { $0.contains("20%") }
@@ -362,6 +366,23 @@ final class ScreensTests: XCTestCase {
         type((try await standIn("/state")["remoteCode"] as? String ?? "").uppercased())
         see(tv, 15)
         wait(tv, 15) { $0.contains("Connected") }
+    }
+
+    /// Quick presses one after the other, and long ones: each arrives, once, as what it was.
+    func testQuick() async throws {
+        try await standIn("/do?what=forget")
+        try await standIn("/do?what=newremote")
+        try await standIn("/do?what=clear")
+        app.launch()
+        try await pairLivingRoom(remote: true)
+        for _ in 0..<6 { for k in ["Mute", "Right", "OK"] { press(k) } }
+        try await state("quick keys") { ($0["keys"] as? [String] ?? []) == Array(repeating: ["164", "22", "23"], count: 6).flatMap { $0 } }
+        for _ in 0..<3 where !over {
+            try await standIn("/do?what=clear")
+            press("OK", 0.9)
+            try await Task.sleep(nanoseconds: 1_200_000_000)
+            try await state("a long OK", 0) { ($0["keys"] as? [String] ?? []) == ["23", "23"] }
+        }
     }
 
     func testTv() async throws {

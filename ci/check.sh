@@ -15,6 +15,7 @@ if [ "$PHONE" = archive ]; then
     bash ci/archive.sh 2>&1 | tee out/archive.txt
     exit
 fi
+[ "$PHONE" = "iPhone 16 Pro" ] && cp ci/before.swift App/Controls.swift # BEFORE: only for one comparison
 build() {
     xcodebuild build-for-testing -project HomeRemote.xcodeproj -scheme HomeRemote -destination 'generic/platform=iOS Simulator' \
         -derivedDataPath build ONLY_ACTIVE_ARCH=YES ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO > out/build.log 2>&1
