@@ -84,7 +84,11 @@ final class ScreensTests: XCTestCase {
     /// Types into a field, with the keyboard up for it (a tap brings it, if the app didn't).
     private func write(_ e: XCUIElement, _ s: String, line: UInt = #line) {
         see(e, line: line)
-        for _ in 0..<3 where !over && !app.keyboards.firstMatch.waitForExistence(timeout: 4) { e.tap() }
+        var tries = 0
+        while !over, tries < 3, !app.keyboards.firstMatch.waitForExistence(timeout: 4) {
+            e.tap()
+            tries += 1
+        }
         if !over { e.typeText(s) }
     }
 
@@ -182,7 +186,7 @@ final class ScreensTests: XCTestCase {
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("6 typing")
         write(field, String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3) + "rbit\n")
-        gone(field)
+        gone(field, 30) // the simulator's keyboard can take its time, the first time
         wait(title) { $0.contains("Orbit Street") }
 
         // The TV's own search opens the keyboard here by itself.

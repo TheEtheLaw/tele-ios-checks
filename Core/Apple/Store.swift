@@ -20,11 +20,10 @@ final class Store: @unchecked Sendable {
         file = dir.appendingPathComponent("tvs.json")
     }
 
+    /// What's kept. No waiting for the other one here: each change replaces the file whole, so there's always one to read.
     func read() -> Kept {
-        var k: Kept?
-        NSFileCoordinator().coordinate(readingItemAt: file, options: [], error: nil) { k = Self.load($0) }
         // The first time (or unreadable): a new one is written, so this iPhone's id stays the same from now on.
-        return k ?? change { _ in }
+        Self.load(file) ?? change { _ in }
     }
 
     /// Changes what's kept, with the app and the Share sheet waiting for each other; what's kept now.

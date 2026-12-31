@@ -1,3 +1,2 @@
-iPhone 17 Pro|HomeRemoteUITests/ScreensTests/testDemo HomeRemoteUITests/ScreensTests/testShare
+iPhone 17 Pro
 iPhone SE (3rd generation) dark|HomeRemoteUITests/ScreensTests/testDemo
-iPhone 17 Pro Max|HomeRemoteUITests/ScreensTests/testDemo
