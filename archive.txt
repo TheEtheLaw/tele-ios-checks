@@ -1,0 +1,7 @@
+HomeRemote.app: 3.0M, com.qwerno.homeremote , version 1.0 (5 ), iOS 17.0 +, SDK iphoneos26.5 , families Array {     1 } 
+  _CodeSignature AppIcon60x60@2x.png AppIcon76x76@2x~ipad.png Assets.car HomeRemote Info.plist Newsreader-OFL.txt Newsreader-SemiBold.ttf PkgInfo PlugIns PrivacyInfo.xcprivacy 
+{"com.apple.security.application-groups":["group.com.qwerno.homeremote"]}
+HomeRemoteShare.appex: 532K, com.qwerno.homeremote.share , version 1.0 (5 ), iOS 17.0 +, SDK iphoneos26.5 , families Array {     1 } 
+  _CodeSignature HomeRemoteShare Info.plist Newsreader-OFL.txt Newsreader-SemiBold.ttf PrivacyInfo.xcprivacy 
+{"com.apple.security.application-groups":["group.com.qwerno.homeremote"]}
+  network: Tele finds your TVs on this Wi-Fi, sends them what you press, type and share, and shows what’s on them. | Array {     _ethanhome._tcp } | encryption false | icon Dict {     CFBundlePrimaryIcon = Dict {         CFBundleIconFiles = Array {             AppIcon60x60         }         CFBundleIconName = AppIcon     } } 
