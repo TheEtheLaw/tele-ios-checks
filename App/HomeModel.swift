@@ -263,7 +263,10 @@ final class HomeModel: ObservableObject {
     }
 
     private func ask(_ t: Tv) {
-        if t.isDemo { return demoNow() }
+        if t.isDemo {
+            remote.demo?.look() // something may have been shared to it just now
+            return demoNow()
+        }
         guard asking.insert(t.id).inserted else { return }
         Task {
             var got: Now?, there = true

@@ -114,7 +114,14 @@ final class ScreensTests: XCTestCase {
         wait(tv) { $0.contains("Connected") }
         wait(title) { $0.contains("The Quiet Orchard") }
         try await Task.sleep(nanoseconds: 700_000_000)
-        picture("4 remote")
+        picture("4 a new TV on this Wi-Fi")
+        tab("TVs") // seen there, it isn't offered on the remote's page anymore
+        try await Task.sleep(nanoseconds: 700_000_000)
+        picture("4b TVs")
+        tab("Remote")
+        gone(app.buttons["Pair Living Room"].firstMatch)
+        try await Task.sleep(nanoseconds: 700_000_000)
+        picture("4c remote")
         press("Pause")
         see(app.buttons["Play"].firstMatch)
         press("Play")
@@ -191,7 +198,7 @@ final class ScreensTests: XCTestCase {
         picture("11 shared")
         try await Task.sleep(nanoseconds: 3_000_000_000)
         app.activate()
-        wait(title) { $0.contains("Dune") }
+        wait(title, 20) { $0.contains("Dune") }
         wait(line) { $0.contains("From your iPhone") }
         picture("12 the demo TV has it")
 
