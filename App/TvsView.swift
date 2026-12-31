@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// His TVs as pictures: the one in use large on top with what's on it, the others by whether they're on, asleep or out of reach (each
-/// its own place on a `Street`), new ones on this Wi-Fi to pair, and a plot to add one. Edit: a pencil on each, for another place, and a
-/// cross, to forget it.
+/// His TVs as pictures: the one in use large on top, the others by whether they're on, asleep or out of reach; each is drawn as the
+/// device it is, with what's on it on its screen (`DevicePicture`), or as a place of its own on a `Street`. New ones on this Wi-Fi to
+/// pair, and a plot to add one. Edit: a pencil on each, for another picture, and a cross, to forget it.
 struct TvsView: View {
     @EnvironmentObject private var home: HomeModel
     @EnvironmentObject private var remote: RemoteModel
@@ -25,8 +25,13 @@ struct TvsView: View {
                             Feel.press()
                             home.pair(f)
                         } label: {
-                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20, street: true) {
-                                Street(place: next[f.id], light: .now(scheme), lit: false, at: 1 + small.count + i) // its lights come on once it's his
+                            let place = next[f.id] ?? 0
+                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20, street: true, device: Places.isDevice(place)) {
+                                if Places.isDevice(place) {
+                                    DevicePicture(place: place, light: .now(scheme))
+                                } else {
+                                    Street(place: place, light: .now(scheme), lit: false, at: 1 + small.count + i) // its lights come on once it's his
+                                }
                             }
                             .overlay(alignment: .topTrailing) { Mark(icon: Glyph.plus) }
                             .frame(height: 148)
@@ -51,6 +56,7 @@ struct TvsView: View {
     private func card(_ t: Tv, _ place: Int, _ at: Int) -> some View {
         let now = home.now(t), away = home.answers[t.id] == false, big = at == 0
         let film = now.on && now.art != nil && !away, dim = away || now.asleep
+        let device = Places.isDevice(place), full = film && !device // a device shows it on its own screen
         return Button {
             Feel.press()
             if editing {
@@ -60,15 +66,17 @@ struct TvsView: View {
                 home.go(to: .remote)
             }
         } label: {
-            PictureCard(title: t.name, line: words(t, now, away), radius: big ? 26 : 22, pad: big ? 20 : 15, name: big ? 27 : 20, small: big ? .subheadline.weight(.medium) : .footnote.weight(.medium), street: !film) {
-                if film, let art = now.art {
+            PictureCard(title: t.name, line: words(t, now, away), radius: big ? 26 : 22, pad: big ? 20 : 15, name: big ? 27 : 20, small: big ? .subheadline.weight(.medium) : .footnote.weight(.medium), street: !full, device: device) {
+                if device {
+                    DevicePicture(place: place, light: dim || home.answers[t.id] == nil ? .night : .now(scheme), tv: t, art: film ? now.art : nil, sign: now.sign, bird: big)
+                } else if film, let art = now.art {
                     TvPicture(tv: t, number: art, sign: now.sign)
                 } else {
                     Street(place: place, light: dim ? .night : .now(scheme), lit: !dim && home.answers[t.id] != nil, bird: big, at: at)
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if !editing, big, film { Mark(icon: Glyph.bird, size: 20) } // on the street it sits on the TV's own place
+                if !editing, big, full { Mark(icon: Glyph.bird, size: 20) } // on the street it sits on the TV's own place
             }
             .overlay(alignment: .topLeading) {
                 if editing { Mark(icon: Glyph.edit, fill: Color(hex: 0x0E1512).opacity(0.55), color: Look.onPicture, size: 17, line: 2.1) }

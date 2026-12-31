@@ -67,6 +67,8 @@ struct TvPicture: View {
     var sign = false
     /// Nothing in its place until it's there (what's under it shows).
     var quiet = false
+    /// How much of its place's height a logo takes.
+    var high: CGFloat = 0.3
 
     @Environment(\.displayScale) private var scale
     @State private var got: UIImage?
@@ -77,7 +79,7 @@ struct TvPicture: View {
             let key = "\(tv?.id ?? "")/\(number ?? "")", size = sign ? CGSize(width: 480, height: 270) : CGSize(width: g.size.width * scale, height: g.size.height * scale)
             ZStack {
                 if let i = of == key ? got : now(size) {
-                    PictureFill(image: i, sign: sign).transition(.opacity)
+                    PictureFill(image: i, sign: sign, high: high).transition(.opacity)
                 } else if !quiet {
                     Look.tile
                 }
@@ -104,12 +106,13 @@ struct TvPicture: View {
 struct PictureFill: View {
     let image: UIImage
     var sign = false
+    var high: CGFloat = 0.3
 
     var body: some View {
         if sign {
             ZStack {
                 Look.screen
-                Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: 170).atMost(0.3)
+                Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: 170).atMost(high)
             }
         } else {
             Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped()

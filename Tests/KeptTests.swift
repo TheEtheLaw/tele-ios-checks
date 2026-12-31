@@ -32,7 +32,8 @@ final class KeptTests: XCTestCase {
         XCTAssertEqual(back.inOrder.first?.address.host, "192.168.1.9")
     }
 
-    /// Each TV its own place on the street: by what it is, by its name, or a free one; his pick stays when it's paired again.
+    /// Each TV its own picture: the device it is, by what it says or by its name, or a place on the street; his pick stays when it's
+    /// paired again.
     func testPlaces() throws {
         func t(_ id: String, _ name: String, _ kind: String? = nil, only: Bool = false, place: Int? = nil) -> Tv {
             var x = tv(id, 1)
@@ -43,13 +44,17 @@ final class KeptTests: XCTestCase {
             return x
         }
         let his = [t("a", "SHIELD", "box"), t("b", "XGIMI Horizon Pro"), t("c", "Nebula Capsule Air"), t("d", "Ethan's Chromecast"), t("e", "Living Room TV", only: true)]
-        XCTAssertEqual(Places.of(his), ["a": Places.house, "b": Places.cinema, "c": Places.tent, "d": Places.birdhouse, "e": Places.modern])
+        XCTAssertEqual(Places.of(his), ["a": Places.box, "b": Places.box + 1, "c": Places.box + 2, "d": Places.box + 3, "e": Places.box + 4])
+        XCTAssertEqual(Places.of([t("a", "Living Room", "tv")]), ["a": Places.box + 4], "what it says goes before its name")
         XCTAssertNil(Places.guess(kind: "", name: "Connecticut", sendOnly: false)) // "onn" is a word of its own
         XCTAssertEqual(Places.guess(kind: "projector", name: "Bedroom", sendOnly: false), Places.cinema)
         let two = Places.of([t("a", "SHIELD"), t("b", "SHIELD"), t("c", "SHIELD")])
         XCTAssertEqual(Set(two.values).count, 3, "no two alike while there's a free one")
-        XCTAssertEqual(Places.of([t("a", "SHIELD"), t("b", "Bedroom", place: Places.house)]), ["a": Places.modern, "b": Places.house], "his pick comes first")
-        XCTAssertEqual(Places.next(Places.of(his), [("x", "Kitchen")]), ["x": Places.lighthouse])
+        XCTAssertEqual(two["a"], Places.box)
+        XCTAssertEqual(two["b"], Places.house)
+        XCTAssertEqual(Places.of([t("a", "SHIELD"), t("b", "Bedroom", place: Places.box)]), ["a": Places.house, "b": Places.box], "his pick comes first")
+        XCTAssertEqual(Places.of([t("a", "Beach house TV")]), ["a": Places.lighthouse])
+        XCTAssertEqual(Places.next(Places.of(his), [("x", "Kitchen"), ("y", "XGIMI")]), ["x": Places.house, "y": Places.cinema])
         var k = Kept()
         k.put(t("a", "SHIELD", "box", place: Places.tent))
         k.put(t("a", "SHIELD"))

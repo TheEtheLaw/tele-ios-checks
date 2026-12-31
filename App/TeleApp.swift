@@ -317,7 +317,7 @@ struct AddressPanel: View {
     }
 }
 
-/// Another place on the street for a TV, or forgetting it.
+/// Another picture for a TV, a device's or a place on the street; or forgetting it.
 struct LookPanel: View {
     @EnvironmentObject private var home: HomeModel
     @Environment(\.colorScheme) private var scheme
@@ -326,14 +326,17 @@ struct LookPanel: View {
 
     var body: some View {
         Panel(title: tv.name, close: { home.asks = nil }) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                ForEach(0..<Places.count, id: \.self) { p in
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                ForEach(Places.order, id: \.self) { p in
                     Button {
                         Feel.press()
                         home.asks = nil
                         if p != now { home.move(tv, to: p) }
                     } label: {
-                        Street(place: p, light: .now(scheme), bird: p == now, at: 1 + p).frame(height: 96)
+                        Color.clear.aspectRatio(1, contentMode: .fit)
+                            .overlay {
+                                if Places.isDevice(p) { DevicePicture(place: p, light: .now(scheme), bird: p == now) } else { Street(place: p, light: .now(scheme), bird: p == now, at: 1 + p) }
+                            }
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(p == now ? Look.lake : Color.white.opacity(0.08), lineWidth: p == now ? 3 : 1))
                             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))

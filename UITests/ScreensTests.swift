@@ -279,7 +279,10 @@ final class ScreensTests: XCTestCase {
         tab("Remote")
         press("Home")
         wait(line) { $0.contains("Nothing’s playing") }
-        // Another place on the street for it; and forgetting it.
+        // With a film on, another picture for it: a place on the street, then each of the devices; and forgetting it.
+        press("OK")
+        press("OK")
+        wait(line) { $0.contains("left") }
         tab("TVs")
         tap(app.buttons["Edit"].firstMatch)
         try await Task.sleep(nanoseconds: 400_000_000)
@@ -292,6 +295,13 @@ final class ScreensTests: XCTestCase {
         gone(app.buttons["Lighthouse"].firstMatch)
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("10e at the lighthouse")
+        for (i, d) in ["Streaming box", "Projector", "Portable projector", "Streaming stick", "TV"].enumerated() {
+            press("Change Demo TV")
+            tap(app.buttons[d].firstMatch)
+            gone(app.buttons["Lighthouse"].firstMatch)
+            try await Task.sleep(nanoseconds: 700_000_000)
+            picture("10f\(i) \(d)")
+        }
         tap(app.buttons["Forget Demo TV"].firstMatch)
         see(app.staticTexts["Forget Demo TV?"])
         try await Task.sleep(nanoseconds: 400_000_000)

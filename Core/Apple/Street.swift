@@ -7,6 +7,8 @@ struct Street: View, Equatable {
     enum Light: Int {
         case day, evening, night
 
+        var name: String { ["day", "evening", "night"][rawValue] }
+
         /// The light it's in now: the day until five, then the evening (on the dark page always: a noon sky is too bright there).
         static func now(_ scheme: ColorScheme) -> Light { Sky.now(scheme) == .day ? .day : .evening }
     }

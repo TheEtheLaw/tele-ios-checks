@@ -11,6 +11,8 @@ struct PictureCard<Picture: View>: View {
     var small = Font.footnote.weight(.medium)
     /// A place on the street: it's drawn with room for one line of its name, so the name keeps to one and it's shaded less.
     var street = false
+    /// A device's own picture: like the street, shaded a little more (its wood and grass are lighter).
+    var device = false
     /// Darker at its foot, for the words there.
     var shaded = true
     @ViewBuilder let picture: Picture
@@ -41,7 +43,8 @@ struct PictureCard<Picture: View>: View {
 
     private var shade: some View {
         let ink = Color(hex: 0x080C0A)
-        return LinearGradient(stops: street ? [.init(color: ink.opacity(0), location: 0.52), .init(color: ink.opacity(0.38), location: 0.856), .init(color: ink.opacity(0.62), location: 1)]
+        return LinearGradient(stops: device ? [.init(color: ink.opacity(0), location: 0.46), .init(color: ink.opacity(0.48), location: 0.795), .init(color: ink.opacity(0.76), location: 1)]
+            : street ? [.init(color: ink.opacity(0), location: 0.52), .init(color: ink.opacity(0.38), location: 0.856), .init(color: ink.opacity(0.62), location: 1)]
             : [.init(color: ink.opacity(0), location: 0.34), .init(color: ink.opacity(0.8), location: 1)], startPoint: .top, endPoint: .bottom)
     }
 }
