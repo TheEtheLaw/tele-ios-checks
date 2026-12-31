@@ -1,0 +1,20 @@
+Living Room (dc6c004fd76a42d7f3f100a0a7f2d050): link on 18791, remote on 6467 and 6466, control on 18799
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: A phone says: remote: a check
+Living Room: forgot A phone
+stand-in remote, pairing ended: java.net.SocketException: Connection reset
+Living Room: pairing A phone: code on screen
+Living Room: pairing A phone: out of tries
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: IllegalStateException
+Living Room: forgot A phone
+Living Room: pairing Phone 1: code on screen
+Living Room: paired Phone 1
+stand-in remote, pairing ended: java.net.SocketException: Connection reset
+Living Room: forgot Phone 1
+stand-in remote, pair: java.net.SocketException: Socket closed
+stand-in remote, remote: java.net.SocketException: Socket closed
+Living Room: pairing Phone 1: code on screen
+Living Room: paired Phone 1

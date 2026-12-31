@@ -1,0 +1,42 @@
+12:55:47 iPhone 17 Pro is up
+== iPhone 17 Pro
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testKept]' passed (0.007 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testWords]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.016) seconds
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.NowTests testApps]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.NowTests testOthers]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.NowTests testShelf]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.008 (0.410) seconds
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' passed (0.127 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' passed (0.255 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' passed (4.908 seconds).
+Tests/TalkTests.swift:186: error: -[HomeRemoteTests.TalkTests testRemote] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HomeRemote.AtvError.needsPairing)")
+Tests/MacNet.swift:24: error: -[HomeRemoteTests.TalkTests testRemote] : failed: caught error: "timedOut"
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' failed (39.430 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' passed (0.522 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' passed (5.261 seconds).
+	 Executed 6 tests, with 2 failures (1 unexpected) in 50.503 (50.508) seconds
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' passed (0.004 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCurve]' passed (0.031 seconds).
+Test Case '-[HomeRemoteTests.WireTests testHashes]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessages]' passed (0.013 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' passed (0.130 seconds).
+Test Case '-[HomeRemoteTests.WireTests testReplies]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testRequest]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testStraight]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testTyping]' passed (0.003 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.192 (0.199) seconds
+	 Executed 24 tests, with 2 failures (1 unexpected) in 50.715 (51.138) seconds
+	 Executed 24 tests, with 2 failures (1 unexpected) in 50.715 (51.142) seconds
+UITests/ScreensTests.swift:194: error: -[HomeRemoteUITests.ScreensTests testDemo] : failed - "title" StaticText:  Low Tide Radio
+Test Case '-[HomeRemoteUITests.ScreensTests testDemo]' failed (166.750 seconds).
+UITests/ScreensTests.swift:275: error: -[HomeRemoteUITests.ScreensTests testTv] : failed - "One more code" StaticText isn't there
+Test Case '-[HomeRemoteUITests.ScreensTests testTv]' failed (56.432 seconds).
+Test Case '-[HomeRemoteUITests.ScreensTests testZSendOnly]' passed (59.356 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.363) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.367) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.371) seconds

@@ -1,0 +1,400 @@
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+}notificationsDebug: >>
+2026-12-31 13:09:26.047 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Setting tracking element input views: <<UIInputViewSet: 0x11aa20d80>; keyboard = [uninitialized]; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-31 13:09:26.047 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-31 13:09:26.047 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa20d80>; keyboard = [uninitialized]; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <UIWindowScene: 0x10a110400; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: D72CA796-41CA-47EA-8799-1B0193D42D93; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.047 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.048 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Moving from placement: <UIInputViewSetPlacementOnScreenWithAccessory> to placement: <UIInputViewSetPlacementOnScreenWithAccessory> (currentPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>)
+2026-12-31 13:09:26.048 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: <<UIInputViewSet: 0x11aa21a40>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-31 13:09:26.048 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: <<UIInputViewSet: 0x11aa20d80>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-31 13:09:26.049 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 0}]
+2026-12-31 13:09:26.050 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa20d80>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <UIWindowScene: 0x10a110400; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: D72CA796-41CA-47EA-8799-1B0193D42D93; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.051 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.056 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 13:09:26.060 Df HomeRemote[39555:1beff] [com.apple.KeyboardArbiter:Client] TX setWindowContextID:1891567687 windowState:Enabled level:5.0
+    focusContext:<contextID:1008184682 sceneID:com.qwerno.homeremote-default>
+2026-12-31 13:09:26.060 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: -[_UIKBFeedbackGenerator activateWithCompletionBlock:]
+2026-12-31 13:09:26.060 Df HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Releasing engine and players.
+2026-12-31 13:09:26.061 Df HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Recreating engine with reason -[_UIKBFeedbackGenerator activateWithCompletionBlock:]_block_invoke.
+2026-12-31 13:09:26.061 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11aa2a9d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.062 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11aa2a9d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.063 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.063 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.064 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.064 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.065 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.066 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.066 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.067 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.067 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.068 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.068 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.069 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.069 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.070 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:26.070 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:26.071 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+    "<BKSHIDKeyboardDevice: 0x10bda3c20> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+    "<BKSHIDKeyboardDevice: 0x10bda3c20> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-31 13:09:26.090 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.091 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.093 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-31 13:09:26.099 Df HomeRemote[39555:1beff] [com.apple.KeyboardArbiter:Client] RX keyboardArbiterClientHandle:Y
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.100 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.101 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.101 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.101 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.105 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.105 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.111 Df HomeRemote[39555:1cd03] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.119 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.155 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.156 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.156 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.156 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.156 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.156 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.176 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.176 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.176 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.177 Df HomeRemote[39555:1c8ff] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.181 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.244 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.245 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.255 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119833db0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.257 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119833db0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.262 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.263 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.279 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119833db0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.282 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119833db0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.283 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:26.560 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.564 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.564 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.565 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.566 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.566 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.566 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.566 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-31 13:09:26.567 Df HomeRemote[39555:1beff] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x119baf840; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-31 13:09:26.570 Df HomeRemote[39555:1cd03] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.599 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.677 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.678 Df HomeRemote[39555:1cd46] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.707 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.731 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.734 Df HomeRemote[39555:1cd46] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.740 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.761 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.763 Df HomeRemote[39555:1cea4] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.778 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.803 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.804 Df HomeRemote[39555:1bfda] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.814 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.825 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard sends inputEvent to kbd
+2026-12-31 13:09:26.831 Df HomeRemote[39555:1bfda] [com.apple.UIKit:KeyboardUI] Keyboard receives output from kbd
+2026-12-31 13:09:26.838 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.982 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:26.986 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:26.987 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:26.999 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.005 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.006 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.019 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.021 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.023 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.056 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.057 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.058 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.058 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.060 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.060 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.061 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.062 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.063 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-31 13:09:27.069 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.072 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.072 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.074 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.079 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.079 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.080 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.086 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.086 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.087 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.090 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.090 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.091 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.093 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.094 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.128 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.130 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.130 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.131 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.135 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.135 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.136 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.139 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.139 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.140 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.144 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.145 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.148 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.151 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.152 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.218 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-31 13:09:27.218 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.218 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:N
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 0 force: 0, fromBecomeFirstResponder: 0 (automaticKeyboard: 0, reloadIdentifier: E101FF03-DDCF-46ED-A541-898A4ED1FFFA)
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <(null): 0x0; >, automaticKeyboard: 0, force: 0
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 0, activeInstance: <UIKeyboardAutomatic: 0x119b71680; frame = {{0, 0}, {402, 233}}; alpha = 1.000000; isHidden = 0; tAMIC = 0>, self.isOnScreen: 1, requiresKBWhenFirstResponder: 0)
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2026-12-31 13:09:27.220 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
+2026-12-31 13:09:27.221 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x11aa21680>; (empty)>
+    "<BKSHIDKeyboardDevice: 0x10bdaa980> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+    "<BKSHIDKeyboardDevice: 0x10bdaa980> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+    "<BKSHIDKeyboardDevice: 0x10bdaa7c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+    "<BKSHIDKeyboardDevice: 0x10bdaa7c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-31 13:09:27.229 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputSessionChange] -_teardownExistingDelegate:<UITextField: 0x107268500> forSetDelegate:(nil) force:NO delayEndInputSession:NO
+2026-12-31 13:09:27.232 Df HomeRemote[39555:1cd46] [com.apple.network:path] nw_path_evaluator_cancel [D38418CF-5B61-4CFE-BCC2-A9C7E0914734] cancel
+2026-12-31 13:09:27.243 Df HomeRemote[39555:1beff] [com.apple.UIKit:SmartReply] Handling responseContextDidChange - existing: (null), new: (null)
+2026-12-31 13:09:27.248 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa21680>; (empty)> windowScene: <UIWindowScene: 0x10a110400; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: D72CA796-41CA-47EA-8799-1B0193D42D93; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.249 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 1; isMinimized: NO
+2026-12-31 13:09:27.250 Df HomeRemote[39555:1beff] [com.apple.KeyboardArbiter:Client] prepareToMoveKeyboard: set currentKeyboard:N
+2026-12-31 13:09:27.250 Df HomeRemote[39555:1beff] [com.apple.KeyboardArbiter:Client] TX signalKeyboardChanged
+2026-12-31 13:09:27.250 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards signalToProxyKeyboardChanged:onCompletion:]  Signaling keyboard changed <<<_UIKeyboardChangedInformation: 0x10a015f80>; appId (null) bundleId (null) animation fence <BKSAnimationFenceHandle:0x11a890c00 -> <CAFenceHandle:0x10a0c5a40 name=19 fence=54400000033 usable=YES>>; position {{0, 0}, {0, 0}}; animated YES; on screen NO; tracking NO; resizing NO; local NO, dock state: Unknown, hasValidNotif: NO>; source canvas com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.qwerno.homeremote-default; source display Main; source bundle com.qwerno.homeremote; host bundle (null); animation fence <BKSAnimationFenceHandle:0x11a890c00 -> <CAFenceHandle:0x10a0c5a40 name=19 fence=54400000033 usable=YES>>; position {{0, 0}, {0, 0}} (with IAV same); floating 0; on screen NO;  intersectable YES; snapshot YES>
+2026-12-31 13:09:27.250 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-31 13:09:27.250 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] Setting input views: <<UIInputViewSet: 0x11aa20300>; (empty)>
+2026-12-31 13:09:27.251 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.252 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.253 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.253 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.254 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.254 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.255 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.256 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.257 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa20300>; (empty)> windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.257 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] Moving from placement: <UIInputViewSetPlacementOnScreenWithAccessory> to placement: <UIInputViewSetPlacementOffScreenDown> (currentPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>)
+2026-12-31 13:09:27.260 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOffScreenDown>
+2026-12-31 13:09:27.262 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.263 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.265 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.266 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.268 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.268 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.269 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11a894a00; role: _UIScreenBasedSceneSession; persistentIdentifier: F93F9E26-4CAB-4E4C-9F48-2DFC38136862; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.269 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-31 13:09:27.270 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] Tracking provider: moveFromPlacement: <UIInputViewSetPlacementOnScreenWithAccessory> toPlacement: <UIInputViewSetPlacementOffScreenDown> update to: {{0, 874}, {402, 335}}
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = "0.3833";
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+}notificationsDebug: >>
+2026-12-31 13:09:27.271 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardLayoutGuide] changeSizingConstants: size is changing [not transitioning] to {402, 0} [previous size: {402, 335}]
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Setting tracking element input views: <<UIInputViewSet: 0x11aa215c0>; (empty)>
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 0} [previous size={402, 0}]
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Placeholder height changed from 335.0 to 0.0
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa215c0>; (empty)> windowScene: <UIWindowScene: 0x10a110400; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: D72CA796-41CA-47EA-8799-1B0193D42D93; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Moving from placement: <UIInputViewSetPlacementOnScreenWithAccessory> to placement: <UIInputViewSetPlacementOffScreenDown> (currentPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>)
+2026-12-31 13:09:27.278 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOffScreenDown>
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 13:09:27.281 A  HomeRemote[39555:1beff] (UIKitCore) send control actions
+2026-12-31 13:09:27.282 Df HomeRemote[39555:1beff] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 13:09:27.312 Df HomeRemote[39555:1bfda] [com.apple.foundation.filecoordination:claims] Read options: 0 -- URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/D3272FD2-1CA0-4534-B4AE-03060D13A6FD/data/Containers/Shared/AppGroup/8F60AA83-0E1D-4280-91F6-B4C8CA079FF9/Kept/tvs.json -- purposeID: 49D91BAC-7D25-47AA-A84A-170FDA8E5EFF -- claimID: 39107BD2-1AE4-4BC4-A852-4DDAD73878A3
+2026-12-31 13:09:27.345 Df HomeRemote[39555:1cea4] [com.apple.foundation.filecoordination:claims] Claim 39107BD2-1AE4-4BC4-A852-4DDAD73878A3 granted in client
+2026-12-31 13:09:27.345 Df HomeRemote[39555:1cea4] [com.apple.foundation.filecoordination:claims] Claim 39107BD2-1AE4-4BC4-A852-4DDAD73878A3 invoked in client
+2026-12-31 13:09:27.354 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 641C2EFE-52F2-4CA1-B9CB-6AC5D7C428A3 192.168.64.3:18791 tcp, attribution: developer, context: Default Network Context (private), proc: 32328340-874E-3C5B-A7CD-A9B86E174CA4, delegated upid: 0, prohibited types: cellular] start
+2026-12-31 13:09:27.355 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 192.168.64.3:18791 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-31 13:09:27.355 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 192.168.64.3:18791 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 23D19C04-E2E0-4A41-87E6-4A739144C611
+2026-12-31 13:09:27.357 Df HomeRemote[39555:1beff] [com.apple.xpc:connection] [0x11a879e00] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 13:09:27.365 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.009s
+2026-12-31 13:09:27.365 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C24] reporting state preparing
+2026-12-31 13:09:27.393 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_socket_handle_socket_event [C24:1] Socket received CONNECTED event
+2026-12-31 13:09:27.394 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_flow_connected [C24 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-31 13:09:27.394 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 192.168.64.3:18791 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.038s
+2026-12-31 13:09:27.394 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C24] reporting state ready
+2026-12-31 13:09:27.691 Df HomeRemote[39555:1beff] [com.apple.KeyboardArbiter:Client] TX setWindowContextID:1891567687 windowState:Disabled level:5.0
+    focusContext:<contextID:1008184682 sceneID:com.qwerno.homeremote-default>
+2026-12-31 13:09:27.703 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: <<UIInputViewSet: 0x11aa20d80>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x10a10d880; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-31 13:09:27.704 Df HomeRemote[39555:1beff] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: <<UIInputViewSet: 0x11aa215c0>; (empty)>
+2026-12-31 13:09:27.707 Df HomeRemote[39555:1beff] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x11aa215c0>; (empty)> windowScene: <UIWindowScene: 0x10a110400; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: D72CA796-41CA-47EA-8799-1B0193D42D93; activationState: UISceneActivationStateForegroundActive>
+2026-12-31 13:09:27.710 Df HomeRemote[39555:1cd46] [com.apple.network:path] nw_path_evaluator_start [6D5651F9-BD52-439C-809B-E5A82D6F3A97 <NULL> generic, multipath service: handover, attribution: developer]
+	path: satisfied (Path is satisfied), interface: en0
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 13:09:27.718 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] Change from input view set: <<UIInputViewSet: 0x11aa212c0>; keyboard = <UIKeyboardAutomatic: 0x119b71680; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x119ba0000>>%; assistant = <TUISystemInputAssistantView: 0x10a25d500; frame = (0 0; 402 44); >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x11a887c00; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-31 13:09:27.718 Df HomeRemote[39555:1beff] [com.apple.UIKit:InputWindowController] Change to input view set: <<UIInputViewSet: 0x11aa20300>; (empty)>
+2026-12-31 13:09:27.952 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x119831980 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:27.979 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41da40 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.007 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41da40 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.068 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41dec0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.077 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41dec0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.087 E  HomeRemote[39555:1c8f4] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41cd80 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.093 E  HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11c41cd80 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-31 13:09:28.094 Df HomeRemote[39555:1c8f4] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-31 13:09:28.094 Df HomeRemote[39555:1c8f4] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-31 13:09:28.094 Df HomeRemote[39555:1c8f4] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-31 13:09:28.094 Df HomeRemote[39555:1c8f4] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10a1e92c0>: Preheating CoreHaptics.
+2026-12-31 13:09:28.226 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_socket_handle_socket_event [C24:1] Socket received READ_CLOSE event
+2026-12-31 13:09:28.226 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 641C2EFE-52F2-4CA1-B9CB-6AC5D7C428A3 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:28.226 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C24 641C2EFE-52F2-4CA1-B9CB-6AC5D7C428A3 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancelled
+	[C24 23D19C04-E2E0-4A41-87E6-4A739144C611 192.168.64.3:62458<->192.168.64.3:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.871s, TCP @0.009s took 0.029s
+	bytes in/out: 215/337, packets in/out: 3/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:28.226 Df HomeRemote[39555:1c8ff] [com.apple.foundation.filecoordination:claims] Write options: 4 -- URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/D3272FD2-1CA0-4534-B4AE-03060D13A6FD/data/Containers/Shared/AppGroup/8F60AA83-0E1D-4280-91F6-B4C8CA079FF9/Kept/tvs.json -- purposeID: 4CE48A96-445C-4F0F-B58D-01C57F795689 -- claimID: 5E9B8C6C-710A-45CD-B8E8-C9DD277A80CF
+2026-12-31 13:09:28.227 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C24] reporting state cancelled
+2026-12-31 13:09:28.237 Df HomeRemote[39555:1bfda] [com.apple.foundation.filecoordination:claims] Claim 5E9B8C6C-710A-45CD-B8E8-C9DD277A80CF granted in client
+2026-12-31 13:09:28.237 Df HomeRemote[39555:1bfda] [com.apple.foundation.filecoordination:claims] Claim 5E9B8C6C-710A-45CD-B8E8-C9DD277A80CF invoked in client
+2026-12-31 13:09:28.275 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C22 0CC8BA38-C797-404F-956B-75446E88D202 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:28.275 Df HomeRemote[39555:1cd46] [com.apple.network:connection] [C22 0CC8BA38-C797-404F-956B-75446E88D202 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancelled
+	[C22 23D19C04-E2E0-4A41-87E6-4A739144C611 192.168.64.3:62392<->192.168.64.3:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 6.161s, TCP @0.000s took 0.001s
+	bytes in/out: 18620/276, packets in/out: 3/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:28.275 Df HomeRemote[39555:1cd46] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C22] reporting state cancelled
+2026-12-31 13:09:28.466 Df HomeRemote[39555:1c8ff] [com.apple.network:connection] nw_socket_handle_socket_event [C23:1] Socket received READ_CLOSE event
+2026-12-31 13:09:28.466 Df HomeRemote[39555:1c8ff] [com.apple.network:connection] [C23 B43D372A-961A-4550-B06E-70C908279B34 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:28.466 Df HomeRemote[39555:1c8ff] [com.apple.network:connection] [C23 B43D372A-961A-4550-B06E-70C908279B34 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancelled
+	[C23 23D19C04-E2E0-4A41-87E6-4A739144C611 192.168.64.3:62393<->192.168.64.3:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 6.338s, TCP @0.000s took 0.005s
+	bytes in/out: 21111/276, packets in/out: 4/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:28.466 Df HomeRemote[39555:1c8ff] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C23] reporting state cancelled
+2026-12-31 13:09:28.721 Df HomeRemote[39555:1beff] [com.apple.UIKit:Feedback] generator <UINotificationFeedbackGenerator: 0x11c4745a0> cannot play feedback <nil: 0x0> (enabled=0)
+2026-12-31 13:09:29.507 Df HomeRemote[39555:1beff] [com.apple.foundation.filecoordination:claims] Read options: 80000000 -- URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/D3272FD2-1CA0-4534-B4AE-03060D13A6FD/data/Containers/Shared/AppGroup/8F60AA83-0E1D-4280-91F6-B4C8CA079FF9/Kept/tvs.json -- purposeID: 38F19CA7-9B60-445E-A9A1-3A99BD50EECC -- claimID: A67D3F67-EA98-4F92-AD37-EC7C5AB9437E
+2026-12-31 13:09:29.511 Df HomeRemote[39555:1cd03] [com.apple.foundation.filecoordination:claims] Claim A67D3F67-EA98-4F92-AD37-EC7C5AB9437E granted in client
+2026-12-31 13:09:29.511 Df HomeRemote[39555:1cd03] [com.apple.foundation.filecoordination:claims] Claim A67D3F67-EA98-4F92-AD37-EC7C5AB9437E invoked in client
+2026-12-31 13:09:29.512 Df HomeRemote[39555:1c8f4] [com.apple.network:connection] [C25 10369795-84C1-48E6-BD41-1445FD970ECA 192.168.64.3:18791 tcp, attribution: developer, context: Default Network Context (private), proc: 32328340-874E-3C5B-A7CD-A9B86E174CA4, delegated upid: 0, prohibited types: cellular] start
+2026-12-31 13:09:29.512 Df HomeRemote[39555:1c8f4] [com.apple.network:connection] [C25 192.168.64.3:18791 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-31 13:09:29.512 Df HomeRemote[39555:1c8f4] [com.apple.network:connection] [C25 192.168.64.3:18791 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 23D19C04-E2E0-4A41-87E6-4A739144C611
+2026-12-31 13:09:29.512 Df HomeRemote[39555:1c8f4] [com.apple.network:connection] [C25 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.000s
+2026-12-31 13:09:29.512 Df HomeRemote[39555:1c8f4] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C25] reporting state preparing
+2026-12-31 13:09:29.513 Df HomeRemote[39555:1cd03] [com.apple.network:connection] nw_socket_handle_socket_event [C25:1] Socket received CONNECTED event
+2026-12-31 13:09:29.513 Df HomeRemote[39555:1cd03] [com.apple.network:connection] nw_flow_connected [C25 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-31 13:09:29.513 Df HomeRemote[39555:1cd03] [com.apple.network:connection] [C25 192.168.64.3:18791 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.001s
+2026-12-31 13:09:29.513 Df HomeRemote[39555:1cd03] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C25] reporting state ready
+2026-12-31 13:09:29.518 Df HomeRemote[39555:1cd03] [com.apple.network:connection] [C25 10369795-84C1-48E6-BD41-1445FD970ECA 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:29.518 Df HomeRemote[39555:1cd03] [com.apple.network:connection] [C25 10369795-84C1-48E6-BD41-1445FD970ECA 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancelled
+	[C25 23D19C04-E2E0-4A41-87E6-4A739144C611 192.168.64.3:62491<->192.168.64.3:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.006s, TCP @0.000s took 0.001s
+	bytes in/out: 256/244, packets in/out: 2/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:29.518 Df HomeRemote[39555:1cd03] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C25] reporting state cancelled
+2026-12-31 13:09:30.016 Df HomeRemoteUITests-Runner[38857:1baa6] [com.apple.network:connection] [C5 16AC4B9E-7A66-414B-80EA-F13F3D6653E5 127.0.0.1:18799 tcp, attribution: developer, context: Default Network Context (private), proc: 4B3AB1DC-491B-3CC2-B11F-778E188053BF, delegated upid: 0, prohibited types: cellular] start
+2026-12-31 13:09:30.016 Df HomeRemoteUITests-Runner[38857:1baa6] [com.apple.network:connection] [C5 127.0.0.1:18799 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-31 13:09:30.016 Df HomeRemoteUITests-Runner[38857:1baa6] [com.apple.network:connection] [C5 127.0.0.1:18799 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 7D849507-D1EE-442D-80E0-29BA3BC6888B
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1baa6] [com.apple.network:connection] [C5 127.0.0.1:18799 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.000s
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1baa6] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state preparing
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1cac3] [com.apple.network:connection] nw_socket_handle_socket_event [C5:1] Socket received CONNECTED event
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1cac3] [com.apple.network:connection] nw_flow_connected [C5 127.0.0.1:18799 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1cac3] [com.apple.network:connection] [C5 127.0.0.1:18799 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.001s
+2026-12-31 13:09:30.017 Df HomeRemoteUITests-Runner[38857:1cac3] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state ready
+2026-12-31 13:09:30.091 Df HomeRemoteUITests-Runner[38857:1c7f4] [com.apple.network:connection] nw_socket_handle_socket_event [C5:1] Socket received READ_CLOSE event
+2026-12-31 13:09:30.092 Df HomeRemoteUITests-Runner[38857:1c7f4] [com.apple.network:connection] [C5 16AC4B9E-7A66-414B-80EA-F13F3D6653E5 127.0.0.1:18799 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:30.093 Df HomeRemoteUITests-Runner[38857:1c7f4] [com.apple.network:connection] [C5 16AC4B9E-7A66-414B-80EA-F13F3D6653E5 127.0.0.1:18799 tcp, no cellular, attribution: developer] cancelled
+	[C5 7D849507-D1EE-442D-80E0-29BA3BC6888B 127.0.0.1:62501<->127.0.0.1:18799]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.076s, TCP @0.000s took 0.001s
+	bytes in/out: 558/91, packets in/out: 3/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:30.093 Df HomeRemoteUITests-Runner[38857:1c7f4] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state cancelled
+2026-12-31 13:09:30.708 Df HomeRemote[39555:1beff] [com.apple.foundation.filecoordination:claims] Read options: 80000000 -- URL: file:///Users/runner/Library/Developer/CoreSimulator/Devices/D3272FD2-1CA0-4534-B4AE-03060D13A6FD/data/Containers/Shared/AppGroup/8F60AA83-0E1D-4280-91F6-B4C8CA079FF9/Kept/tvs.json -- purposeID: 2D2854C0-8F22-4931-A5CB-05134C3EEE79 -- claimID: EEDBFABD-28E1-4019-AA03-0F0D83DF7812
+2026-12-31 13:09:30.854 Df HomeRemote[39555:1c009] [com.apple.foundation.filecoordination:claims] Claim EEDBFABD-28E1-4019-AA03-0F0D83DF7812 granted in client
+2026-12-31 13:09:30.854 Df HomeRemote[39555:1c009] [com.apple.foundation.filecoordination:claims] Claim EEDBFABD-28E1-4019-AA03-0F0D83DF7812 invoked in client
+2026-12-31 13:09:30.869 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 B6C00F6A-02AE-48A7-B214-0A443A85F59C 192.168.64.3:18791 tcp, attribution: developer, context: Default Network Context (private), proc: 32328340-874E-3C5B-A7CD-A9B86E174CA4, delegated upid: 0, prohibited types: cellular] start
+2026-12-31 13:09:30.869 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 192.168.64.3:18791 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-31 13:09:30.870 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 192.168.64.3:18791 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 23D19C04-E2E0-4A41-87E6-4A739144C611
+2026-12-31 13:09:30.871 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.002s
+2026-12-31 13:09:30.872 Df HomeRemote[39555:1c029] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C26] reporting state preparing
+2026-12-31 13:09:30.879 Df HomeRemote[39555:1c029] [com.apple.network:connection] nw_socket_handle_socket_event [C26:1] Socket received CONNECTED event
+2026-12-31 13:09:30.880 Df HomeRemote[39555:1c029] [com.apple.network:connection] nw_flow_connected [C26 192.168.64.3:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-31 13:09:30.883 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 192.168.64.3:18791 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.011s
+2026-12-31 13:09:30.885 Df HomeRemote[39555:1c029] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C26] reporting state ready
+2026-12-31 13:09:30.942 Df HomeRemote[39555:1c009] [com.apple.network:connection] nw_socket_handle_socket_event [C26:1] Socket received READ_CLOSE event
+2026-12-31 13:09:30.958 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 B6C00F6A-02AE-48A7-B214-0A443A85F59C 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancel
+2026-12-31 13:09:30.958 Df HomeRemote[39555:1c029] [com.apple.network:connection] [C26 B6C00F6A-02AE-48A7-B214-0A443A85F59C 192.168.64.3:18791 tcp, no cellular, attribution: developer] cancelled
+	[C26 23D19C04-E2E0-4A41-87E6-4A739144C611 192.168.64.3:62513<->192.168.64.3:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.088s, TCP @0.002s took 0.009s
+	bytes in/out: 256/244, packets in/out: 3/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-31 13:09:30.958 Df HomeRemote[39555:1c029] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C26] reporting state cancelled
+2026-12-31 13:09:36.944 Df HomeRemoteUITests-Runner[38857:1cac3] [com.apple.xpc:connection] [0x107a02bc0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED

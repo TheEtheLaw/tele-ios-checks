@@ -1,0 +1,1008 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project HomeRemote.xcodeproj -scheme HomeRemote -destination id=D3272FD2-1CA0-4534-B4AE-03060D13A6FD -derivedDataPath build -resultBundlePath out/1.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/tele-ios-checks/tele-ios-checks/out/1.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:D3272FD2-1CA0-4534-B4AE-03060D13A6FD, OS:26.5, name:Phone 1 }
+{ platform:iOS Simulator, arch:x86_64, id:D3272FD2-1CA0-4534-B4AE-03060D13A6FD, OS:26.5, name:Phone 1 }
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-31 12:59:58.795461+0000 HomeRemote[13159:47130] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 13:00:11.595526+0000 HomeRemote[13159:47130] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 13:00:11.644630+0000 HomeRemote[13159:47130] [error] building pipeline primitive_color-fma6ca8feba4 took 12.852991 seconds
+2026-12-31 13:00:11.929730+0000 HomeRemote[13159:62057] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 13:00:12.832127+0000 HomeRemote[13159:63400] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-31 13:00:22.457.
+Test Suite 'HomeRemoteTests.xctest' started at 2026-12-31 13:00:22.460.
+Test Suite 'KeptTests' started at 2026-12-31 13:00:22.460.
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' started.
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testKept]' started.
+Test Case '-[HomeRemoteTests.KeptTests testKept]' passed (0.007 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testWords]' started.
+Test Case '-[HomeRemoteTests.KeptTests testWords]' passed (0.001 seconds).
+Test Suite 'KeptTests' passed at 2026-12-31 13:00:22.476.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.016) seconds
+Test Suite 'NowTests' started at 2026-12-31 13:00:22.478.
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' started.
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.NowTests testApps]' started.
+Test Case '-[HomeRemoteTests.NowTests testApps]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.NowTests testOthers]' started.
+Test Case '-[HomeRemoteTests.NowTests testOthers]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.NowTests testShelf]' started.
+Test Case '-[HomeRemoteTests.NowTests testShelf]' passed (0.001 seconds).
+Test Suite 'NowTests' passed at 2026-12-31 13:00:22.888.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.008 (0.410) seconds
+Test Suite 'TalkTests' started at 2026-12-31 13:00:22.889.
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' started.
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' passed (0.127 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' started.
+2026-12-31 13:00:23.020369+0000 HomeRemote[13159:63436] [connection] nw_socket_handle_socket_event [C3:1] Socket SO_ERROR [61: Connection refused]
+2026-12-31 13:00:23.020717+0000 HomeRemote[13159:63436] [connection] nw_endpoint_flow_failed_with_error [C3 127.0.0.1:18790 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' passed (0.255 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' started.
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' passed (4.908 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' started.
+2026-12-31 13:00:33.283609+0000 HomeRemote[13159:63436] [connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C32] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-31 13:00:33.283845+0000 HomeRemote[13159:63436] [connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C32] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-31 13:00:33.283914+0000 HomeRemote[13159:63436] [connection] nw_connection_copy_connected_local_endpoint_block_invoke [C32] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-31 13:00:33.283956+0000 HomeRemote[13159:63436] [connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C32] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+2026-12-31 13:00:42.248967+0000 HomeRemote[13159:63437] [connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C33] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-31 13:00:42.249243+0000 HomeRemote[13159:63437] [connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C33] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-31 13:00:42.249318+0000 HomeRemote[13159:63437] [connection] nw_connection_copy_connected_local_endpoint_block_invoke [C33] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-31 13:00:42.249370+0000 HomeRemote[13159:63437] [connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C33] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+/Users/runner/work/tele-ios-checks/tele-ios-checks/Tests/TalkTests.swift:186: error: -[HomeRemoteTests.TalkTests testRemote] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HomeRemote.AtvError.needsPairing)")
+/Users/runner/work/tele-ios-checks/tele-ios-checks/Tests/MacNet.swift:24: error: -[HomeRemoteTests.TalkTests testRemote] : failed: caught error: "timedOut"
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' failed (39.430 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' started.
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' passed (0.522 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' started.
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' passed (5.261 seconds).
+Test Suite 'TalkTests' failed at 2026-12-31 13:01:13.397.
+	 Executed 6 tests, with 2 failures (1 unexpected) in 50.503 (50.508) seconds
+Test Suite 'WireTests' started at 2026-12-31 13:01:13.399.
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' started.
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' passed (0.004 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' started.
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCurve]' started.
+Test Case '-[HomeRemoteTests.WireTests testCurve]' passed (0.031 seconds).
+Test Case '-[HomeRemoteTests.WireTests testHashes]' started.
+Test Case '-[HomeRemoteTests.WireTests testHashes]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessages]' started.
+Test Case '-[HomeRemoteTests.WireTests testMessages]' passed (0.013 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' started.
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' started.
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' passed (0.130 seconds).
+Test Case '-[HomeRemoteTests.WireTests testReplies]' started.
+Test Case '-[HomeRemoteTests.WireTests testReplies]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testRequest]' started.
+Test Case '-[HomeRemoteTests.WireTests testRequest]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testStraight]' started.
+Test Case '-[HomeRemoteTests.WireTests testStraight]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testTyping]' started.
+Test Case '-[HomeRemoteTests.WireTests testTyping]' passed (0.003 seconds).
+Test Suite 'WireTests' passed at 2026-12-31 13:01:13.597.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.192 (0.199) seconds
+Test Suite 'HomeRemoteTests.xctest' failed at 2026-12-31 13:01:13.598.
+	 Executed 24 tests, with 2 failures (1 unexpected) in 50.715 (51.138) seconds
+Test Suite 'All tests' failed at 2026-12-31 13:01:13.599.
+	 Executed 24 tests, with 2 failures (1 unexpected) in 50.715 (51.142) seconds
+2026-12-31 13:03:10.917006+0000 HomeRemoteUITests-Runner[27105:82193] [Default] Running tests...
+2026-12-31 13:03:11.540532+0000 HomeRemoteUITests-Runner[27105:83850] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 13:03:11.586066+0000 HomeRemoteUITests-Runner[27105:83849] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[27105]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b33c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10b370398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-31 13:04:03.389.
+Test Suite 'HomeRemoteUITests.xctest' started at 2026-12-31 13:04:03.393.
+Test Suite 'ScreensTests' started at 2026-12-31 13:04:03.393.
+Test Case '-[HomeRemoteUITests.ScreensTests testDemo]' started.
+    t =     0.00s Start Test at 2026-12-31 13:04:03.394
+    t =     1.55s Set Up
+    t =     1.57s Open com.qwerno.homeremote
+    t =     1.57s     Launch com.qwerno.homeremote
+2026-12-31 13:04:10.151 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 13:04:10.151 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.20s         Setting up automation session
+    t =    23.92s         Wait for com.qwerno.homeremote to idle
+    t =    30.91s Checking existence of `"Pick your TV" StaticText`
+    t =    32.03s Checking existence of `"NotificationShortLookView" Other`
+    t =    32.85s Added attachment named '1 first screen'
+    t =    32.85s Checking existence of `"No TV here? Try the demo" Button`
+    t =    32.90s Tap "No TV here? Try the demo" Button
+    t =    32.91s     Wait for com.qwerno.homeremote to idle
+    t =    32.92s     Find the "No TV here? Try the demo" Button
+    t =    32.93s     Check for interrupting elements affecting "No TV here? Try the demo" Button
+    t =    33.00s     Synthesize event
+    t =    33.51s     Wait for com.qwerno.homeremote to idle
+    t =    33.63s Checking existence of `"Type the code on your TV" StaticText`
+    t =    33.68s Waiting 8.0s for "Type the code on your TV" StaticText to exist
+    t =    34.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Type the code on your TV" StaticText`
+    t =    34.73s         Checking existence of `"Type the code on your TV" StaticText`
+    t =    34.75s Tap "1" Button
+    t =    34.75s     Wait for com.qwerno.homeremote to idle
+    t =    34.75s     Find the "1" Button
+    t =    34.77s     Check for interrupting elements affecting "1" Button
+    t =    34.79s     Synthesize event
+    t =    35.14s     Wait for com.qwerno.homeremote to idle
+    t =    35.14s Tap "1" Button
+    t =    35.14s     Wait for com.qwerno.homeremote to idle
+    t =    35.16s     Find the "1" Button
+    t =    35.21s     Check for interrupting elements affecting "1" Button
+    t =    35.25s     Synthesize event
+    t =    35.55s     Wait for com.qwerno.homeremote to idle
+    t =    35.56s Tap "1" Button
+    t =    35.56s     Wait for com.qwerno.homeremote to idle
+    t =    35.56s     Find the "1" Button
+    t =    35.58s     Check for interrupting elements affecting "1" Button
+    t =    35.61s     Synthesize event
+    t =    35.92s     Wait for com.qwerno.homeremote to idle
+    t =    35.92s Tap "1" Button
+    t =    35.92s     Wait for com.qwerno.homeremote to idle
+    t =    35.92s     Find the "1" Button
+    t =    35.94s     Check for interrupting elements affecting "1" Button
+    t =    35.98s     Synthesize event
+    t =    36.28s     Wait for com.qwerno.homeremote to idle
+    t =    36.29s Tap "1" Button
+    t =    36.29s     Wait for com.qwerno.homeremote to idle
+    t =    36.30s     Find the "1" Button
+    t =    36.32s     Check for interrupting elements affecting "1" Button
+    t =    36.36s     Synthesize event
+    t =    36.67s     Wait for com.qwerno.homeremote to idle
+    t =    36.67s Tap "1" Button
+    t =    36.67s     Wait for com.qwerno.homeremote to idle
+    t =    36.68s     Find the "1" Button
+    t =    36.74s     Check for interrupting elements affecting "1" Button
+    t =    36.79s     Synthesize event
+    t =    37.08s     Wait for com.qwerno.homeremote to idle
+    t =    37.14s Checking existence of `"pairing line" StaticText`
+    t =    37.21s Find the "pairing line" StaticText
+    t =    37.29s Find the "pairing line" StaticText
+    t =    37.33s Tap "4" Button
+    t =    37.33s     Wait for com.qwerno.homeremote to idle
+    t =    37.34s     Find the "4" Button
+    t =    37.36s     Check for interrupting elements affecting "4" Button
+    t =    37.41s     Synthesize event
+    t =    37.73s     Wait for com.qwerno.homeremote to idle
+    t =    37.76s Tap "8" Button
+    t =    37.76s     Wait for com.qwerno.homeremote to idle
+    t =    37.77s     Find the "8" Button
+    t =    37.81s     Check for interrupting elements affecting "8" Button
+    t =    37.87s     Synthesize event
+    t =    38.20s     Wait for com.qwerno.homeremote to idle
+    t =    38.22s Tap "2" Button
+    t =    38.22s     Wait for com.qwerno.homeremote to idle
+    t =    38.25s     Find the "2" Button
+    t =    38.31s     Check for interrupting elements affecting "2" Button
+    t =    38.38s     Synthesize event
+    t =    38.68s     Wait for com.qwerno.homeremote to idle
+    t =    38.69s Tap "9" Button
+    t =    38.69s     Wait for com.qwerno.homeremote to idle
+    t =    38.72s     Find the "9" Button
+    t =    38.86s     Check for interrupting elements affecting "9" Button
+    t =    38.92s     Synthesize event
+    t =    39.25s     Wait for com.qwerno.homeremote to idle
+    t =    39.26s Checking existence of `"NotificationShortLookView" Other`
+    t =    39.80s Added attachment named '2 first code'
+    t =    39.80s Tap "1" Button
+    t =    39.80s     Wait for com.qwerno.homeremote to idle
+    t =    39.81s     Find the "1" Button
+    t =    39.89s     Check for interrupting elements affecting "1" Button
+    t =    39.94s     Synthesize event
+    t =    40.27s     Wait for com.qwerno.homeremote to idle
+    t =    40.28s Tap "3" Button
+    t =    40.28s     Wait for com.qwerno.homeremote to idle
+    t =    40.28s     Find the "3" Button
+    t =    40.32s     Check for interrupting elements affecting "3" Button
+    t =    40.38s     Synthesize event
+    t =    40.73s     Wait for com.qwerno.homeremote to idle
+    t =    40.74s Checking existence of `"One more code" StaticText`
+    t =    40.83s Waiting 8.0s for "One more code" StaticText to exist
+    t =    41.85s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    41.85s         Checking existence of `"One more code" StaticText`
+    t =    42.01s Tap "7" Button
+    t =    42.02s     Wait for com.qwerno.homeremote to idle
+    t =    42.03s     Find the "7" Button
+    t =    42.12s     Check for interrupting elements affecting "7" Button
+    t =    42.20s     Synthesize event
+    t =    42.50s     Wait for com.qwerno.homeremote to idle
+    t =    42.50s Tap "C" Button
+    t =    42.50s     Wait for com.qwerno.homeremote to idle
+    t =    42.52s     Find the "C" Button
+    t =    42.63s     Check for interrupting elements affecting "C" Button
+    t =    42.66s     Synthesize event
+    t =    42.97s     Wait for com.qwerno.homeremote to idle
+    t =    42.97s Tap "4" Button
+    t =    42.97s     Wait for com.qwerno.homeremote to idle
+    t =    42.98s     Find the "4" Button
+    t =    43.03s     Check for interrupting elements affecting "4" Button
+    t =    43.06s     Synthesize event
+    t =    43.38s     Wait for com.qwerno.homeremote to idle
+    t =    43.38s Checking existence of `"NotificationShortLookView" Other`
+    t =    43.72s Added attachment named '3 second code'
+    t =    43.73s Tap "1" Button
+    t =    43.73s     Wait for com.qwerno.homeremote to idle
+    t =    43.74s     Find the "1" Button
+    t =    43.78s     Check for interrupting elements affecting "1" Button
+    t =    43.84s     Synthesize event
+    t =    44.17s     Wait for com.qwerno.homeremote to idle
+    t =    44.17s Tap "E" Button
+    t =    44.17s     Wait for com.qwerno.homeremote to idle
+    t =    44.18s     Find the "E" Button
+    t =    44.39s     Check for interrupting elements affecting "E" Button
+    t =    44.52s     Synthesize event
+    t =    44.95s     Wait for com.qwerno.homeremote to idle
+    t =    44.97s Tap "9" Button
+    t =    44.97s     Wait for com.qwerno.homeremote to idle
+    t =    44.97s     Find the "9" Button
+    t =    45.08s     Check for interrupting elements affecting "9" Button
+    t =    45.12s     Synthesize event
+    t =    45.43s     Wait for com.qwerno.homeremote to idle
+    t =    45.70s Checking existence of `"tv" Button`
+    t =    46.22s Checking existence of `"tv" Button`
+    t =    46.54s Find the "tv" Button
+    t =    46.80s Find the "tv" Button
+    t =    46.98s Checking existence of `"title" StaticText`
+    t =    47.02s Find the "title" StaticText
+    t =    47.04s Find the "title" StaticText
+    t =    47.78s Checking existence of `"NotificationShortLookView" Other`
+    t =    48.27s Added attachment named '4 remote'
+    t =    48.27s Checking existence of `"Pause" Button`
+    t =    48.31s Tap "Pause" Button[0.50, 0.50]
+    t =    48.31s     Wait for com.qwerno.homeremote to idle
+    t =    48.32s     Find the "Pause" Button
+    t =    48.37s     Check for interrupting elements affecting "Pause" Button
+    t =    48.45s     Synthesize event
+    t =    48.45s         Find the "Pause" Button
+    t =    48.54s         Find the "Pause" Button
+    t =    48.64s         Find the "Pause" Button
+    t =    48.97s     Wait for com.qwerno.homeremote to idle
+    t =    48.97s Checking existence of `"Play" Button`
+    t =    49.06s Checking existence of `"Play" Button`
+    t =    49.12s Tap "Play" Button[0.50, 0.50]
+    t =    49.12s     Wait for com.qwerno.homeremote to idle
+    t =    49.12s     Find the "Play" Button
+    t =    49.23s     Check for interrupting elements affecting "Play" Button
+    t =    49.39s     Synthesize event
+    t =    49.39s         Find the "Play" Button
+    t =    49.51s         Find the "Play" Button
+    t =    49.56s         Find the "Play" Button
+    t =    49.91s     Wait for com.qwerno.homeremote to idle
+    t =    49.92s Checking existence of `"Back" Button`
+    t =    49.99s Tap "Back" Button[0.50, 0.50]
+    t =    49.99s     Wait for com.qwerno.homeremote to idle
+    t =    49.99s     Find the "Back" Button
+    t =    50.02s     Check for interrupting elements affecting "Back" Button
+    t =    50.07s     Synthesize event
+    t =    50.07s         Find the "Back" Button
+    t =    50.13s         Find the "Back" Button
+    t =    50.18s         Find the "Back" Button
+    t =    50.52s     Wait for com.qwerno.homeremote to idle
+    t =    50.53s Checking existence of `"line" StaticText`
+    t =    50.57s Find the "line" StaticText
+    t =    50.58s Find the "line" StaticText
+    t =    50.60s Checking existence of `"Right" Button`
+    t =    50.67s Tap "Right" Button[0.50, 0.50]
+    t =    50.67s     Wait for com.qwerno.homeremote to idle
+    t =    50.67s     Find the "Right" Button
+    t =    50.77s     Check for interrupting elements affecting "Right" Button
+    t =    50.81s     Synthesize event
+    t =    50.81s         Find the "Right" Button
+    t =    50.88s         Find the "Right" Button
+    t =    50.95s         Find the "Right" Button
+    t =    51.35s     Wait for com.qwerno.homeremote to idle
+    t =    51.36s Checking existence of `"title" StaticText`
+    t =    51.40s Find the "title" StaticText
+    t =    51.44s Find the "title" StaticText
+    t =    51.50s Checking existence of `"OK" Button`
+    t =    51.54s Tap "OK" Button[0.50, 0.50]
+    t =    51.54s     Wait for com.qwerno.homeremote to idle
+    t =    51.55s     Find the "OK" Button
+    t =    51.69s     Check for interrupting elements affecting "OK" Button
+    t =    51.75s     Synthesize event
+    t =    51.75s         Find the "OK" Button
+    t =    51.87s         Find the "OK" Button
+    t =    51.93s         Find the "OK" Button
+    t =    52.26s     Wait for com.qwerno.homeremote to idle
+    t =    52.27s Checking existence of `"line" StaticText`
+    t =    52.30s Find the "line" StaticText
+    t =    52.31s Find the "line" StaticText
+    t =    52.36s Checking existence of `"Volume up" Button`
+    t =    52.46s Tap "Volume up" Button[0.50, 0.50]
+    t =    52.46s     Wait for com.qwerno.homeremote to idle
+    t =    52.47s     Find the "Volume up" Button
+    t =    52.57s     Check for interrupting elements affecting "Volume up" Button
+    t =    52.60s     Synthesize event
+    t =    52.60s         Find the "Volume up" Button
+    t =    52.69s         Find the "Volume up" Button
+    t =    52.83s         Find the "Volume up" Button
+    t =    53.25s     Wait for com.qwerno.homeremote to idle
+    t =    53.26s Checking existence of `"tv" Button`
+    t =    53.40s Find the "tv" Button
+    t =    53.48s Find the "tv" Button
+    t =    53.61s Checking existence of `"Volume up" Button`
+    t =    53.72s Press "Volume up" Button[0.50, 0.50] for 1.2 seconds
+    t =    53.72s     Wait for com.qwerno.homeremote to idle
+    t =    53.74s     Find the "Volume up" Button
+    t =    53.82s     Check for interrupting elements affecting "Volume up" Button
+    t =    53.88s     Synthesize event
+    t =    53.88s         Find the "Volume up" Button
+    t =    54.00s         Find the "Volume up" Button
+    t =    54.12s         Find the "Volume up" Button
+    t =    55.68s     Wait for com.qwerno.homeremote to idle
+    t =    55.69s Checking existence of `"tv" Button`
+    t =    55.79s Find the "tv" Button
+    t =    55.88s Find the "tv" Button
+    t =    56.06s Checking existence of `"Mute" Button`
+    t =    56.20s Press "Mute" Button[0.30, 0.50] for 0.1 seconds, then drag to "Mute" Button[0.90, 0.50] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    56.20s     Wait for com.qwerno.homeremote to idle
+    t =    56.21s     Find the "Mute" Button
+    t =    56.27s     Check for interrupting elements affecting "Mute" Button
+    t =    56.31s     Synthesize event
+    t =    56.32s         Find the "Mute" Button
+    t =    56.44s         Find the "Mute" Button
+    t =    56.86s         Find the "Mute" Button
+    t =    57.02s         Find the "Mute" Button
+    t =    57.21s         Find the "Mute" Button
+    t =    57.94s     Wait for com.qwerno.homeremote to idle
+    t =    57.94s Checking existence of `"tv" Button`
+    t =    58.07s Find the "tv" Button
+    t =    58.18s Find the "tv" Button
+    t =    58.32s Checking existence of `"track" Any`
+    t =    58.35s Tap "track" Any[0.20, 0.50]
+    t =    58.35s     Wait for com.qwerno.homeremote to idle
+    t =    58.36s     Find the "track" Any
+    t =    58.44s     Check for interrupting elements affecting "track" Other
+    t =    58.47s     Synthesize event
+    t =    58.48s         Find the "track" Other
+    t =    58.54s         Find the "track" Other
+    t =    58.58s         Find the "track" Other
+    t =    58.95s     Wait for com.qwerno.homeremote to idle
+    t =    58.95s Checking existence of `"track" Other`
+    t =    58.99s Find the "track" Other
+    t =    59.01s Find the "track" Other
+    t =    59.03s Checking existence of `"NotificationShortLookView" Other`
+    t =    59.33s Added attachment named '5 playing'
+    t =    59.33s Checking existence of `"Home" Button`
+    t =    59.40s Tap "Home" Button[0.50, 0.50]
+    t =    59.40s     Wait for com.qwerno.homeremote to idle
+    t =    59.41s     Find the "Home" Button
+    t =    59.48s     Check for interrupting elements affecting "Home" Button
+    t =    59.53s     Synthesize event
+    t =    59.53s         Find the "Home" Button
+    t =    59.62s         Find the "Home" Button
+    t =    59.68s         Find the "Home" Button
+    t =    60.04s     Wait for com.qwerno.homeremote to idle
+    t =    61.97s Checking existence of `"title" StaticText`
+    t =    62.20s Find the "title" StaticText
+    t =    62.22s Find the "title" StaticText
+    t =    62.29s Checking existence of `"Quick settings" Button`
+    t =    62.42s Tap "Quick settings" Button[0.50, 0.50]
+    t =    62.42s     Wait for com.qwerno.homeremote to idle
+    t =    62.43s     Find the "Quick settings" Button
+    t =    62.51s     Check for interrupting elements affecting "Quick settings" Button
+    t =    62.60s     Synthesize event
+    t =    62.60s         Find the "Quick settings" Button
+    t =    62.72s         Find the "Quick settings" Button
+    t =    62.82s         Find the "Quick settings" Button
+    t =    63.16s     Wait for com.qwerno.homeremote to idle
+    t =    63.17s Checking existence of `"title" StaticText`
+    t =    63.21s Find the "title" StaticText
+    t =    63.22s Find the "title" StaticText
+    t =    63.24s Checking existence of `"Back" Button`
+    t =    63.29s Tap "Back" Button[0.50, 0.50]
+    t =    63.29s     Wait for com.qwerno.homeremote to idle
+    t =    63.29s     Find the "Back" Button
+    t =    63.32s     Check for interrupting elements affecting "Back" Button
+    t =    63.37s     Synthesize event
+    t =    63.37s         Find the "Back" Button
+    t =    63.43s         Find the "Back" Button
+    t =    63.51s         Find the "Back" Button
+    t =    63.86s     Wait for com.qwerno.homeremote to idle
+    t =    63.86s Checking existence of `"line" StaticText`
+    t =    63.90s Find the "line" StaticText
+    t =    63.93s Find the "line" StaticText
+    t =    64.61s Checking existence of `"NotificationShortLookView" Other`
+    t =    64.95s Added attachment named '5b nothing on'
+    t =    64.95s Checking existence of `"Type" Button`
+    t =    64.98s Tap "Type" Button[0.50, 0.50]
+    t =    64.98s     Wait for com.qwerno.homeremote to idle
+    t =    64.99s     Find the "Type" Button
+    t =    65.05s     Check for interrupting elements affecting "Type" Button
+    t =    65.11s     Synthesize event
+    t =    65.11s         Find the "Type" Button
+    t =    65.19s         Find the "Type" Button
+    t =    65.30s         Find the "Type" Button
+    t =    65.72s     Wait for com.qwerno.homeremote to idle
+    t =    68.33s Checking existence of `"typing" TextField`
+    t =    69.42s Checking existence of `"typing" TextField`
+    t =    70.21s Type 'orch' into "typing" TextField
+    t =    70.21s     Wait for com.qwerno.homeremote to idle
+    t =    70.21s     Find the "typing" TextField
+    t =    70.43s     Check for interrupting elements affecting "typing" TextField
+    t =    70.61s     Synthesize event
+    t =    71.10s     Wait for com.qwerno.homeremote to idle
+    t =    72.18s Checking existence of `"NotificationShortLookView" Other`
+    t =    72.93s Added attachment named '6 typing'
+    t =    72.93s Checking existence of `"typing" TextField`
+    t =    73.58s Type 'rbit
+' into "typing" TextField
+    t =    73.58s     Wait for com.qwerno.homeremote to idle
+    t =    73.62s     Find the "typing" TextField
+    t =    74.09s     Check for interrupting elements affecting "typing" TextField
+    t =    74.32s     Synthesize event
+    t =    74.71s     Wait for com.qwerno.homeremote to idle
+    t =    75.18s Checking existence of `"typing" TextField`
+    t =    75.56s Checking existence of `"typing" TextField`
+    t =    75.60s Checking existence of `"title" StaticText`
+    t =    75.64s Find the "title" StaticText
+    t =    75.86s Find the "title" StaticText
+    t =    76.00s Checking existence of `"Home" Button`
+    t =    76.55s Tap "Home" Button[0.50, 0.50]
+    t =    76.55s     Wait for com.qwerno.homeremote to idle
+    t =    76.57s     Find the "Home" Button
+    t =    77.56s     Check for interrupting elements affecting "Home" Button
+    t =    77.83s     Synthesize event
+    t =    77.83s         Find the "Home" Button
+    t =    78.32s         Find the "Home" Button
+    t =    78.53s         Find the "Home" Button
+    t =    79.06s     Wait for com.qwerno.homeremote to idle
+    t =    79.22s Checking existence of `"OK" Button`
+    t =    79.30s Tap "OK" Button[0.50, 0.50]
+    t =    79.30s     Wait for com.qwerno.homeremote to idle
+    t =    79.32s     Find the "OK" Button
+    t =    79.40s     Check for interrupting elements affecting "OK" Button
+    t =    79.46s     Synthesize event
+    t =    79.46s         Find the "OK" Button
+    t =    79.56s         Find the "OK" Button
+    t =    79.66s         Find the "OK" Button
+    t =    80.05s     Wait for com.qwerno.homeremote to idle
+    t =    80.05s Checking existence of `"title" StaticText`
+    t =    80.07s Find the "title" StaticText
+    t =    80.12s Find the "title" StaticText
+    t =    80.16s Checking existence of `"Left" Button`
+    t =    80.25s Tap "Left" Button[0.50, 0.50]
+    t =    80.25s     Wait for com.qwerno.homeremote to idle
+    t =    80.25s     Find the "Left" Button
+    t =    80.35s     Check for interrupting elements affecting "Left" Button
+    t =    80.39s     Synthesize event
+    t =    80.39s         Find the "Left" Button
+    t =    80.46s         Find the "Left" Button
+    t =    80.54s         Find the "Left" Button
+    t =    80.88s     Wait for com.qwerno.homeremote to idle
+    t =    80.89s Checking existence of `"title" StaticText`
+    t =    80.93s Find the "title" StaticText
+    t =    80.96s Find the "title" StaticText
+    t =    81.01s Checking existence of `"OK" Button`
+    t =    81.06s Tap "OK" Button[0.50, 0.50]
+    t =    81.06s     Wait for com.qwerno.homeremote to idle
+    t =    81.07s     Find the "OK" Button
+    t =    81.13s     Check for interrupting elements affecting "OK" Button
+    t =    81.17s     Synthesize event
+    t =    81.17s         Find the "OK" Button
+    t =    81.24s         Find the "OK" Button
+    t =    81.31s         Find the "OK" Button
+    t =    82.02s     Wait for com.qwerno.homeremote to idle
+    t =    82.41s Checking existence of `"typing" TextField`
+    t =    83.51s Checking existence of `"Close" Button`
+    t =    84.93s Tap "Close" Button
+    t =    84.93s     Wait for com.qwerno.homeremote to idle
+    t =    84.94s     Find the "Close" Button
+    t =    85.36s     Check for interrupting elements affecting "Close" Button
+    t =    85.50s     Synthesize event
+    t =    85.83s     Wait for com.qwerno.homeremote to idle
+    t =    85.84s Checking existence of `"typing" TextField`
+    t =    86.08s Checking existence of `"typing" TextField`
+    t =    86.74s Checking existence of `"Browse" Button`
+    t =    86.94s Tap "Browse" Button
+    t =    86.94s     Wait for com.qwerno.homeremote to idle
+    t =    86.94s     Find the "Browse" Button
+    t =    87.11s     Check for interrupting elements affecting "Browse" Button
+    t =    87.14s     Synthesize event
+    t =    87.44s     Wait for com.qwerno.homeremote to idle
+    t =    90.02s Checking existence of `"What to watch" StaticText`
+    t =    90.21s Checking existence of `"Nine Lanterns" Button`
+    t =    90.83s Checking existence of `"NotificationShortLookView" Other`
+    t =    91.12s Added attachment named '7 browse'
+    t =    91.12s Checking existence of `"Nine Lanterns" Button`
+    t =    91.22s Tap "Nine Lanterns" Button
+    t =    91.22s     Wait for com.qwerno.homeremote to idle
+    t =    91.22s     Find the "Nine Lanterns" Button
+    t =    91.32s     Check for interrupting elements affecting "Nine Lanterns" Button
+    t =    91.36s     Synthesize event
+    t =    91.71s     Wait for com.qwerno.homeremote to idle
+    t =    91.74s Checking existence of `"title" StaticText`
+    t =    91.90s Find the "title" StaticText
+    t =    92.04s Find the "title" StaticText
+    t =    92.11s Checking existence of `"Browse" Button`
+    t =    92.54s Tap "Browse" Button
+    t =    92.54s     Wait for com.qwerno.homeremote to idle
+    t =    92.54s     Find the "Browse" Button
+    t =    92.71s     Check for interrupting elements affecting "Browse" Button
+    t =    92.79s     Synthesize event
+    t =    93.14s     Wait for com.qwerno.homeremote to idle
+    t =    93.14s Checking existence of `"search" TextField`
+    t =    93.25s Checking existence of `"search" TextField`
+    t =    93.33s Tap "search" TextField
+    t =    93.33s     Wait for com.qwerno.homeremote to idle
+    t =    93.34s     Find the "search" TextField
+    t =    93.42s     Check for interrupting elements affecting "search" TextField
+    t =    93.46s     Synthesize event
+    t =    93.80s     Wait for com.qwerno.homeremote to idle
+    t =    94.17s Checking existence of `"search" TextField`
+    t =    94.27s Type 'Low Tide Radio
+' into "search" TextField
+    t =    94.27s     Wait for com.qwerno.homeremote to idle
+    t =    94.27s     Find the "search" TextField
+    t =    94.32s     Check for interrupting elements affecting "search" TextField
+    t =    94.38s     Synthesize event
+    t =    94.84s     Wait for com.qwerno.homeremote to idle
+    t =    95.23s Checking existence of `"answer" Any`
+    t =    95.77s Find the "answer" Any
+    t =    95.94s Find the "answer" StaticText
+    t =    96.07s Checking existence of `"NotificationShortLookView" Other`
+    t =    96.44s Added attachment named '8 the TV's answer'
+    t =    96.44s Checking existence of `"Remote" Button`
+    t =    96.50s Tap "Remote" Button
+    t =    96.50s     Wait for com.qwerno.homeremote to idle
+    t =    96.50s     Find the "Remote" Button
+    t =    96.56s     Check for interrupting elements affecting "Remote" Button
+    t =    96.62s     Synthesize event
+    t =    96.95s     Wait for com.qwerno.homeremote to idle
+    t =    96.96s Checking existence of `"title" StaticText`
+    t =    97.11s Find the "title" StaticText
+    t =    97.19s Find the "title" StaticText
+    t =    97.29s Open com.apple.mobilesafari
+    t =    97.29s     Launch com.apple.mobilesafari
+    t =    98.80s         Setting up automation session
+    t =   101.03s         Wait for com.apple.mobilesafari to idle
+    t =   106.99s Checking existence of `"Address" TextField`
+    t =   107.25s Waiting 20.0s for "Address" TextField to exist
+    t =   108.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   108.38s         Checking existence of `"Address" TextField`
+    t =   108.54s         Capturing element debug description
+    t =   109.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   109.60s         Checking existence of `"Address" TextField`
+    t =   110.50s         Capturing element debug description
+    t =   111.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   111.27s         Checking existence of `"Address" TextField`
+    t =   111.47s         Capturing element debug description
+    t =   112.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   112.53s         Checking existence of `"Address" TextField`
+    t =   112.77s         Capturing element debug description
+    t =   113.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   113.30s         Checking existence of `"Address" TextField`
+    t =   113.43s         Capturing element debug description
+    t =   114.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   114.27s         Checking existence of `"Address" TextField`
+    t =   114.79s         Capturing element debug description
+    t =   115.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Address" TextField`
+    t =   115.30s         Checking existence of `"Address" TextField`
+    t =   115.42s Tap "Address" TextField
+    t =   115.42s     Wait for com.apple.mobilesafari to idle
+    t =   115.42s     Find the "Address" TextField
+    t =   115.48s     Check for interrupting elements affecting "TabBarItemTitle" TextField
+    t =   115.65s     Synthesize event
+    t =   116.28s     Wait for com.apple.mobilesafari to idle
+    t =   121.44s Waiting 4.0s for Keyboard (First Match) to exist
+    t =   122.49s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   122.49s         Checking existence of `Keyboard (First Match)`
+    t =   122.59s Waiting 4.0s for Keyboard (First Match) to exist
+    t =   123.68s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   123.68s         Checking existence of `Keyboard (First Match)`
+    t =   123.71s Waiting 4.0s for Keyboard (First Match) to exist
+    t =   124.73s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   124.73s         Checking existence of `Keyboard (First Match)`
+    t =   124.78s Type 'http://127.0.0.1:1...' into Application 'com.apple.mobilesafari'
+    t =   124.78s     Wait for com.apple.mobilesafari to idle
+    t =   124.82s     Find the Application 'com.apple.mobilesafari'
+    t =   125.01s     Check for interrupting elements affecting "Safari" Application
+    t =   125.12s     Synthesize event
+    t =   125.14s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   126.30s     Wait for com.apple.mobilesafari to idle
+    t =   129.70s Checking existence of `"NotificationShortLookView" Other`
+    t =   130.46s Added attachment named '24 a page'
+    t =   130.46s Checking existence of `Any (First Match)`
+    t =   130.62s Checking existence of `Button (First Match)`
+    t =   130.68s Tap Button (First Match)
+    t =   130.68s     Wait for com.apple.mobilesafari to idle
+    t =   130.69s     Find the Button (First Match)
+    t =   130.75s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =   130.83s     Synthesize event
+    t =   131.61s     Wait for com.apple.mobilesafari to idle
+    t =   133.00s Waiting 2.0s for Any (First Match) to exist
+    t =   134.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.05s         Checking existence of `Any (First Match)`
+    t =   134.32s         Capturing element debug description
+    t =   135.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   135.01s         Checking existence of `Any (First Match)`
+    t =   135.23s         Capturing element debug description
+    t =   135.23s     Checking existence of `Any (First Match)`
+    t =   135.41s Collecting debug information to assist test failure triage
+    t =   135.41s     Requesting snapshot of accessibility hierarchy for app with pid 33817
+    t =   135.64s Checking existence of `Any (First Match)`
+    t =   135.84s Checking existence of `"MoreMenuButton" Button`
+    t =   136.00s Tap "MoreMenuButton" Button
+    t =   136.00s     Wait for com.apple.mobilesafari to idle
+    t =   136.00s     Find the "MoreMenuButton" Button
+    t =   136.17s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =   136.24s     Synthesize event
+    t =   136.30s         Scroll element to visible
+    t =   136.31s         Find the "MoreMenuButton" Button
+    t =   136.50s         Computed hit point {-1, -1} after scrolling to visible
+    t =   136.81s     Wait for com.apple.mobilesafari to idle
+    t =   137.08s Waiting 2.0s for Any (First Match) to exist
+    t =   138.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   138.18s         Checking existence of `Any (First Match)`
+    t =   138.46s Checking existence of `Any (First Match)`
+    t =   138.59s Checking existence of `Any (First Match)`
+    t =   138.74s Checking existence of `Any (First Match)`
+    t =   138.97s Checking existence of `Any (First Match)`
+    t =   139.13s Tap Any (First Match)
+    t =   139.13s     Wait for com.apple.mobilesafari to idle
+    t =   139.15s     Find the Any (First Match)
+    t =   139.42s     Check for interrupting elements affecting "ShareButton" Button
+    t =   140.05s     Synthesize event
+    t =   140.68s     Wait for com.apple.mobilesafari to idle
+    t =   145.96s Checking existence of `"NotificationShortLookView" Other`
+    t =   147.37s Added attachment named '25 the Share sheet'
+    t =   147.37s Checking existence of `Any (First Match)`
+    t =   147.75s Tap Any (First Match)
+    t =   147.75s     Wait for com.apple.mobilesafari to idle
+    t =   147.77s     Find the Any (First Match)
+    t =   148.31s     Check for interrupting elements affecting "cellTitleLabel" StaticText
+    t =   148.63s     Synthesize event
+    t =   149.08s     Wait for com.apple.mobilesafari to idle
+    t =   150.66s Checking existence of `"NotificationShortLookView" Other`
+    t =   151.64s Added attachment named '11 shared'
+    t =   154.68s Open com.qwerno.homeremote
+    t =   154.68s     Activate com.qwerno.homeremote
+    t =   155.88s         Wait for com.qwerno.homeremote to idle
+    t =   156.12s Checking existence of `"title" StaticText`
+    t =   156.49s Find the "title" StaticText
+    t =   156.61s Find the "title" StaticText
+    t =   156.86s Checking existence of `"title" StaticText`
+    t =   156.94s Find the "title" StaticText
+    t =   157.01s Find the "title" StaticText
+    t =   157.51s Checking existence of `"title" StaticText`
+    t =   157.73s Find the "title" StaticText
+    t =   157.78s Find the "title" StaticText
+    t =   158.07s Checking existence of `"title" StaticText`
+    t =   158.18s Find the "title" StaticText
+    t =   158.20s Find the "title" StaticText
+    t =   158.43s Checking existence of `"title" StaticText`
+    t =   158.50s Find the "title" StaticText
+    t =   158.53s Find the "title" StaticText
+    t =   158.78s Checking existence of `"title" StaticText`
+    t =   158.82s Find the "title" StaticText
+    t =   158.85s Find the "title" StaticText
+    t =   159.07s Checking existence of `"title" StaticText`
+    t =   159.17s Find the "title" StaticText
+    t =   159.20s Find the "title" StaticText
+    t =   159.53s Checking existence of `"title" StaticText`
+    t =   159.56s Find the "title" StaticText
+    t =   159.61s Find the "title" StaticText
+    t =   159.83s Checking existence of `"title" StaticText`
+    t =   159.86s Find the "title" StaticText
+    t =   159.89s Find the "title" StaticText
+    t =   160.15s Checking existence of `"title" StaticText`
+    t =   160.17s Find the "title" StaticText
+    t =   160.19s Find the "title" StaticText
+    t =   160.44s Checking existence of `"title" StaticText`
+    t =   160.51s Find the "title" StaticText
+    t =   160.54s Find the "title" StaticText
+    t =   160.82s Checking existence of `"title" StaticText`
+    t =   160.85s Find the "title" StaticText
+    t =   160.88s Find the "title" StaticText
+    t =   161.15s Checking existence of `"title" StaticText`
+    t =   161.18s Find the "title" StaticText
+    t =   161.20s Find the "title" StaticText
+    t =   161.45s Checking existence of `"title" StaticText`
+    t =   161.59s Find the "title" StaticText
+    t =   161.65s Find the "title" StaticText
+    t =   161.90s Checking existence of `"title" StaticText`
+    t =   161.94s Find the "title" StaticText
+    t =   161.96s Find the "title" StaticText
+    t =   162.20s Checking existence of `"title" StaticText`
+    t =   162.26s Find the "title" StaticText
+    t =   162.28s Find the "title" StaticText
+    t =   162.52s Checking existence of `"title" StaticText`
+    t =   162.55s Find the "title" StaticText
+    t =   162.57s Find the "title" StaticText
+    t =   162.82s Checking existence of `"title" StaticText`
+    t =   162.86s Find the "title" StaticText
+    t =   162.88s Find the "title" StaticText
+    t =   163.11s Checking existence of `"title" StaticText`
+    t =   163.18s Find the "title" StaticText
+    t =   163.20s Find the "title" StaticText
+    t =   163.43s Checking existence of `"title" StaticText`
+    t =   163.45s Find the "title" StaticText
+    t =   163.52s Find the "title" StaticText
+    t =   163.75s Checking existence of `"title" StaticText`
+    t =   163.77s Find the "title" StaticText
+    t =   163.80s Find the "title" StaticText
+    t =   164.06s Checking existence of `"title" StaticText`
+    t =   164.11s Find the "title" StaticText
+    t =   164.16s Find the "title" StaticText
+    t =   164.38s Checking existence of `"NotificationShortLookView" Other`
+    t =   164.83s Added attachment named '99 not as wanted, line 194'
+/Users/runner/work/tele-ios-checks/tele-ios-checks/UITests/ScreensTests.swift:194: error: -[HomeRemoteUITests.ScreensTests testDemo] : failed - "title" StaticText:  Low Tide Radio
+    t =   165.28s Checking existence of `"NotificationShortLookView" Other`
+    t =   165.72s Added attachment named '12 the demo TV has it'
+    t =   165.72s Tear Down
+    t =   166.35s     Checking existence of `"NotificationShortLookView" Other`
+    t =   166.75s     Added attachment named '9 asleep'
+Test Case '-[HomeRemoteUITests.ScreensTests testDemo]' failed (166.750 seconds).
+2026-12-31 13:06:50.145067+0000 HomeRemoteUITests-Runner[27105:82193] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-31 13:06:50.154554+0000 HomeRemoteUITests-Runner[27105:100407] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 13:07:10.250388+0000 HomeRemoteUITests-Runner[34859:103090] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 13:07:18.277.
+Test Suite 'HomeRemoteUITests.xctest' started at 2026-12-31 13:07:18.278.
+Test Suite 'ScreensTests' started at 2026-12-31 13:07:18.278.
+Test Case '-[HomeRemoteUITests.ScreensTests testTv]' started.
+    t =     0.00s Start Test at 2026-12-31 13:07:18.280
+    t =     0.23s Set Up
+    t =     1.59s Open com.qwerno.homeremote
+    t =     1.59s     Launch com.qwerno.homeremote
+2026-12-31 13:07:19.910 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 13:07:19.910 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.60s         Setting up automation session
+objc[34859]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108c28310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108c5c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     7.30s         Wait for com.qwerno.homeremote to idle
+    t =    10.02s Checking existence of `"Pick your TV" StaticText`
+    t =    10.25s Waiting 12.0s for "Pair Living Room" Button to exist
+    t =    11.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Pair Living Room" Button`
+    t =    11.30s         Checking existence of `"Pair Living Room" Button`
+    t =    11.85s Checking existence of `"NotificationShortLookView" Other`
+    t =    12.99s Added attachment named '20 found'
+    t =    13.00s Checking existence of `"Pair Living Room" Button`
+    t =    13.04s Tap "Pair Living Room" Button
+    t =    13.04s     Wait for com.qwerno.homeremote to idle
+    t =    13.05s     Find the "Pair Living Room" Button
+    t =    13.07s     Check for interrupting elements affecting "Pair Living Room" Button
+    t =    13.14s     Synthesize event
+    t =    13.71s     Wait for com.qwerno.homeremote to idle
+    t =    13.72s Checking existence of `"pairing line" StaticText`
+    t =    13.91s Find the "pairing line" StaticText
+    t =    14.08s Find the "pairing line" StaticText
+    t =    14.24s Tap "5" Button
+    t =    14.24s     Wait for com.qwerno.homeremote to idle
+    t =    14.24s     Find the "5" Button
+    t =    14.36s     Check for interrupting elements affecting "5" Button
+    t =    14.40s     Synthesize event
+    t =    14.71s     Wait for com.qwerno.homeremote to idle
+    t =    14.71s Tap "0" Button
+    t =    14.71s     Wait for com.qwerno.homeremote to idle
+    t =    14.72s     Find the "0" Button
+    t =    14.77s     Check for interrupting elements affecting "0" Button
+    t =    14.81s     Synthesize event
+    t =    15.10s     Wait for com.qwerno.homeremote to idle
+    t =    15.11s Tap "3" Button
+    t =    15.11s     Wait for com.qwerno.homeremote to idle
+    t =    15.11s     Find the "3" Button
+    t =    15.15s     Check for interrupting elements affecting "3" Button
+    t =    15.17s     Synthesize event
+    t =    15.48s     Wait for com.qwerno.homeremote to idle
+    t =    15.49s Tap "4" Button
+    t =    15.49s     Wait for com.qwerno.homeremote to idle
+    t =    15.49s     Find the "4" Button
+    t =    15.52s     Check for interrupting elements affecting "4" Button
+    t =    15.56s     Synthesize event
+    t =    15.87s     Wait for com.qwerno.homeremote to idle
+    t =    15.87s Tap "3" Button
+    t =    15.87s     Wait for com.qwerno.homeremote to idle
+    t =    15.88s     Find the "3" Button
+    t =    15.95s     Check for interrupting elements affecting "3" Button
+    t =    15.99s     Synthesize event
+    t =    16.32s     Wait for com.qwerno.homeremote to idle
+    t =    16.33s Tap "1" Button
+    t =    16.33s     Wait for com.qwerno.homeremote to idle
+    t =    16.34s     Find the "1" Button
+    t =    16.45s     Check for interrupting elements affecting "1" Button
+    t =    16.51s     Synthesize event
+    t =    16.87s     Wait for com.qwerno.homeremote to idle
+    t =    16.91s Checking existence of `"One more code" StaticText`
+    t =    17.08s Waiting 15.0s for "One more code" StaticText to exist
+    t =    18.09s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    18.09s         Checking existence of `"One more code" StaticText`
+    t =    18.11s         Capturing element debug description
+    t =    19.13s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    19.14s         Checking existence of `"One more code" StaticText`
+    t =    19.20s         Capturing element debug description
+    t =    20.09s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    20.10s         Checking existence of `"One more code" StaticText`
+    t =    20.14s         Capturing element debug description
+    t =    21.09s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    21.10s         Checking existence of `"One more code" StaticText`
+    t =    21.12s         Capturing element debug description
+    t =    22.08s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    22.08s         Checking existence of `"One more code" StaticText`
+    t =    24.81s         Capturing element debug description
+    t =    25.09s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    25.10s         Checking existence of `"One more code" StaticText`
+    t =    25.12s         Capturing element debug description
+    t =    26.16s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    26.16s         Checking existence of `"One more code" StaticText`
+    t =    26.17s         Capturing element debug description
+    t =    27.09s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    27.10s         Checking existence of `"One more code" StaticText`
+    t =    27.11s         Capturing element debug description
+    t =    28.10s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    28.10s         Checking existence of `"One more code" StaticText`
+    t =    28.11s         Capturing element debug description
+    t =    29.16s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    29.16s         Checking existence of `"One more code" StaticText`
+    t =    29.23s         Capturing element debug description
+    t =    30.08s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    30.08s         Checking existence of `"One more code" StaticText`
+    t =    30.09s         Capturing element debug description
+    t =    31.13s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    31.13s         Checking existence of `"One more code" StaticText`
+    t =    31.14s         Capturing element debug description
+    t =    32.08s     Checking `Expect predicate `existsNoRetry == 1` for object "One more code" StaticText`
+    t =    32.08s         Checking existence of `"One more code" StaticText`
+    t =    32.09s         Capturing element debug description
+    t =    32.09s     Checking existence of `"One more code" StaticText`
+    t =    32.10s Collecting debug information to assist test failure triage
+    t =    32.10s     Requesting snapshot of accessibility hierarchy for app with pid 35787
+    t =    32.12s Checking existence of `"NotificationShortLookView" Other`
+    t =    32.38s Added attachment named '99 not as wanted, line 275'
+/Users/runner/work/tele-ios-checks/tele-ios-checks/UITests/ScreensTests.swift:275: error: -[HomeRemoteUITests.ScreensTests testTv] : failed - "One more code" StaticText isn't there
+    t =    50.43s Tear Down
+    t =    52.15s     Checking existence of `"NotificationShortLookView" Other`
+    t =    56.43s     Added attachment named '21 connected'
+Test Case '-[HomeRemoteUITests.ScreensTests testTv]' failed (56.432 seconds).
+2026-12-31 13:08:14.723880+0000 HomeRemoteUITests-Runner[34859:103090] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-31 13:08:15.108170+0000 HomeRemoteUITests-Runner[34859:104474] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 13:08:24.785896+0000 HomeRemoteUITests-Runner[38857:113104] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 13:08:33.998.
+Test Suite 'HomeRemoteUITests.xctest' started at 2026-12-31 13:08:34.000.
+Test Suite 'ScreensTests' started at 2026-12-31 13:08:34.001.
+Test Case '-[HomeRemoteUITests.ScreensTests testZSendOnly]' started.
+    t =     0.00s Start Test at 2026-12-31 13:08:34.004
+    t =     0.18s Set Up
+    t =     1.70s Open com.qwerno.homeremote
+    t =     1.70s     Launch com.qwerno.homeremote
+2026-12-31 13:08:35.788 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 13:08:35.788 xcodebuild[9335:37253] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.35s         Setting up automation session
+    t =    19.68s         Wait for com.qwerno.homeremote to idle
+objc[38857]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a6b4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a75c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    24.97s Checking existence of `"Pick your TV" StaticText`
+    t =    25.12s Waiting 12.0s for "Pair Living Room" Button to exist
+    t =    26.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Pair Living Room" Button`
+    t =    26.20s         Checking existence of `"Pair Living Room" Button`
+    t =    26.81s Checking existence of `"NotificationShortLookView" Other`
+    t =    27.40s Added attachment named '20 found'
+    t =    27.41s Checking existence of `"Pair Living Room" Button`
+    t =    27.60s Tap "Pair Living Room" Button
+    t =    27.60s     Wait for com.qwerno.homeremote to idle
+    t =    27.60s     Find the "Pair Living Room" Button
+    t =    27.68s     Check for interrupting elements affecting "Pair Living Room" Button
+    t =    27.78s     Synthesize event
+    t =    28.24s     Wait for com.qwerno.homeremote to idle
+    t =    28.25s Checking existence of `"pairing line" StaticText`
+    t =    28.55s Find the "pairing line" StaticText
+    t =    28.71s Find the "pairing line" StaticText
+    t =    28.84s Tap "1" Button
+    t =    28.85s     Wait for com.qwerno.homeremote to idle
+    t =    28.85s     Find the "1" Button
+    t =    29.11s     Check for interrupting elements affecting "1" Button
+    t =    29.16s     Synthesize event
+    t =    29.50s     Wait for com.qwerno.homeremote to idle
+    t =    29.50s Tap "4" Button
+    t =    29.50s     Wait for com.qwerno.homeremote to idle
+    t =    29.50s     Find the "4" Button
+    t =    29.58s     Check for interrupting elements affecting "4" Button
+    t =    29.61s     Synthesize event
+    t =    29.94s     Wait for com.qwerno.homeremote to idle
+    t =    29.95s Tap "3" Button
+    t =    29.95s     Wait for com.qwerno.homeremote to idle
+    t =    29.96s     Find the "3" Button
+    t =    30.00s     Check for interrupting elements affecting "3" Button
+    t =    30.05s     Synthesize event
+    t =    30.38s     Wait for com.qwerno.homeremote to idle
+    t =    30.39s Tap "6" Button
+    t =    30.39s     Wait for com.qwerno.homeremote to idle
+    t =    30.40s     Find the "6" Button
+    t =    30.47s     Check for interrupting elements affecting "6" Button
+    t =    30.50s     Synthesize event
+    t =    30.82s     Wait for com.qwerno.homeremote to idle
+    t =    30.84s Tap "3" Button
+    t =    30.85s     Wait for com.qwerno.homeremote to idle
+    t =    30.88s     Find the "3" Button
+    t =    30.90s     Check for interrupting elements affecting "3" Button
+    t =    30.93s     Synthesize event
+    t =    31.23s     Wait for com.qwerno.homeremote to idle
+    t =    31.23s Tap "4" Button
+    t =    31.23s     Wait for com.qwerno.homeremote to idle
+    t =    31.24s     Find the "4" Button
+    t =    31.29s     Check for interrupting elements affecting "4" Button
+    t =    31.32s     Synthesize event
+    t =    31.63s     Wait for com.qwerno.homeremote to idle
+    t =    31.63s Checking existence of `"Search on it" Button`
+    t =    31.79s Waiting 15.0s for "Search on it" Button to exist
+    t =    32.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Search on it" Button`
+    t =    32.86s         Checking existence of `"Search on it" Button`
+    t =    33.77s Checking existence of `"NotificationShortLookView" Other`
+    t =    34.17s Added attachment named '30 a TV that takes searches only'
+    t =    34.17s Checking existence of `"Search on it" Button`
+    t =    38.28s Tap "Search on it" Button
+    t =    38.28s     Wait for com.qwerno.homeremote to idle
+    t =    38.30s     Find the "Search on it" Button
+    t =    38.46s     Check for interrupting elements affecting "Search on it" Button
+    t =    38.59s     Synthesize event
+    t =    38.93s     Wait for com.qwerno.homeremote to idle
+    t =    39.55s Checking existence of `"search" TextField`
+    t =    40.25s Checking existence of `"search" TextField`
+    t =    40.41s Tap "search" TextField
+    t =    40.41s     Wait for com.qwerno.homeremote to idle
+    t =    40.42s     Find the "search" TextField
+    t =    40.52s     Check for interrupting elements affecting "search" TextField
+    t =    40.81s     Synthesize event
+    t =    41.16s     Wait for com.qwerno.homeremote to idle
+    t =    43.41s Checking existence of `"search" TextField`
+    t =    43.83s Type 'nonsense
+' into "search" TextField
+    t =    43.83s     Wait for com.qwerno.homeremote to idle
+    t =    43.84s     Find the "search" TextField
+    t =    44.00s     Check for interrupting elements affecting "search" TextField
+    t =    44.27s     Synthesize event
+    t =    44.67s     Wait for com.qwerno.homeremote to idle
+    t =    44.96s Checking existence of `"answer" Any`
+    t =    46.26s Find the "answer" Any
+    t =    46.83s Find the "answer" StaticText
+    t =    47.59s Checking existence of `"NotificationShortLookView" Other`
+    t =    48.04s Added attachment named '31 it couldn't tell'
+    t =    48.04s Checking existence of `"search" TextField`
+    t =    48.27s Tap "search" TextField
+    t =    48.27s     Wait for com.qwerno.homeremote to idle
+    t =    48.28s     Find the "search" TextField
+    t =    48.38s     Check for interrupting elements affecting "search" TextField
+    t =    48.74s     Synthesize event
+    t =    49.06s     Wait for com.qwerno.homeremote to idle
+    t =    49.92s Checking existence of `"search" TextField`
+    t =    50.86s Type 'dune part ...' into "search" TextField
+    t =    50.86s     Wait for com.qwerno.homeremote to idle
+    t =    50.86s     Find the "search" TextField
+    t =    51.08s     Check for interrupting elements affecting "search" TextField
+    t =    51.81s     Synthesize event
+    t =    52.57s     Wait for com.qwerno.homeremote to idle
+    t =    53.98s Checking existence of `"answer" Any`
+    t =    54.97s Find the "answer" Any
+    t =    55.55s Find the "answer" StaticText
+    t =    56.10s Tear Down
+Test Case '-[HomeRemoteUITests.ScreensTests testZSendOnly]' passed (59.356 seconds).
+Test Suite 'ScreensTests' passed at 2026-12-31 13:09:33.364.
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.363) seconds
+Test Suite 'HomeRemoteUITests.xctest' passed at 2026-12-31 13:09:33.368.
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.367) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 13:09:33.369.
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.356 (59.371) seconds
+2026-12-31 13:10:43.786 xcodebuild[9335:37253] [MT] IDETestOperationsObserverDebug: 872.255 elapsed -- Testing started completed.
+2026-12-31 13:10:43.787 xcodebuild[9335:37253] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 13:10:43.787 xcodebuild[9335:37253] [MT] IDETestOperationsObserverDebug: 872.255 sec, +872.255 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/tele-ios-checks/tele-ios-checks/out/1.xcresult
+
+Failing tests:
+	TalkTests.testRemote()
+	TalkTests.testRemote()
+	ScreensTests.testDemo()
+	ScreensTests.testTv()
+
+** TEST EXECUTE FAILED **
+
+Testing started
