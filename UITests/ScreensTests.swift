@@ -381,7 +381,7 @@ final class ScreensTests: XCTestCase {
             try await standIn("/do?what=clear")
             press("OK", 0.9)
             try await Task.sleep(nanoseconds: 1_200_000_000)
-            try await state("a long OK", 0) { ($0["keys"] as? [String] ?? []) == ["23", "23"] }
+            try await state("a long OK", 0) { ($0["keys"] as? [String] ?? []) == ["23 down", "23 up"] }
         }
     }
 
@@ -495,7 +495,8 @@ final class ScreensTests: XCTestCase {
         see(bar, 20).tap() // the first time, Safari takes a while
         for _ in 0..<3 where !safari.keyboards.firstMatch.waitForExistence(timeout: 4) { bar.tap() }
         safari.typeText("http://127.0.0.1:18799/page/Dune\n")
-        try await Task.sleep(nanoseconds: 3_000_000_000)
+        see(safari.staticTexts["A page to share."].firstMatch, 30) // while it loads, there's no Share in Safari's menu
+        try await Task.sleep(nanoseconds: 1_500_000_000)
         picture("24 a page")
         let share = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share' OR identifier == 'ShareButton'")).firstMatch
         let more = safari.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'more' OR identifier CONTAINS[c] 'more'")).firstMatch
