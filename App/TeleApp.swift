@@ -48,7 +48,7 @@ private final class Screen: UIHostingController<AnyView> {
 
     init(_ home: HomeModel) {
         self.home = home
-        super.init(rootView: AnyView(RootView().environmentObject(home).environmentObject(home.remote).environmentObject(home.finder)))
+        super.init(rootView: AnyView(RootView().environmentObject(home).environmentObject(home.remote).environmentObject(home.finder).environmentObject(home.finding)))
         view.backgroundColor = UIColor(Look.ground)
         watch = home.$lightClock.removeDuplicates().sink { [weak self] _ in
             DispatchQueue.main.async { self?.setNeedsStatusBarAppearanceUpdate() } // once it's changed
@@ -79,6 +79,7 @@ private final class Screen: UIHostingController<AnyView> {
 struct RootView: View {
     @EnvironmentObject private var home: HomeModel
     @EnvironmentObject private var remote: RemoteModel
+    @EnvironmentObject private var finding: Finding
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -106,14 +107,16 @@ struct RootView: View {
     private var lightClock: Bool {
         if home.pairing != nil { return scheme == .dark }
         if home.picking { return Sky.now(scheme).dark }
-        return home.page == .remote ? home.darkTop : scheme == .dark
+        if home.page == .remote { return home.darkTop }
+        return scheme == .dark || home.page == .browse && !finding.titles.isEmpty && home.darkTop
     }
 
     private var pages: some View {
         ZStack(alignment: .bottom) {
             switch home.page {
             case .remote: RemoteView().transition(.opacity)
-            case .browse: BrowseView().transition(.opacity)
+            case .browse: // a title's page takes its place, never over it
+                if let t = finding.titles.last { TitleView(title: t).id(ObjectIdentifier(t)).transition(.opacity) } else { BrowseView().transition(.opacity) }
             case .tvs: TvsView().transition(.opacity)
             }
             if home.page != .remote { // the pages that scroll fade out under the tabs
@@ -125,6 +128,7 @@ struct RootView: View {
                 .frame(maxWidth: 444).padding(.horizontal, 18).padding(.bottom, home.foot - 60)
         }
         .animation(.easeOut(duration: 0.18), value: home.page)
+        .animation(.easeOut(duration: 0.2), value: finding.titles.count)
     }
 
     /// At the foot, over a veil: typing on the TV, an address, a question.
@@ -144,6 +148,8 @@ struct RootView: View {
                     switch q {
                     case .address: AddressPanel()
                     case .forget(let t): ForgetPanel(tv: t)
+                    case .look(let t, let now): LookPanel(tv: t, now: now)
+                    case .playOn: PlayOnPanel()
                     }
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -308,6 +314,37 @@ struct AddressPanel: View {
         }
         home.asks = nil
         home.pair(at: a)
+    }
+}
+
+/// Another place on the street for a TV, or forgetting it.
+struct LookPanel: View {
+    @EnvironmentObject private var home: HomeModel
+    @Environment(\.colorScheme) private var scheme
+    let tv: Tv
+    let now: Int
+
+    var body: some View {
+        Panel(title: tv.name, close: { home.asks = nil }) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                ForEach(0..<Places.count, id: \.self) { p in
+                    Button {
+                        Feel.press()
+                        home.asks = nil
+                        if p != now { home.move(tv, to: p) }
+                    } label: {
+                        Street(place: p, light: .now(scheme), bird: p == now, at: 1 + p).frame(height: 96)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(p == now ? Look.lake : Color.white.opacity(0.08), lineWidth: p == now ? 3 : 1))
+                            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    }
+                    .buttonStyle(Shrink())
+                    .accessibilityLabel(Places.names[p])
+                    .accessibilityAddTraits(p == now ? .isSelected : [])
+                }
+            }
+            Button("Forget this TV") { home.asks = .forget(tv) }.buttonStyle(Pill(height: 52, wide: true)).padding(.top, 4)
+        }
     }
 }
 

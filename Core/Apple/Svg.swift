@@ -143,7 +143,7 @@ struct Drawn: Shape {
 struct Glyph: View {
     nonisolated static let up = "up", down = "down", left = "left", right = "right", back = "back", home = "home", menu = "menu", power = "power", keyboard = "keyboard"
     nonisolated static let search = "search", check = "check", plus = "plus", minus = "minus", x = "x", tv = "tv", remote = "remote", grid = "grid"
-    nonisolated static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert"
+    nonisolated static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert", bird = "bird", edit = "edit", star = "star", send = "send"
 
     private let name: String
     private let size, line: CGFloat
@@ -156,7 +156,7 @@ struct Glyph: View {
 
     var body: some View {
         ZStack {
-            if let f = Self.filled[name] { Drawn(path: f).fill() }
+            if let f = Self.filled[name] { Drawn(path: f).fill(style: FillStyle(eoFill: name == Self.bird)) }
             if let l = Self.lines[name] { Drawn(path: l).stroke(style: StrokeStyle(lineWidth: line * size / 24, lineCap: .round, lineJoin: .round)) }
         }
         .frame(width: size, height: size)
@@ -179,11 +179,17 @@ struct Glyph: View {
         remote: "M11.2 2.8h1.6a4 4 0 0 1 4 4v10.4a4 4 0 0 1-4 4h-1.6a4 4 0 0 1-4-4V6.8a4 4 0 0 1 4-4ZM10 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 14.2v2.6",
         grid: "M5.6 4h3a2 2 0 0 1 2 2v5.4a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM15.4 4h3a2 2 0 0 1 2 2v1.4a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
             + "M5.4 16.4h3.4a1.8 1.8 0 0 1 0 3.6H5.4a1.8 1.8 0 0 1 0-3.6ZM15.4 12.4h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3.6a2 2 0 0 1 2-2Z",
+        send: "M12 19V5M6 11l6-6 6 6",
+        edit: "M4.4 19.6l1-4.4L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.8 18.6ZM14 6.6l3.4 3.4",
         volume: "M15 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.7 7.7 0 0 1 0 10.8", mute: "M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"
     ].mapValues(Svg.path)
 
     private static let filled: [String: Path] = [
         volume: speaker, mute: speaker,
+        star: "M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8Z",
+        // The bird of the antenna (a hole where its eye is).
+        bird: "M8.54 15.46C6.6 12.43 8.54 8.33 12.43 7.03C13.51 4.66 16.54 3.79 18.7 5.3C19.78 6.06 20.21 7.03 20.21 7.9L22.8 8.98L19.99 9.84C19.99 13.73 16.97 16.97 12.65 16.97C11.35 16.97 10.06 16.75 8.98 16.32L1.2 20.21C2.06 17.83 4.87 16.1 8.54 15.46Z"
+            + "M17.4 7.46a.95 .95 0 1 0 1.9 0a.95 .95 0 1 0 -1.9 0Z",
         play: "M7 5.6c0-.9 1-1.5 1.8-1l10.1 6.3c.8.5.8 1.6 0 2.1L8.8 19.3c-.8.5-1.8-.1-1.8-1Z",
         pause: "M7.3 4.6h1.7a1.3 1.3 0 0 1 1.3 1.3v12.2a1.3 1.3 0 0 1-1.3 1.3H7.3A1.3 1.3 0 0 1 6 18.1V5.9a1.3 1.3 0 0 1 1.3-1.3Z"
             + "M15 4.6h1.7A1.3 1.3 0 0 1 18 5.9v12.2a1.3 1.3 0 0 1-1.3 1.3H15a1.3 1.3 0 0 1-1.3-1.3V5.9A1.3 1.3 0 0 1 15 4.6Z",

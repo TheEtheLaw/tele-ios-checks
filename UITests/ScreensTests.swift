@@ -74,6 +74,9 @@ final class ScreensTests: XCTestCase {
     private var title: XCUIElement { app.staticTexts["title"].firstMatch }
     private var line: XCUIElement { app.staticTexts["line"].firstMatch }
 
+    /// A button with these words in its name.
+    private func having(_ words: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch }
+
     private func tab(_ name: String, line: UInt = #line) { tap(app.buttons[name].firstMatch, line: line) }
 
     private func tap(_ e: XCUIElement, _ seconds: Double = 8, line: UInt = #line) {
@@ -208,9 +211,49 @@ final class ScreensTests: XCTestCase {
         picture("7 browse")
         tap(app.buttons["Nine Lanterns"].firstMatch)
         wait(title) { $0.contains("Nine Lanterns") }
+
+        // Looked for here: what's found as he types, a show's page, another season of it, the TV to play on.
         tab("Browse")
         let search = see(app.textFields["search"])
-        write(search, "Low Tide Radio\n")
+        write(search, "t")
+        see(app.buttons["The Quiet Orchard, 2023"].firstMatch)
+        try await Task.sleep(nanoseconds: 600_000_000)
+        picture("7b found as he types")
+        write(search, "\n") // the keyboard goes
+        tap(app.buttons["Shows"].firstMatch)
+        gone(app.buttons["The Quiet Orchard, 2023"].firstMatch)
+        tap(app.buttons["Low Tide Radio, 2021"].firstMatch)
+        wait(app.staticTexts["title name"]) { $0.contains("Low Tide Radio") }
+        wait(app.buttons["play it"].firstMatch) { $0.contains("Continue season 1, episode 4") }
+        try await Task.sleep(nanoseconds: 600_000_000)
+        picture("7c a show's page")
+        tap(app.buttons["Season 2"].firstMatch)
+        app.swipeUp()
+        see(having("Signal Fire"))
+        try await Task.sleep(nanoseconds: 900_000_000)
+        picture("7d its second season")
+        app.swipeDown()
+        tap(app.buttons["play on"].firstMatch)
+        see(app.staticTexts["Play on"])
+        try await Task.sleep(nanoseconds: 500_000_000)
+        picture("7e the TV to play on")
+        tap(app.buttons["Close"].firstMatch)
+        gone(app.staticTexts["Play on"])
+        tap(app.buttons["Back"].firstMatch)
+        tap(app.buttons["Movies"].firstMatch)
+        tap(app.buttons["Nine Lanterns, 2024"].firstMatch)
+        wait(app.buttons["play it"].firstMatch) { $0.contains("Play on Demo TV") }
+        try await Task.sleep(nanoseconds: 600_000_000)
+        picture("7f a film's page")
+        tap(app.buttons["play it"].firstMatch)
+        wait(title) { $0.contains("Nine Lanterns") }
+        // The words themselves to the TV, as before.
+        tab("Browse")
+        tab("Browse") // its page is still up: once more, and Browse is back as it was
+        tap(app.buttons["Clear"].firstMatch)
+        see(app.staticTexts["Keep watching"])
+        write(search, "Low Tide Radio")
+        tap(app.buttons["send it"].firstMatch)
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Low Tide Radio") }
         picture("8 the TV's answer")
         tab("Remote")
@@ -236,8 +279,19 @@ final class ScreensTests: XCTestCase {
         tab("Remote")
         press("Home")
         wait(line) { $0.contains("Nothing’s playing") }
+        // Another place on the street for it; and forgetting it.
         tab("TVs")
         tap(app.buttons["Edit"].firstMatch)
+        try await Task.sleep(nanoseconds: 400_000_000)
+        picture("10c changing them")
+        tap(app.buttons["Change Demo TV"].firstMatch)
+        see(app.buttons["Lighthouse"].firstMatch)
+        try await Task.sleep(nanoseconds: 500_000_000)
+        picture("10d its place on the street")
+        tap(app.buttons["Lighthouse"].firstMatch)
+        gone(app.buttons["Lighthouse"].firstMatch)
+        try await Task.sleep(nanoseconds: 500_000_000)
+        picture("10e at the lighthouse")
         tap(app.buttons["Forget Demo TV"].firstMatch)
         see(app.staticTexts["Forget Demo TV?"])
         try await Task.sleep(nanoseconds: 400_000_000)
@@ -334,6 +388,23 @@ final class ScreensTests: XCTestCase {
         tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'min left'")).element(boundBy: 1))
         wait(title, 12) { $0.contains("Low Tide Radio") }
         try await state("opened from the shelf") { "\($0["opened"] ?? "")".contains("cw:tt0000001") }
+
+        // Looked for on the TV, shown here: nothing changes there until an episode's played.
+        tab("Browse")
+        write(app.textFields["search"], "lo\n")
+        see(app.buttons["Low Tide Radio, 2023"].firstMatch, 12)
+        see(having("How lo is made, part 1"), 12)
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+        picture("21c found on the TV")
+        try await state("looked for there") { let o = $0["opened"] as? [String] ?? []; return o.contains("find titles lo") && o.last?.hasPrefix("find ") == true }
+        tap(app.buttons["Low Tide Radio, 2023"].firstMatch)
+        wait(app.buttons["play it"].firstMatch, 12) { $0.contains("Continue season 1, episode 4") }
+        tap(app.buttons["Season 2"].firstMatch)
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+        picture("21d a show's page from the TV")
+        tap(having("Part 3"))
+        try await state("an episode played") { "\($0["opened"] ?? "")".contains("p:tt0000001:series:2:3") }
+        wait(title, 12) { $0.contains("Low Tide Radio") }
 
         // The TV's text field opens the keyboard here by itself.
         try await standIn("/do?what=typing")

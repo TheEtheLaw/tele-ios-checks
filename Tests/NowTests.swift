@@ -7,6 +7,37 @@ import XCTest
 
 /// What a TV says is on, and what it has to pick from, as this iPhone reads them.
 final class NowTests: XCTestCase {
+    /// What a TV's search finds, and a title's page, as the TV writes them.
+    func testFinds() throws {
+        let f = Finds(["rows": [["name": "Movies", "kind": "poster", "items": [["id": "t:tmm603:movie", "title": "The Matrix", "line": "1999", "art": "0123456789abcdef"], ["id": "", "title": "x"]]],
+                                ["name": "Tube", "kind": "video", "items": [["id": "v:abc", "title": "A video", "length": "14:02", "done": 40]]],
+                                ["name": "On now", "kind": "channel", "items": [["id": "l:1", "title": "News", "left": "22 min left", "live": true]]],
+                                ["name": "Odd", "kind": "later", "items": [["id": "a", "title": "b"]]]], "down": true])
+        XCTAssertEqual(f.rows.map(\.name), ["Movies", "Tube", "On now"])
+        XCTAssertEqual(f.rows[0].items.count, 1)
+        XCTAssertTrue(f.rows[0].items[0].isMovie && !f.rows[0].items[0].isShow && f.down)
+        XCTAssertEqual(f.rows[1].items[0].length, "14:02")
+        XCTAssertEqual(f.rows[1].items[0].done, 40)
+        XCTAssertTrue(f.rows[2].items[0].live)
+        let t = try XCTUnwrap(TitleInfo(["id": "t:tt0903747:series", "title": "Breaking Bad", "facts": ["2008", "5 seasons"], "rating": "9.5", "seasons": [1, 2], "season": 2,
+                                         "episodes": [["episode": 1, "title": "Seven Thirty-Seven", "line": "47 min", "seen": true], ["episode": 2, "later": true], ["title": "none"]],
+                                         "up": ["season": 2, "episode": 1, "fresh": false], "like": [["id": "t:tmt1:series", "title": "x"]]]))
+        XCTAssertTrue(t.isShow)
+        XCTAssertEqual(t.episodes.map(\.number), [1, 2])
+        XCTAssertEqual(t.episodes[1].title, "Episode 2")
+        XCTAssertTrue(t.episodes[0].seen && t.episodes[1].later)
+        XCTAssertEqual(t.up, TitleInfo.Up(season: 2, episode: 1, fresh: false))
+        XCTAssertNil(TitleInfo(["title": "no id"]))
+        XCTAssertEqual(TitleInfo.play("t:tt0903747:series", season: 2, episode: 3), "p:tt0903747:series:2:3")
+        XCTAssertEqual(TitleInfo.play("t:tt15239678:movie"), "p:tt15239678:movie")
+        XCTAssertEqual(TitleInfo.link("p:tt15239678:movie"), "https://www.imdb.com/title/tt15239678/")
+        XCTAssertEqual(TitleInfo.link("v:dQw4w9WgXcQ"), "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        XCTAssertNil(TitleInfo.link("l:0123"))
+        XCTAssertNil(TitleInfo.link("p:tmm603:movie"))
+        for s in ["https://example.com/a", "www.imdb.com/title/tt1", "youtu.be/abc", "letterboxd.com/film/dune/"] { XCTAssertTrue(Finds.isLink(s), s) }
+        for s in ["dune", "the bear season 2", "mr. robot", "a.b", "and/or"] { XCTAssertFalse(Finds.isLink(s), s) }
+    }
+
     private func now(_ json: String, _ clock: Double = 100) throws -> Now {
         Now(try XCTUnwrap(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any]), clock: clock)
     }

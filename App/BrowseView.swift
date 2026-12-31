@@ -1,15 +1,16 @@
 import SwiftUI
 import UIKit
 
-/// What to watch: a box for a search or a link, that opens on the TV; then what the TV has for him: what he can go on with, and tonight's
-/// picks. A tap opens it there.
+/// What to watch: a box for a search or a link; then what the TV has for him: what he can go on with, and tonight's picks. As he types,
+/// what the TV's own search finds shows here, on this iPhone alone: a title opens its page here (`TitleView`), a video or a channel plays
+/// on the TV. The words or the link itself can always be sent to the TV, the first line under the box.
 struct BrowseView: View {
     @EnvironmentObject private var home: HomeModel
     @EnvironmentObject private var remote: RemoteModel
-    @State private var text = ""
+    @EnvironmentObject private var finding: Finding
     @FocusState private var focused: Bool
 
-    private var words: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var tvName: String { remote.tv?.name ?? "the TV" }
 
     var body: some View {
         ScrollPage(title: "What to watch") { EmptyView() } content: {
@@ -25,29 +26,33 @@ struct BrowseView: View {
                 .accessibilityIdentifier("answer")
                 .transition(.opacity)
             }
-            shelf
+            if finding.trimmed.isEmpty { shelf } else { looking }
         }
         .animation(.easeOut(duration: 0.2), value: home.answer)
+        .animation(.easeOut(duration: 0.18), value: finding.got)
     }
 
     private var field: some View {
         HStack(spacing: 12) {
             Glyph(Glyph.search, 21, 2.2).foregroundStyle(Look.lake)
-            TextField("", text: $text, prompt: Text("Search, or paste a link").foregroundStyle(Look.label))
+            TextField("", text: $finding.typed, prompt: Text("Search, or paste a link").foregroundStyle(Look.label))
                 .focused($focused)
                 .font(.body).foregroundStyle(Look.text)
                 .autocorrectionDisabled()
-                .submitLabel(.send)
-                .onSubmit(send)
+                .submitLabel(looks ? .search : .send)
+                .onSubmit { if looks { finding.look(now: true) } else { send() } }
                 .accessibilityIdentifier("search")
-            if text.isEmpty {
+            if finding.typed.isEmpty {
                 Paste { s in
-                    text = s.trimmingCharacters(in: .whitespacesAndNewlines)
-                    send()
+                    finding.typed = s.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !looks { send() }
                 }
                 .frame(width: 76, height: 40)
             } else {
-                Button("Send", action: send).buttonStyle(Pill(main: true)).disabled(home.sending || words.isEmpty)
+                RoundButton(icon: Glyph.x, name: "Clear", size: 40, iconSize: 18, color: Look.sub) {
+                    finding.typed = ""
+                    focused = true
+                }
             }
         }
         .padding(.leading, 19).padding(.trailing, 8).frame(height: 56)
@@ -56,10 +61,95 @@ struct BrowseView: View {
         .onTapGesture { focused = true }
     }
 
+    /// The words or the link itself, to the TV.
     private func send() {
+        let words = finding.trimmed
         guard !words.isEmpty else { return }
         focused = false
-        Task { if await home.send(words) { text = "" } }
+        Task {
+            if await home.send(words), finding.trimmed == words { finding.typed = "" }
+        }
+    }
+
+    // MARK: - Looking for something
+
+    /// What's typed is looked for here; if not, Enter sends it: it's a link, or none of his TVs can look things up.
+    private var looks: Bool { !finding.isLink && finding.able }
+
+    private var sends: String { finding.isLink ? "Send this link to \(tvName)" : "Send “\(finding.trimmed)” to \(tvName)" }
+
+    @ViewBuilder private var looking: some View {
+        Button {
+            Feel.press()
+            send()
+        } label: {
+            HStack(spacing: 12) {
+                Glyph(Glyph.send, 19, 2.2).foregroundStyle(Look.lake).frame(width: 36, height: 36).background(Circle().fill(Look.fill))
+                Text(sends).font(.subheadline.weight(.medium)).foregroundStyle(Look.text).lineLimit(1).truncationMode(.middle)
+                Spacer(minLength: 0)
+            }
+            .padding(.leading, 10).padding(.trailing, 14).frame(height: 54)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.card).overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Look.line, lineWidth: 1)))
+        }
+        .buttonStyle(Shrink())
+        .disabled(home.sending)
+        .accessibilityIdentifier("send it")
+        .padding(.horizontal, 18).padding(.top, 12)
+        if looks {
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) { ForEach(Finding.Kind.allCases) { k in Chip(name: k.name, on: k == finding.kind) { finding.kind = k } } }.padding(.horizontal, 18)
+            }
+            .scrollIndicators(.hidden)
+            .padding(.top, 14)
+            VStack(alignment: .leading, spacing: 0) { ForEach(finding.kind.parts, id: \.self) { part($0) } }
+                .opacity(finding.old ? 0.4 : 1)
+            if nothing {
+                let lost = finding.got.values.contains { $0.finds != nil } ? nil : finding.got.values.first { $0.away }?.tv.name
+                note(lost.map { "Couldn’t reach \($0). Is it on, and is this iPhone on its Wi-Fi?" } ?? "Nothing by that name.")
+            }
+        } else if !finding.isLink, remote.tv?.sendOnly == false {
+            note("\(tvName) can’t look things up for a phone yet: it needs the newest Tele. The line above sends your words to it.")
+        }
+    }
+
+    @ViewBuilder private func part(_ p: String) -> some View {
+        if let g = finding.got[p] {
+            ForEach((g.finds?.rows ?? []).filter { shows($0) }) { r in
+                FoundRow(row: r, tv: g.tv, most: finding.kind == .all ? 4 : 40) { i in
+                    focused = false
+                    if r.kind == .poster { finding.open(i, from: g.tv) } else { home.play(i.id, i.title) }
+                }
+            }
+        } else if p == "titles" {
+            waiting(finding.kind == .shows ? "Shows" : "Movies", 108, 162, 4)
+        } else if p == "tube+" {
+            waiting("Tube", 200, 112, 3)
+        }
+    }
+
+    /// Movies and Shows show their own rows of what was found by name; "funny movies" finds rows named so.
+    private func shows(_ r: Finds.Row) -> Bool {
+        switch finding.kind {
+        case .movies: return r.items.first?.isMovie == true
+        case .shows: return r.items.first?.isShow == true
+        default: return true
+        }
+    }
+
+    private func waiting(_ name: String, _ w: CGFloat, _ h: CGFloat, _ n: Int) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(name).font(.headline.weight(.bold)).foregroundStyle(Look.text).padding(.leading, 20)
+            HStack(spacing: 12) { ForEach(0..<n, id: \.self) { _ in RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Look.tile).frame(width: w, height: h) } }
+                .padding(.leading, 18).frame(maxWidth: .infinity, alignment: .leading).clipped()
+        }
+        .padding(.top, 20)
+        .accessibilityHidden(true)
+    }
+
+    private var nothing: Bool { finding.done && finding.kind.parts.allSatisfy { p in !(finding.got[p]?.finds?.rows ?? []).contains { shows($0) } } }
+
+    private func note(_ words: String) -> some View {
+        Text(words).font(.subheadline).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.top, 24)
     }
 
     // MARK: - The TV's shelf
@@ -84,7 +174,7 @@ struct BrowseView: View {
                 }
             }
             if s.rows.isEmpty {
-                Text(nothing).font(.subheadline).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.top, 24)
+                Text(empty).font(.subheadline).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.top, 24)
             }
         } else {
             row("Keep watching") { ForEach(0..<2, id: \.self) { _ in RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.tile).frame(width: 252, height: 150) } }
@@ -103,8 +193,8 @@ struct BrowseView: View {
         .padding(.top, 26)
     }
 
-    private var nothing: String {
-        let name = remote.tv?.name ?? "the TV"
+    private var empty: String {
+        let name = tvName
         if home.shelfAway { return "Couldn’t reach \(name). Is it on, and is this iPhone on its Wi-Fi?" }
         if remote.tv?.sendOnly == true { return "Search here, or share something from another app with Tele: it opens on \(name)." }
         return "\(name) has nothing to show here yet. Once it has the newest Tele, what you’re watching and tonight’s picks come here."

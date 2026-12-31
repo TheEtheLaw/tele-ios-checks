@@ -117,8 +117,76 @@ public final class StandIn implements PhoneServer.Tv {
         return null;
     }
 
-    public JSONObject go(String phoneName, String id) {
+    public String kind() { return "box"; }
+
+    private static JSONObject item(int i) {
+        return PhoneServer.obj("id", "t:tt000000" + i + (i == 1 ? ":series" : ":movie"), "title", FILMS[i][0], "line", String.valueOf(2024 - i), "art", PhoneNow.number(FILMS[i][1]));
+    }
+
+    /** (4.69) Its search: the films by name, the radio (a show), two videos and two channels for any words ("nothing": none). */
+    public JSONObject find(String words, String part, boolean only) {
+        if (old) return null; // a TV from before 4.69: it isn't there
+        synchronized (this) {
+            opened.add("find " + part + (only ? "+" : "") + " " + words);
+        }
+        String w = words.toLowerCase();
+        JSONArray rows = new JSONArray(), films = new JSONArray(), shows = new JSONArray(), more = new JSONArray();
+        if (w.contains("slow")) {
+            try {
+                Thread.sleep("tube".equals(part) ? 4000 : 1200);
+            } catch (InterruptedException ignored) { }
+        }
+        for (int i = 0; "titles".equals(part) && i < FILMS.length; i++) if (FILMS[i][0].toLowerCase().contains(w)) (i == 1 ? shows : films).put(item(i));
+        if (films.length() > 0) rows.put(new JSONObject().put("name", "Movies").put("kind", "poster").put("items", films));
+        if (shows.length() > 0) rows.put(new JSONObject().put("name", "Shows").put("kind", "poster").put("items", shows));
+        if ("tube".equals(part) && !w.contains("nothing")) {
+            for (int i = 0; i < (only ? 6 : 2); i++) more.put(PhoneServer.obj("id", "v:abcdefghij" + i, "title", "How " + words + " is made, part " + (i + 1), "line", "The Workshop, 2 years ago",
+                    "length", i + "4:02", "art", PhoneNow.number(FILMS[(i + 3) % 8][1])));
+            rows.put(new JSONObject().put("name", "Tube").put("kind", "video").put("items", more));
+        }
+        if ("live".equals(part) && !w.contains("nothing")) {
+            more.put(PhoneServer.obj("id", "l:00000000000000a1", "title", "The " + words + " hour", "line", "Channel Five", "left", "22 min left").put("live", true));
+            rows.put(new JSONObject().put("name", "On now").put("kind", "channel").put("items", more));
+            rows.put(new JSONObject().put("name", "Channels").put("kind", "channel").put("items", new JSONArray().put(PhoneServer.obj("id", "l:00000000000000a2", "title", "Harbor News", "line", "Morning ferry report").put("live", true))));
+        }
+        return new JSONObject().put("rows", rows);
+    }
+
+    public JSONObject title(String id, int season) {
+        if (old) return null;
         String[] i = PhoneNow.item(id);
+        int n = i == null ? -1 : Integer.parseInt(i[1].substring(2));
+        if (n < 0 || n >= FILMS.length) return null;
+        JSONObject o = item(n);
+        JSONArray like = new JSONArray(), eps = new JSONArray();
+        for (int k = 1; k < FILMS.length; k++) like.put(item((n + k) % FILMS.length));
+        o.put("facts", new JSONArray().put(String.valueOf(2024 - n)).put(n == 1 ? "2 seasons" : "2 h 4 min").put("Drama")).put("rating", "7." + n)
+                .put("about", "Every autumn a village lets nine lanterns go over the lake. This year only eight come down, and Mara rows out to find the last one.");
+        if (season == 0) o.put("like", like);
+        if (n == 0) o.put("done", 34).put("left", "1 h 22 min left");
+        if (n != 1) return o;
+        int s = season == 0 ? 1 : season;
+        for (int e = 1; e <= 6; e++) {
+            JSONObject x = PhoneServer.obj("title", e == 6 ? "Episode 6" : "Part " + e, "line", s == 1 && e == 4 ? "18 min left" : e == 6 ? "On Jan 4, 2027" : 40 + e + " min", "art", PhoneNow.number(FILMS[(e + s) % 8][1])).put("episode", e);
+            if (s == 1 && e == 4) x.put("done", 62);
+            if (s == 1 && e < 4) x.put("seen", true);
+            if (e == 6) x.put("later", true);
+            eps.put(x);
+        }
+        return o.put("seasons", new JSONArray().put(1).put(2)).put("season", s).put("episodes", eps)
+                .put("up", new JSONObject().put("season", 1).put("episode", 4).put("title", "Part 4").put("left", "18 min left").put("done", 62));
+    }
+
+    public JSONObject go(String phoneName, String id) {
+        if (id.matches("[vl]:.+")) { // (4.69) a video, a channel
+            synchronized (this) {
+                opened.add(id);
+            }
+            asleep = false;
+            play(3, 0);
+            return PhoneServer.obj("said", "Playing on " + name, "name", FILMS[3][0]).put("ok", true);
+        }
+        String[] i = PhoneNow.item(id.startsWith("p:") ? "t:" + id.substring(2) : id);
         int n = i == null ? -1 : Integer.parseInt(i[1].substring(2));
         if (n < 0 || n >= FILMS.length) return null;
         synchronized (this) {

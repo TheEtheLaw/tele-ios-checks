@@ -40,6 +40,11 @@ final class PhoneServer {
 
         String name();
 
+        /** What it is, for its picture on a paired phone: "box", "stick", "projector", "portable", "tv" ("": can't tell). */
+        default String kind() {
+            return "";
+        }
+
         /** The phone app this TV hands out: its version code (0: none here) and the APK. */
         int appVersion();
 
@@ -76,6 +81,19 @@ final class PhoneServer {
             JSONObject o = new JSONObject();
             put(o, "rows", new org.json.JSONArray());
             return o;
+        }
+
+        /**
+         * (4.69) What this TV's search finds for {@code words} in one part of it ("titles", "tube", "live"; {@code only}: that part
+         * is all that's searched, so more of it): {rows: [{name, kind, items}], down}. Never shown on the TV. Null: it can't.
+         */
+        default JSONObject find(String words, String part, boolean only) {
+            return null;
+        }
+
+        /** (4.69) A title's page ({@code season}: a show's episodes of it, 0 where he's up to); null: not known. */
+        default JSONObject title(String id, int season) {
+            return null;
         }
 
         /** (4.66) A picture this TV named by its number, as a JPEG of this size (null: it has none by it). */
@@ -316,6 +334,19 @@ final class PhoneServer {
         return r;
     }
 
+    private static final String[][] KINDS = {{"portable", "nebula", "capsule", "anker", "mogo", "halo", "freestyle"}, {"projector", "xgimi", "projector", "epson", "benq", "optoma", "viewsonic", "formovie"},
+            {"stick", "chromecast", "streamer", "stick", "onn", "dongle", "aft"}, {"box", "shield", "box", "mibox", "minix", "beelink", "ugoos", "homatics"},
+            {"tv", "bravia", "tcl", "hisense", "philips", "sony", "television", "smart tv"}};
+
+    /** What a device is by its maker's words for it ("NVIDIA SHIELD Android TV"). */
+    static String kind(String what) {
+        String s = " " + what.toLowerCase(java.util.Locale.US).replaceAll("[^a-z0-9]+", " ").trim() + " ";
+        for (String[] k : KINDS) {
+            for (int i = 1; i < k.length; i++) if (s.contains(" " + k[i] + " ")) return k[0];
+        }
+        return "";
+    }
+
     private void route(Req r, OutputStream out) throws IOException {
         String m = r.method, p = r.path;
         if ("GET".equals(m) && "/hello".equals(p)) {
@@ -324,7 +355,9 @@ final class PhoneServer {
             put(o, "app", tv.appVersion());
             if (r.header(PhoneWire.H_PHONE) != null) {
                 Object who = signed(r); // signed right but late, or sent twice, is still a phone this TV knows
-                put(o, "paired", who instanceof Phone || "time".equals(who) || "again".equals(who));
+                boolean known = who instanceof Phone || "time".equals(who) || "again".equals(who);
+                put(o, "paired", known);
+                if (known) put(o, "kind", tv.kind());
             }
             json(out, 200, o);
         } else if ("GET".equals(m) && ("/phone".equals(p) || "/phone/".equals(p) || "/".equals(p))) {
@@ -373,6 +406,24 @@ final class PhoneServer {
                 if (b == null) json(out, 404, obj("error", "no picture"));
                 else send(out, 200, "image/jpeg", b, null);
             }
+        } else if ("GET".equals(m) && ("/find".equals(p) || "/title".equals(p))) { // (4.69)
+            if (known(r, out) == null) return;
+            JSONObject o = null;
+            if ("/find".equals(p)) {
+                String words = "";
+                try {
+                    words = cap(java.net.URLDecoder.decode(query(r, "q"), "UTF-8").trim(), 120);
+                } catch (Exception ignored) { } // not words
+                if (words.isEmpty()) {
+                    json(out, 400, obj("error", "empty"));
+                    return;
+                }
+                o = tv.find(words, query(r, "in"), "1".equals(query(r, "only")));
+            } else {
+                o = tv.title(cap(query(r, "id"), 80), number(query(r, "season")));
+            }
+            if (o == null) json(out, 404, obj("error", "gone"));
+            else json(out, 200, o);
         } else if ("POST".equals(m) && ("/go".equals(p) || "/seek".equals(p))) { // (4.66)
             Phone phone = known(r, out);
             if (phone == null) return;

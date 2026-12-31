@@ -145,6 +145,45 @@ final class TalkTests: XCTestCase {
         try await call.forget(at, as: me)
     }
 
+    /// The TV's own search and its titles' pages, for this phone (the TV app from 4.69 on).
+    func testLookingThingsUp() async throws {
+        let me = try await paired()
+        _ = try await Self.control("/do?what=old&on=0")
+        let all = try await call.find(at, as: me, "la", in: "titles", only: false)
+        XCTAssertEqual(all.rows.map(\.name), ["Movies"])
+        XCTAssertEqual(all.rows[0].items.map(\.title), ["Nine Lanterns", "The Last Ferry North"])
+        let show = try await call.find(at, as: me, "Low Tide", in: "titles", only: false)
+        XCTAssertEqual(show.rows.map(\.name), ["Shows"])
+        let id = try XCTUnwrap(show.rows.first?.items.first?.id)
+        // Words of any kind get there as they were typed.
+        let odd = "بلویی & 50% 🐶 a+b=c/d?", tube = try await call.find(at, as: me, odd, in: "tube", only: true)
+        XCTAssertEqual(tube.rows.first?.items.first?.title, "How \(odd) is made, part 1")
+        XCTAssertEqual(tube.rows.first?.items.count, 6)
+        let live = try await call.find(at, as: me, "news", in: "live", only: false)
+        XCTAssertEqual(live.rows.map(\.name), ["On now", "Channels"])
+        XCTAssertTrue(live.rows[0].items[0].live)
+        let none = try await call.find(at, as: me, "nothing", in: "live", only: false)
+        XCTAssertTrue(none.rows.isEmpty)
+        // A show's page, another season of it, an episode played; a title it doesn't know.
+        let t = try await call.title(at, as: me, id, season: 0)
+        XCTAssertTrue(t.isShow && t.seasons == [1, 2] && t.season == 1 && t.episodes.count == 6 && !t.like.isEmpty)
+        XCTAssertEqual(t.up.map { [$0.season, $0.episode] }, [1, 4])
+        let two = try await call.title(at, as: me, id, season: 2)
+        XCTAssertEqual(two.season, 2)
+        XCTAssertTrue(two.like.isEmpty)
+        let did = try await call.go(at, as: me, TitleInfo.play(id, season: 2, episode: 3))
+        XCTAssertTrue(did.ok)
+        await refused("gone") { _ = try await self.call.title(self.at, as: me, "t:tt0000099:movie", season: 0) }
+        // A TV from before can't, and says so by a 404.
+        _ = try await Self.control("/do?what=old&on=1")
+        do {
+            _ = try await call.find(at, as: me, "la", in: "titles", only: false)
+            XCTFail("an older TV looked it up")
+        } catch LinkError.refused(let status, _) { XCTAssertEqual(status, 404) }
+        _ = try await Self.control("/do?what=old&on=0")
+        try await call.forget(at, as: me)
+    }
+
     func testTooManyTries() async throws {
         let phone = Wire.newId(), tv = try await start(phone)
         let code = try await state()["code"] as? String ?? "", wrong = code == "111111" ? "222222" : "111111"

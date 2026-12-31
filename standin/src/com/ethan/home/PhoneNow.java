@@ -30,6 +30,13 @@ final class PhoneNow {
         return new PhoneNow(NONE);
     }
 
+    /** The TV's screen is off: the phone's list of TVs shows it asleep. */
+    static JSONObject asleep() {
+        JSONObject o = none().json(null);
+        PhoneServer.put(o, "asleep", true);
+        return o;
+    }
+
     PhoneNow named(String title, String line) {
         this.title = title == null ? "" : title.trim();
         this.line = line == null ? "" : line.trim();

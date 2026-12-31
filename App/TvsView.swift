@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// His TVs as pictures: the one in use large on top with what's on it, the others by whether they're on, asleep or out of reach (the
-/// rooftop at that hour), new ones on this Wi-Fi to pair, and a place to add one. Edit: a cross on each, to forget it.
+/// His TVs as pictures: the one in use large on top with what's on it, the others by whether they're on, asleep or out of reach (each
+/// its own place on a `Street`), new ones on this Wi-Fi to pair, and a plot to add one. Edit: a pencil on each, for another place, and a
+/// cross, to forget it.
 struct TvsView: View {
     @EnvironmentObject private var home: HomeModel
     @EnvironmentObject private var remote: RemoteModel
@@ -13,23 +14,27 @@ struct TvsView: View {
         ScrollPage(title: home.tvs.count == 1 ? "Your TV" : "Your TVs") {
             Button(editing ? "Done" : "Edit") { editing.toggle() }.buttonStyle(Pill())
         } content: {
+            let places = Places.of(home.tvs), small = home.tvs.filter { $0.id != remote.tv?.id }, others = home.others
+            let next = Places.next(places, others.map { ($0.id, $0.name) })
             VStack(alignment: .leading, spacing: 12) {
-                if let t = home.tvs.first(where: { $0.id == remote.tv?.id }) { card(t, big: true) }
+                if let t = home.tvs.first(where: { $0.id == remote.tv?.id }) { card(t, places[t.id] ?? 0, 0) }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                    ForEach(home.tvs.filter { $0.id != remote.tv?.id }) { card($0, big: false) }
-                    ForEach(home.others) { f in
+                    ForEach(Array(small.enumerated()), id: \.element.id) { i, t in card(t, places[t.id] ?? 0, 1 + i) }
+                    ForEach(Array(others.enumerated()), id: \.element.id) { i, f in
                         Button {
                             Feel.press()
                             home.pair(f)
                         } label: {
-                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20) { roof(.warm, false, big: false) }
-                                .overlay(alignment: .topTrailing) { Mark(icon: Glyph.plus) }
-                                .frame(height: 148)
+                            PictureCard(title: f.name, line: "Tap to pair", radius: 22, pad: 15, name: 20, street: true) {
+                                Street(place: next[f.id], light: .now(scheme), lit: false, at: 1 + small.count + i) // its lights come on once it's his
+                            }
+                            .overlay(alignment: .topTrailing) { Mark(icon: Glyph.plus) }
+                            .frame(height: 148)
                         }
                         .buttonStyle(Shrink())
                         .accessibilityLabel("Pair \(f.name)")
                     }
-                    add
+                    add(1 + small.count + others.count)
                 }
                 foot.padding(.top, 14)
             }
@@ -42,36 +47,47 @@ struct TvsView: View {
 
     // MARK: - One TV
 
-    private func card(_ t: Tv, big: Bool) -> some View {
-        let now = home.now(t), away = home.answers[t.id] == false
+    /// `at`: the how-manieth it is (0: the one in use, the large one).
+    private func card(_ t: Tv, _ place: Int, _ at: Int) -> some View {
+        let now = home.now(t), away = home.answers[t.id] == false, big = at == 0
+        let film = now.on && now.art != nil && !away, dim = away || now.asleep
         return Button {
             Feel.press()
             if editing {
-                home.asks = .forget(t)
+                home.asks = .look(t, place)
             } else {
                 home.use(t)
                 home.go(to: .remote)
             }
         } label: {
-            PictureCard(title: t.name, line: words(t, now, away), radius: big ? 26 : 22, pad: big ? 20 : 15, name: big ? 27 : 20, small: big ? .subheadline.weight(.medium) : .footnote.weight(.medium)) {
-                if now.on, let art = now.art, !away {
+            PictureCard(title: t.name, line: words(t, now, away), radius: big ? 26 : 22, pad: big ? 20 : 15, name: big ? 27 : 20, small: big ? .subheadline.weight(.medium) : .footnote.weight(.medium), street: !film) {
+                if film, let art = now.art {
                     TvPicture(tv: t, number: art, sign: now.sign)
                 } else {
-                    roof(away || now.asleep ? .night : t.sendOnly ? .warm : Sky.now(scheme) == .night ? .evening : .now(scheme), away || now.asleep, big: big)
+                    Street(place: place, light: dim ? .night : .now(scheme), lit: !dim && home.answers[t.id] != nil, bird: big, at: at)
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if editing { Mark(icon: Glyph.x, fill: Look.bad, color: Look.ground) } else if big { Mark(icon: Glyph.check) }
+                if !editing, big, film { Mark(icon: Glyph.bird, size: 20) } // on the street it sits on the TV's own place
+            }
+            .overlay(alignment: .topLeading) {
+                if editing { Mark(icon: Glyph.edit, fill: Color(hex: 0x0E1512).opacity(0.55), color: Look.onPicture, size: 17, line: 2.1) }
             }
             .frame(height: big ? 206 : 148)
         }
         .buttonStyle(Shrink())
-        .accessibilityLabel(editing ? "Forget \(t.name)" : "\(t.name), \(words(t, now, away))")
+        .accessibilityLabel(editing ? "Change \(t.name)" : "\(t.name), \(words(t, now, away))")
         .accessibilityAddTraits(big && !editing ? .isSelected : [])
-    }
-
-    private func roof(_ sky: Sky, _ asleep: Bool, big: Bool) -> some View {
-        Rooftop(sky: sky, asleep: asleep, across: big ? 0.62 : 0.5, ridge: 0.62, size: 0.115 * 336 / 148)
+        .overlay(alignment: .topTrailing) {
+            if editing {
+                Button {
+                    Feel.press()
+                    home.asks = .forget(t)
+                } label: { Mark(icon: Glyph.x, fill: Look.bad, color: Look.ground).contentShape(Rectangle()) }
+                    .buttonStyle(Shrink())
+                    .accessibilityLabel("Forget \(t.name)")
+            }
+        }
     }
 
     private func words(_ t: Tv, _ now: Now, _ away: Bool) -> String {
@@ -82,17 +98,13 @@ struct TvsView: View {
         return home.answers[t.id] == nil ? "Looking for it" : "On"
     }
 
-    private var add: some View {
+    /// A plot with room for one more.
+    private func add(_ at: Int) -> some View {
         Button {
             Feel.press()
             home.add(true)
         } label: {
-            VStack(spacing: 11) {
-                Glyph(Glyph.plus, 23, 2.2).foregroundStyle(Look.lake).frame(width: 46, height: 46).background(Circle().fill(Look.fill))
-                Text("Add a TV").font(.subheadline.weight(.semibold)).foregroundStyle(Look.text)
-            }
-            .frame(maxWidth: .infinity).frame(height: 148)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Look.card).overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Look.line, lineWidth: 1)))
+            PictureCard(title: "Add a TV", radius: 22, pad: 15, name: 20, street: true) { Street(place: nil, light: .now(scheme), at: at) }.frame(height: 148)
         }
         .buttonStyle(Shrink())
         .accessibilityLabel("Add a TV")

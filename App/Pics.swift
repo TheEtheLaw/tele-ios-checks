@@ -65,6 +65,8 @@ struct TvPicture: View {
     let number: String?
     /// A channel's logo, not a picture: it stands on lake.
     var sign = false
+    /// Nothing in its place until it's there (what's under it shows).
+    var quiet = false
 
     @Environment(\.displayScale) private var scale
     @State private var got: UIImage?
@@ -76,7 +78,7 @@ struct TvPicture: View {
             ZStack {
                 if let i = of == key ? got : now(size) {
                     PictureFill(image: i, sign: sign).transition(.opacity)
-                } else {
+                } else if !quiet {
                     Look.tile
                 }
             }

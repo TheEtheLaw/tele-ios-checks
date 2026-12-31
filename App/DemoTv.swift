@@ -124,9 +124,67 @@ final class DemoTv {
 
     func seek(_ ms: Int64) { move(to: ms) }
 
-    /// Something from its shelf.
+    /// What each made-up film is: its year, its kind, its marks out of ten and what happens in it. The radio's is a show.
+    nonisolated private static let about = [
+        ("2023", "Drama", "7.9", "Two sisters inherit an orchard that has never been picked, and one summer to find out why their grandmother wanted it left alone."),
+        ("2021", "Mystery", "8.1", "A night host on a small coast radio station starts getting calls from a boat that went down before he was born."),
+        ("2024", "Drama", "7.8", "Every autumn a village lets nine lanterns go over the lake. This year only eight come down, and Mara rows out to find the last one."),
+        ("2021", "Adventure", "7.4", "The winter’s last boat leaves with a crew of three, forty letters, and a passenger who isn’t on the list."),
+        ("2020", "Sci-fi", "7.1", "On the one street of a town that circles Saturn, a mail carrier finds a letter addressed to tomorrow."),
+        ("2019", "Family", "7.6", "A boy folds a boat a day for a year. On the first day of spring the harbor is full of them, and one has a light on."),
+        ("2022", "Documentary", "7.7", "A mapmaker walks a valley where it has rained for ninety days, and draws where the water wants to go."),
+        ("2018", "Comedy", "7.2", "Three friends mail each other the vacation they never took. Then somebody writes back.")
+    ]
+    nonisolated private static let seasons = [["First Light", "The Wrong Frequency", "Salt on the Dial", "The Second Voice", "Letters from the Buoy", "Slack Water"],
+                                              ["Signal Fire", "The Weather Desk", "Ninety Fathoms", "Low Tide"]]
+    nonisolated private static let show = 1
+
+    nonisolated private static func item(_ i: Int) -> Finds.Item {
+        .init(id: "t:\(films[i].picture)\(i == show ? ":series" : ":movie")", title: films[i].name, line: about[i].0, art: films[i].picture)
+    }
+
+    /// Its own search: the made-up films by their names, their kinds and what happens in them.
+    nonisolated static func find(_ words: String, _ part: String) -> Finds {
+        guard part == "titles" else { return Finds() }
+        let w = words.lowercased(), all = films.indices.filter { "\(films[$0].name) \(about[$0].1) \(about[$0].3)".lowercased().contains(w) }
+        return Finds(rows: [Finds.Row(name: "Movies", kind: .poster, items: all.filter { $0 != show }.map(item)), Finds.Row(name: "Shows", kind: .poster, items: all.filter { $0 == show }.map(item))]
+            .filter { !$0.items.isEmpty })
+    }
+
+    /// A made-up film's page, or the show's.
+    nonisolated static func title(_ id: String, season: Int) throws -> TitleInfo {
+        let name = id.split(separator: ":").dropFirst().first.map(String.init) ?? id
+        guard let i = films.firstIndex(where: { $0.picture == name }) else { throw LinkError.refused(status: 404, why: "gone") }
+        let f = films[i], left = Now.left(f.length - f.begun)
+        func other(_ x: Finds.Item) -> [String: Any] { ["id": x.id, "title": x.title, "line": x.line, "art": x.art ?? ""] }
+        var o: [String: Any] = ["id": item(i).id, "title": f.name, "about": about[i].3, "rating": about[i].2, "art": f.picture,
+                                "facts": [about[i].0, i == show ? "\(seasons.count) seasons" : "\(f.minutes / 60) h \(f.minutes % 60) min", about[i].1],
+                                "like": (1..<films.count).map { other(item((i + $0) % films.count)) }]
+        if i != show {
+            if let d = f.done {
+                o["done"] = d
+                o["left"] = left
+            }
+        } else {
+            let s = seasons.indices.contains(season - 1) ? season : 1
+            o["seasons"] = Array(1...seasons.count)
+            o["season"] = s
+            o["up"] = ["season": 1, "episode": 4]
+            o["episodes"] = seasons[s - 1].enumerated().map { k, t -> [String: Any] in
+                let e = k + 1, on = s == 1 && e == 4
+                var x: [String: Any] = ["episode": e, "title": t, "line": on ? left : "\(44 + (e * 5 + s) % 9) min", "art": films[(e + s * 3) % films.count].picture, "seen": s == 1 && e < 4]
+                if on { x["done"] = f.done }
+                return x
+            }
+        }
+        guard let t = TitleInfo(o) else { throw LinkError.odd("not a title") }
+        return t
+    }
+
+    /// Something from its shelf, its search or a title's page.
     func go(_ id: String) {
-        guard let i = Self.films.firstIndex(where: { $0.picture == id }) else { return }
+        let w = id.split(separator: ":").map(String.init), name = w.count > 1 ? w[1] : id
+        guard let i = Self.films.firstIndex(where: { $0.picture == name }) else { return }
         on = true
         play(i)
         remote?.demoChanged()

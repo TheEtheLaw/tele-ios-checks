@@ -18,6 +18,8 @@ struct TvCall: Sendable {
         let id, name: String
         /// Whether it still knows this iPhone; nil if it wasn't asked.
         let paired: Bool?
+        /// What it says it is ("box", "projector"), once it knows this iPhone.
+        var kind: String?
     }
 
     /// What the TV did with something sent to it.
@@ -30,7 +32,7 @@ struct TvCall: Sendable {
     func hello(_ at: Address, as who: Signer? = nil, seconds: Double = 5) async throws -> Hello {
         let r = try await call(at, "GET", "/hello", nil, who, seconds)
         guard let id = r["tv"] as? String, Wire.isId(id) else { throw LinkError.odd("not a TV") }
-        return Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool)
+        return Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String)
     }
 
     /// Asks the TV to show a pairing code for this iPhone; the TV, and how many digits its code has.
@@ -79,6 +81,19 @@ struct TvCall: Sendable {
 
     /// What the TV has to pick from. The first time, the TV takes a moment to gather it.
     func shelf(_ at: Address, as who: Signer) async throws -> Shelf { Shelf(try await call(at, "GET", "/shelf", nil, who, 40)) }
+
+    /// What the TV's own search finds in one part of it ("titles", "tube", "live"; `only`: that part is all that's searched, so more of
+    /// it). Nothing of it shows on the TV; an older one refuses.
+    func find(_ at: Address, as who: Signer, _ words: String, in part: String, only: Bool) async throws -> Finds {
+        let q = words.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        return Finds(try await call(at, "GET", "/find?in=\(part)\(only ? "&only=1" : "")&q=\(q)", nil, who, 25))
+    }
+
+    /// A title's page by its id; `season`: a show's episodes of it (0: where he's up to).
+    func title(_ at: Address, as who: Signer, _ id: String, season: Int) async throws -> TitleInfo {
+        guard let t = TitleInfo(try await call(at, "GET", "/title?id=\(id)\(season > 0 ? "&season=\(season)" : "")", nil, who, 30)) else { throw LinkError.odd("not a title") }
+        return t
+    }
 
     /// A picture the TV named by its number, as a JPEG of this size (40 to 1400 a side).
     func art(_ at: Address, as who: Signer, _ number: String, _ w: Int, _ h: Int) async throws -> [UInt8] {

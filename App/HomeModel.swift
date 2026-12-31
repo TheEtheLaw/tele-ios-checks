@@ -30,6 +30,10 @@ final class HomeModel: ObservableObject {
     enum Ask: Equatable {
         case address
         case forget(Tv)
+        /// Another place on the street for a TV; the one it has.
+        case look(Tv, Int)
+        /// Which TV to play on.
+        case playOn
     }
 
     /// What the TV said to something sent to it.
@@ -69,6 +73,8 @@ final class HomeModel: ObservableObject {
 
     let remote = RemoteModel()
     let finder = Finder()
+    /// Search on this iPhone, and the titles' pages opened from it.
+    let finding = Finding()
     private var active = false
     private var follow: Task<Void, Never>?, polling: Task<Void, Never>?, soonAsk: Task<Void, Never>?, quiet: Task<Void, Never>?
     private var asking = Set<String>()
@@ -85,6 +91,7 @@ final class HomeModel: ObservableObject {
 
     init() {
         remote.home = self
+        finding.home = self
         tvs = Store.shared.read().inOrder
         remote.show(tvs.first)
     }
@@ -96,6 +103,7 @@ final class HomeModel: ObservableObject {
             guard !active else { return }
             active = true
             reload() // the Share sheet may have changed something
+            finding.fresh()
             finder.start()
             remote.wake()
             check()
@@ -140,6 +148,7 @@ final class HomeModel: ObservableObject {
 
     func go(to p: Page) {
         let moved = p != page
+        if !moved, p == .browse { finding.closeAll() } // Browse pressed again: back to it
         page = p
         if moved { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
         if p == .browse { fetchShelf() }
@@ -210,8 +219,13 @@ final class HomeModel: ObservableObject {
                         say("\(t.name) doesn’t know this iPhone anymore. Pair it again.")
                     } else {
                         answers[t.id] = true
-                        if h.name != t.name {
-                            Store.shared.change { $0.change(t.id) { $0.name = h.name } }
+                        if h.name != t.name || h.kind != nil && h.kind != t.kind {
+                            Store.shared.change {
+                                $0.change(t.id) {
+                                    $0.name = h.name
+                                    if let k = h.kind { $0.kind = k }
+                                }
+                            }
                             reload()
                         }
                         ask(t)
@@ -225,9 +239,12 @@ final class HomeModel: ObservableObject {
     func use(_ t: Tv) {
         Store.shared.change { $0.change(t.id) { $0.used = Date() } }
         tvs = Store.shared.read().inOrder
-        if shelfOf != t.id { answer = nil }
+        let other = shelfOf != t.id
+        if other { answer = nil }
         remote.show(tvs.first { $0.id == t.id })
         ask(t)
+        if page == .browse { fetchShelf() }
+        if other { finding.again() }
     }
 
     // MARK: - What's on
@@ -349,20 +366,36 @@ final class HomeModel: ObservableObject {
     }
 
     /// Something from the shelf, opened on the TV; the remote comes up with it.
-    func open(_ i: Shelf.Item) {
+    func open(_ i: Shelf.Item) { open(i.id, i.title) }
+
+    /// Plays a title, an episode, a video or a channel on the TV in use, now. A TV that only takes links gets its link, and opens it.
+    func play(_ id: String, _ title: String) {
+        guard let t = remote.tv else { return }
+        guard t.sendOnly else { return open(id, title, play: true) }
+        guard let link = TitleInfo.link(id) else { return say("\(t.name) can’t open that from here.") }
+        say("Opening \(title) on \(t.name)…")
+        Task {
+            do {
+                let d = try await TvLink.send(t, text: link, subject: title)
+                say(d.said.isEmpty ? "Sent to \(t.name)." : d.said)
+            } catch { say(Words.why(error, t.name)) }
+        }
+    }
+
+    func open(_ id: String, _ title: String, play: Bool = false) {
         guard let t = remote.tv, !sending else { return }
         if t.isDemo {
-            remote.demo?.go(i.id)
+            remote.demo?.go(id)
             demoNow()
             return go(to: .remote)
         }
         sending = true
-        say("Opening \(i.title) on \(t.name)…")
+        say("\(play ? "Playing" : "Opening") \(title) on \(t.name)…")
         Task {
             defer { sending = false }
             do {
-                let d = try await TvLink.call.go(t.address, as: TvLink.signer(t), i.id)
-                guard d.ok else { return say(d.said.isEmpty ? "\(t.name) couldn’t open it." : d.said) }
+                let d = try await TvLink.call.go(t.address, as: TvLink.signer(t), id)
+                guard d.ok else { return say(d.said.isEmpty ? "\(t.name) couldn’t \(play ? "play" : "open") it." : d.said) }
                 hush()
                 go(to: .remote)
                 soon()
@@ -439,6 +472,12 @@ final class HomeModel: ObservableObject {
         reload()
         remote.wake()
         if let t = remote.tv { ask(t) }
+    }
+
+    /// His pick for a TV's place on the street.
+    func move(_ t: Tv, to place: Int) {
+        Store.shared.change { $0.change(t.id) { $0.place = place } }
+        reload()
     }
 
     func forget(_ t: Tv) {

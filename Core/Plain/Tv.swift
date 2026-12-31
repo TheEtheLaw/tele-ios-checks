@@ -14,6 +14,10 @@ struct Tv: Codable, Equatable, Identifiable, Sendable {
     var pin: String?
     /// It has no remote of Android TV's (a Samsung TV): it takes what's sent to it, not keys.
     var sendOnly = false
+    /// What it says it is ("box", "stick", "projector", "portable", "tv"; nil: it hasn't said).
+    var kind: String?
+    /// Its place on the street, when he picked one (`Places`); nil: the one that goes with it.
+    var place: Int?
 
     /// The demo: a TV that's only in the app, for anyone without a TV that runs Tele.
     static let demoId = String(repeating: "0", count: 32)
@@ -46,7 +50,11 @@ struct Kept: Codable, Equatable {
 
     /// Adds a TV, or takes the place of the one with its id.
     mutating func put(_ tv: Tv) {
-        if let i = tvs.firstIndex(where: { $0.id == tv.id }) { tvs[i] = tv } else { tvs.append(tv) }
+        guard let i = tvs.firstIndex(where: { $0.id == tv.id }) else { return tvs.append(tv) }
+        let old = tvs[i]
+        tvs[i] = tv
+        if tv.kind == nil { tvs[i].kind = old.kind }
+        if tv.place == nil { tvs[i].place = old.place } // paired again: it stays where he put it
     }
 
     /// Changes a TV if it's still kept.

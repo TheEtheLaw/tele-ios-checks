@@ -32,6 +32,34 @@ final class KeptTests: XCTestCase {
         XCTAssertEqual(back.inOrder.first?.address.host, "192.168.1.9")
     }
 
+    /// Each TV its own place on the street: by what it is, by its name, or a free one; his pick stays when it's paired again.
+    func testPlaces() throws {
+        func t(_ id: String, _ name: String, _ kind: String? = nil, only: Bool = false, place: Int? = nil) -> Tv {
+            var x = tv(id, 1)
+            x.name = name
+            x.kind = kind
+            x.sendOnly = only
+            x.place = place
+            return x
+        }
+        let his = [t("a", "SHIELD", "box"), t("b", "XGIMI Horizon Pro"), t("c", "Nebula Capsule Air"), t("d", "Ethan's Chromecast"), t("e", "Living Room TV", only: true)]
+        XCTAssertEqual(Places.of(his), ["a": Places.house, "b": Places.cinema, "c": Places.tent, "d": Places.birdhouse, "e": Places.modern])
+        XCTAssertNil(Places.guess(kind: "", name: "Connecticut", sendOnly: false)) // "onn" is a word of its own
+        XCTAssertEqual(Places.guess(kind: "projector", name: "Bedroom", sendOnly: false), Places.cinema)
+        let two = Places.of([t("a", "SHIELD"), t("b", "SHIELD"), t("c", "SHIELD")])
+        XCTAssertEqual(Set(two.values).count, 3, "no two alike while there's a free one")
+        XCTAssertEqual(Places.of([t("a", "SHIELD"), t("b", "Bedroom", place: Places.house)]), ["a": Places.modern, "b": Places.house], "his pick comes first")
+        XCTAssertEqual(Places.next(Places.of(his), [("x", "Kitchen")]), ["x": Places.lighthouse])
+        var k = Kept()
+        k.put(t("a", "SHIELD", "box", place: Places.tent))
+        k.put(t("a", "SHIELD"))
+        XCTAssertEqual(k.tvs.first?.place, Places.tent)
+        XCTAssertEqual(k.tvs.first?.kind, "box")
+        // Kept by 1.0, before there were places.
+        let old = #"{"phone":"\#(k.phone)","tvs":[{"id":"a","name":"TV","address":{"host":"192.168.1.8","port":8791},"key":[1],"used":1,"sendOnly":false}]}"#
+        XCTAssertNil(try JSONDecoder().decode(Kept.self, from: Data(old.utf8)).tvs.first?.place)
+    }
+
     func testDemo() {
         XCTAssertTrue(Tv.demo().isDemo)
         XCTAssertTrue(Wire.isId(Tv.demoId))

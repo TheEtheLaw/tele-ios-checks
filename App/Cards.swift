@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A picture with its name on it: a film to go on with, one of tonight's, or a TV (with what's on it, or the rooftop). How far he is
-/// in it is a line at the foot.
+/// A picture with its name on it: a film to go on with, one of tonight's, or a TV (with what's on it, or its place on the street). How
+/// far he is in it is a line at the foot.
 struct PictureCard<Picture: View>: View {
     let title: String
     var line = ""
@@ -9,14 +9,18 @@ struct PictureCard<Picture: View>: View {
     var done: Int?
     var radius: CGFloat = 20, pad: CGFloat = 14, name: CGFloat = 19, lines = 2
     var small = Font.footnote.weight(.medium)
+    /// A place on the street: it's drawn with room for one line of its name, so the name keeps to one and it's shaded less.
+    var street = false
+    /// Darker at its foot, for the words there.
+    var shaded = true
     @ViewBuilder let picture: Picture
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             picture
-            LinearGradient(stops: [.init(color: Color(hex: 0x080C0A).opacity(0), location: 0.34), .init(color: Color(hex: 0x080C0A).opacity(0.8), location: 1)], startPoint: .top, endPoint: .bottom)
+            if shaded { shade }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Look.serif(name)).tracking(-0.2).foregroundStyle(Look.onPicture).lineLimit(lines).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+                if !title.isEmpty { Text(title).font(Look.serif(name)).tracking(-0.2).foregroundStyle(Look.onPicture).lineLimit(street ? 1 : lines).minimumScaleFactor(street ? 0.6 : 0.8).multilineTextAlignment(.leading) }
                 if !line.isEmpty { Text(line).font(small).foregroundStyle(Look.onPicture.opacity(0.84)).lineLimit(1) }
                 if let done {
                     GeometryReader { g in
@@ -34,15 +38,22 @@ struct PictureCard<Picture: View>: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(line.isEmpty ? title : "\(title), \(line)")
     }
+
+    private var shade: some View {
+        let ink = Color(hex: 0x080C0A)
+        return LinearGradient(stops: street ? [.init(color: ink.opacity(0), location: 0.52), .init(color: ink.opacity(0.38), location: 0.856), .init(color: ink.opacity(0.62), location: 1)]
+            : [.init(color: ink.opacity(0), location: 0.34), .init(color: ink.opacity(0.8), location: 1)], startPoint: .top, endPoint: .bottom)
+    }
 }
 
 /// An icon in a round spot, in a card's top corner.
 struct Mark: View {
     let icon: String
     var fill = Look.lake, color = Look.ink
+    var size: CGFloat = 18, line: CGFloat = 2.8
 
     var body: some View {
-        Glyph(icon, 18, 2.8).foregroundStyle(color).frame(width: 30, height: 30).background(Circle().fill(fill)).padding(14)
+        Glyph(icon, size, line).foregroundStyle(color).frame(width: 30, height: 30).background(Circle().fill(fill)).padding(14)
     }
 }
 

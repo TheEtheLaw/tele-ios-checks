@@ -121,7 +121,7 @@ struct Rooftop: View {
 }
 
 /// The bird, looking right, its feet on the antenna's bar.
-private struct Bird: View {
+struct Bird: View {
     let sky: Sky
     let asleep: Bool
 
@@ -135,15 +135,20 @@ private struct Bird: View {
         Canvas { c, s in
             c.translateBy(x: s.width / 2, y: s.height / 2)
             c.scaleBy(x: s.width / 280 * 1.02, y: s.width / 280 * 1.02)
-            let dark = GraphicsContext.Shading.color(Color(hex: sky.bird))
-            for x in [-14.0, 10] { c.stroke(Path { $0.addLines([CGPoint(x: x, y: 50), CGPoint(x: x, y: 66)]) }, with: dark, style: StrokeStyle(lineWidth: 7, lineCap: .round)) }
-            c.fill(asleep ? Self.sleeping : Self.awake, with: dark)
-            c.fill(asleep ? Self.sleepingWing : Self.awakeWing, with: .color(Color(hex: sky.wing)))
-            if asleep {
-                c.stroke(Self.lid, with: .color(Color(hex: 0xD9D4C2)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-            } else {
-                c.fill(Path(ellipseIn: CGRect(x: 35.5, y: -36.5, width: 13, height: 13)), with: .color(Color(hex: 0xFBF7E8)))
-            }
+            Self.draw(c, bird: sky.bird, wing: sky.wing, asleep: asleep)
+        }
+    }
+
+    /// Its middle at (0, 0), 200 units long.
+    static func draw(_ c: GraphicsContext, bird: UInt32, wing: UInt32, asleep: Bool) {
+        let dark = GraphicsContext.Shading.color(Color(hex: bird))
+        for x in [-14.0, 10] { c.stroke(Path { $0.addLines([CGPoint(x: x, y: 50), CGPoint(x: x, y: 66)]) }, with: dark, style: StrokeStyle(lineWidth: 7, lineCap: .round)) }
+        c.fill(asleep ? sleeping : awake, with: dark)
+        c.fill(asleep ? sleepingWing : awakeWing, with: .color(Color(hex: wing)))
+        if asleep {
+            c.stroke(lid, with: .color(Color(hex: 0xD9D4C2)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+        } else {
+            c.fill(Path(ellipseIn: CGRect(x: 35.5, y: -36.5, width: 13, height: 13)), with: .color(Color(hex: 0xFBF7E8)))
         }
     }
 }
