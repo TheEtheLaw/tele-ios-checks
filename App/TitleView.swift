@@ -36,15 +36,9 @@ struct TitleView: View {
             }
             .padding(.bottom, home.foot + 18)
             .frame(maxWidth: 520).frame(maxWidth: .infinity)
-            .background(GeometryReader { g in Color.clear.preference(key: Top.self, value: g.frame(in: .named("title")).minY) })
+            .onGeometryChange(for: Bool.self) { $0.frame(in: .named("title")).minY < -200 } action: { scrolled = $0 }
         }
         .coordinateSpace(name: "title")
-        .onPreferenceChange(Top.self) { y in
-            Task { @MainActor in
-                let s = y < -200
-                if s != scrolled { scrolled = s }
-            }
-        }
         .scrollIndicators(.hidden)
         .overlay(alignment: .top) { // scrolled, the clock stays readable
             Look.ground.opacity(scrolled ? 0.94 : 0).frame(height: home.edges.top).allowsHitTesting(false).animation(.easeOut(duration: 0.18), value: scrolled)
@@ -56,11 +50,6 @@ struct TitleView: View {
         .onChange(of: scrolled, initial: true) { _, s in home.darkTop = !s }
         .animation(.easeOut(duration: 0.25), value: title.page)
         .animation(.easeOut(duration: 0.2), value: title.busy)
-    }
-
-    private struct Top: PreferenceKey {
-        static let defaultValue: CGFloat = 0
-        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
     }
 
     /// Its picture (the poster it was picked by until that's in), melting into the page.

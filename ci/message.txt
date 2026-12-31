@@ -1,1 +1,1 @@
-Tele 1.1: each TV drawn as the device it is
+Tele 1.1: the clock stays readable over a title's page

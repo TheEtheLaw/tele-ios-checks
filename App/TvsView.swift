@@ -56,7 +56,7 @@ struct TvsView: View {
     private func card(_ t: Tv, _ place: Int, _ at: Int) -> some View {
         let now = home.now(t), away = home.answers[t.id] == false, big = at == 0
         let film = now.on && now.art != nil && !away, dim = away || now.asleep
-        let device = Places.isDevice(place), full = film && !device // a device shows it on its own screen
+        let device = Places.isDevice(place), full = film && !device && !editing // a device shows it on its own screen; while he edits, its place shows
         return Button {
             Feel.press()
             if editing {
@@ -69,7 +69,7 @@ struct TvsView: View {
             PictureCard(title: t.name, line: words(t, now, away), radius: big ? 26 : 22, pad: big ? 20 : 15, name: big ? 27 : 20, small: big ? .subheadline.weight(.medium) : .footnote.weight(.medium), street: !full, device: device) {
                 if device {
                     DevicePicture(place: place, light: dim || home.answers[t.id] == nil ? .night : .now(scheme), tv: t, art: film ? now.art : nil, sign: now.sign, bird: big)
-                } else if film, let art = now.art {
+                } else if full, let art = now.art {
                     TvPicture(tv: t, number: art, sign: now.sign)
                 } else {
                     Street(place: place, light: dim ? .night : .now(scheme), lit: !dim && home.answers[t.id] != nil, bird: big, at: at)
