@@ -1,0 +1,3 @@
+01-01 09:01:15.349   660  3128 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.media.projection.MediaProjectionManagerService
+01-01 09:01:15.349   660  3128 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+01-01 09:06:09.503  4070  4070 I TeleShow: (test) off: OFF
