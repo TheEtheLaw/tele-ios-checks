@@ -75,6 +75,10 @@ struct RemoteView: View {
 
     private func saying(_ now: Now) -> Saying {
         let name = remote.tv?.name ?? ""
+        if home.shows(on: remote.tv) {
+            guard home.show.seen else { return Saying(title: "Showing your screen", line: "Waiting for \(name)…", ask: "Stop") }
+            return Saying(title: "Your screen is on the TV", line: "Open anything on this iPhone and it shows there, with its sound. Turn this iPhone’s own volume down.", ask: "Stop")
+        }
         switch remote.state {
         case .trouble(let why): return Saying(title: "Can’t reach it", line: why, bad: true)
         case .needsPairing: return Saying(title: "One more code", line: "The TV’s own remote wants one too, just this once.", ask: "Show the code")
@@ -137,6 +141,14 @@ struct RemoteView: View {
                 .accessibilityAddTraits(.isButton)
                 .accessibilityIdentifier("tv")
                 Spacer(minLength: 0)
+                if let t = remote.tv {
+                    let on = home.shows(on: t)
+                    ShowButton(tv: t) {
+                        Glyph(Glyph.show, 21, 2.2).foregroundStyle(on ? Look.ink : Look.chipText).frame(width: 44, height: 44)
+                            .background(Circle().fill(on ? Look.lake : Look.chip).overlay(Circle().strokeBorder(Look.chipEdge, lineWidth: on ? 0 : 1)))
+                            .contentShape(Circle())
+                    }
+                }
                 if remote.state != .sendOnly {
                     RoundButton(icon: Glyph.power, name: "Power", size: 44, iconSize: 21, fill: asleep ? Look.lake : Look.chip, color: asleep ? Look.ink : Look.chipText) { press(Key.power, .short) }
                         .overlay(Circle().strokeBorder(Look.chipEdge, lineWidth: asleep ? 0 : 1).allowsHitTesting(false))
@@ -184,6 +196,7 @@ struct RemoteView: View {
     /// What the state needs from him: the remote's code, or something to send.
     private func help() {
         guard let t = remote.tv else { return }
+        if home.shows(on: t) { return home.stopShowing() }
         switch remote.state {
         case .needsPairing: home.pairRemote(t)
         case .changed: home.pairRemote(t, again: true)

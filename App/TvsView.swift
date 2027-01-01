@@ -17,7 +17,10 @@ struct TvsView: View {
             let places = Places.of(home.tvs), small = home.tvs.filter { $0.id != remote.tv?.id }, others = home.others
             let next = Places.next(places, others.map { ($0.id, $0.name) })
             VStack(alignment: .leading, spacing: 12) {
-                if let t = home.tvs.first(where: { $0.id == remote.tv?.id }) { card(t, places[t.id] ?? 0, 0) }
+                if let t = home.tvs.first(where: { $0.id == remote.tv?.id }) {
+                    card(t, places[t.id] ?? 0, 0)
+                    showing(t)
+                }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(Array(small.enumerated()), id: \.element.id) { i, t in card(t, places[t.id] ?? 0, 1 + i) }
                     ForEach(Array(others.enumerated()), id: \.element.id) { i, f in
@@ -104,6 +107,20 @@ struct TvsView: View {
         if now.on, now.what != "page" { return (now.live ? "On " : now.paused ? "Paused at " : "Playing ") + now.title }
         if t.sendOnly { return "Searches and links" }
         return home.answers[t.id] == nil ? "Looking for it" : "On"
+    }
+
+    /// "Show my screen", under the TV it goes to.
+    private func showing(_ t: Tv) -> some View {
+        let on = home.shows(on: t)
+        return ShowButton(tv: t) {
+            HStack(spacing: 10) {
+                Glyph(Glyph.show, 20).foregroundStyle(on ? Look.ink : Look.lake)
+                Text(on ? "Stop showing my screen" : "Show my screen").font(.callout.weight(.semibold)).foregroundStyle(on ? Look.ink : Look.text).lineLimit(1)
+            }
+            .padding(.horizontal, 17).frame(maxWidth: .infinity, minHeight: 52)
+            .background(Capsule().fill(on ? Look.lake : Look.fill))
+            .contentShape(Capsule())
+        }
     }
 
     /// A plot with room for one more.

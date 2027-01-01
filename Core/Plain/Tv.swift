@@ -53,6 +53,9 @@ struct Kept: Codable, Equatable {
     /// The TVs, the one used last first.
     var inOrder: [Tv] { tvs.sorted { $0.used > $1.used } }
 
+    /// Where this iPhone's screen goes ("Show my screen"): the TV in use, or the last one used that can take it.
+    var screenTv: Tv? { inOrder.first { !$0.isDemo && !$0.sendOnly } }
+
     /// Adds a TV, or takes the place of the one with its id.
     mutating func put(_ tv: Tv) {
         guard let i = tvs.firstIndex(where: { $0.id == tv.id }) else { return tvs.append(tv) }

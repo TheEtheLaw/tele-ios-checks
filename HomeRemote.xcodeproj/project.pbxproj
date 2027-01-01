@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		82454E9C02673BA9FCA4DC60 /* HomeRemoteShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A26E4D76D2EBBB3F649F431D /* HomeRemoteShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		040F7927E8B250110BDFFAF6 /* HomeRemoteShow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 24EAFB9BBFE419F7076E8C86 /* HomeRemoteShow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -17,6 +18,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = E1D510FABD43A0CE54F4EA15;
 			remoteInfo = HomeRemoteShare;
+		};
+		B71662DFB758B6D65F8473C1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF9CB2951915F5B9098FD4C8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83BE19C2D0B4C273506006C2;
+			remoteInfo = HomeRemoteShow;
 		};
 		03910FFDE0E031DEC0B7575E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -42,6 +50,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				82454E9C02673BA9FCA4DC60 /* HomeRemoteShare.appex in Embed Foundation Extensions */,
+				040F7927E8B250110BDFFAF6 /* HomeRemoteShow.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -51,6 +60,7 @@
 /* Begin PBXFileReference section */
 		68DA6ABD21D1D5A0088DF018 /* HomeRemote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HomeRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A26E4D76D2EBBB3F649F431D /* HomeRemoteShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HomeRemoteShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		24EAFB9BBFE419F7076E8C86 /* HomeRemoteShow.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HomeRemoteShow.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3869DAC6FD52852B5E6516A7 /* HomeRemoteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HomeRemoteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		268AE734E003AA5820AAB375 /* HomeRemoteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HomeRemoteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -69,6 +79,11 @@
 		EB9BFF49EB1C204CC6D58CF9 /* Share */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Share;
+			sourceTree = "<group>";
+		};
+		EB6671EC6FBF386B734B0F60 /* Show */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Show;
 			sourceTree = "<group>";
 		};
 		8EB036E2DA0A7FD3EADC85A0 /* Tests */ = {
@@ -98,6 +113,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1221AF0D828AA8DE9C486FE7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8B6DD604A9ADD1160A712BCC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -121,6 +143,7 @@
 				4F5A4576085A1F2C94FE49AA /* App */,
 				FC5D7E4C2492065CBB613BD4 /* Core */,
 				EB9BFF49EB1C204CC6D58CF9 /* Share */,
+				EB6671EC6FBF386B734B0F60 /* Show */,
 				8EB036E2DA0A7FD3EADC85A0 /* Tests */,
 				B0670215D7B321D1286A4678 /* UITests */,
 				C81BCC7813D093450135A060 /* Products */,
@@ -132,6 +155,7 @@
 			children = (
 				68DA6ABD21D1D5A0088DF018 /* HomeRemote.app */,
 				A26E4D76D2EBBB3F649F431D /* HomeRemoteShare.appex */,
+				24EAFB9BBFE419F7076E8C86 /* HomeRemoteShow.appex */,
 				3869DAC6FD52852B5E6516A7 /* HomeRemoteTests.xctest */,
 				268AE734E003AA5820AAB375 /* HomeRemoteUITests.xctest */,
 			);
@@ -154,6 +178,7 @@
 			);
 			dependencies = (
 				D7687349FE7A731641847B29 /* PBXTargetDependency */,
+				8797CB0EE0FD4DA73E478A43 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4F5A4576085A1F2C94FE49AA /* App */,
@@ -187,6 +212,29 @@
 			);
 			productName = HomeRemoteShare;
 			productReference = A26E4D76D2EBBB3F649F431D /* HomeRemoteShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		83BE19C2D0B4C273506006C2 /* HomeRemoteShow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36091252D9314CE43C19C122 /* Build configuration list for PBXNativeTarget "HomeRemoteShow" */;
+			buildPhases = (
+				82C271F7493285DEBA980718 /* Sources */,
+				1221AF0D828AA8DE9C486FE7 /* Frameworks */,
+				3971AAB06EAF8CD5B24FF8FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EB6671EC6FBF386B734B0F60 /* Show */,
+				FC5D7E4C2492065CBB613BD4 /* Core */,
+			);
+			name = HomeRemoteShow;
+			packageProductDependencies = (
+			);
+			productName = HomeRemoteShow;
+			productReference = 24EAFB9BBFE419F7076E8C86 /* HomeRemoteShow.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		D44710BEC17B1C2DB79C30C1 /* HomeRemoteTests */ = {
@@ -253,6 +301,9 @@
 					E1D510FABD43A0CE54F4EA15 = {
 						CreatedOnToolsVersion = 26.0;
 					};
+					83BE19C2D0B4C273506006C2 = {
+						CreatedOnToolsVersion = 26.0;
+					};
 					D44710BEC17B1C2DB79C30C1 = {
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = 82E1AAFC8E1B5E7176755DFA;
@@ -279,6 +330,7 @@
 			targets = (
 				82E1AAFC8E1B5E7176755DFA /* HomeRemote */,
 				E1D510FABD43A0CE54F4EA15 /* HomeRemoteShare */,
+				83BE19C2D0B4C273506006C2 /* HomeRemoteShow */,
 				D44710BEC17B1C2DB79C30C1 /* HomeRemoteTests */,
 				E6165A5B880A92644C401C38 /* HomeRemoteUITests */,
 			);
@@ -294,6 +346,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		1FCD1D69229A9778E8CAD8F2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3971AAB06EAF8CD5B24FF8FA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -331,6 +390,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		82C271F7493285DEBA980718 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5AE124A6F40D451766F5464D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -352,6 +418,11 @@
 			isa = PBXTargetDependency;
 			target = E1D510FABD43A0CE54F4EA15 /* HomeRemoteShare */;
 			targetProxy = 16FA53845DF81CD65177E2E7 /* PBXContainerItemProxy */;
+		};
+		8797CB0EE0FD4DA73E478A43 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83BE19C2D0B4C273506006C2 /* HomeRemoteShow */;
+			targetProxy = B71662DFB758B6D65F8473C1 /* PBXContainerItemProxy */;
 		};
 		C498ABC3744106F8527927D4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -390,7 +461,7 @@
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Qwerno";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -423,7 +494,7 @@
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Qwerno";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -500,6 +571,40 @@
 			};
 			name = Release;
 		};
+		237866294DB8BEA22DEAADB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/HomeRemote.entitlements;
+				INFOPLIST_FILE = "Config/Show-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwerno.homeremote.show;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		1047C7C27018FCE380BFADCA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/HomeRemote.entitlements;
+				INFOPLIST_FILE = "Config/Show-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwerno.homeremote.show;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 		956B6272CD56AF3E7CB1FB3F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -564,6 +669,15 @@
 			buildConfigurations = (
 				4E51EEFB355653AC1B99F853 /* Debug */,
 				D7DDFE1BB17E22465544DB45 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		36091252D9314CE43C19C122 /* Build configuration list for PBXNativeTarget "HomeRemoteShow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				237866294DB8BEA22DEAADB6 /* Debug */,
+				1047C7C27018FCE380BFADCA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -152,6 +152,8 @@ final class ScreensTests: XCTestCase {
         gone(app.buttons["Pair Living Room"].firstMatch)
         try await Task.sleep(nanoseconds: 700_000_000)
         picture("4c remote")
+        tap(app.buttons["Show my screen"].firstMatch) // the demo is only in the app
+        wait(app.staticTexts["said"]) { $0.contains("demo TV can’t show it") }
         press("Pause")
         see(app.buttons["Play"].firstMatch)
         press("Play")
@@ -433,6 +435,7 @@ final class ScreensTests: XCTestCase {
         wait(line, 15) { $0.contains("left") }
         try await Task.sleep(nanoseconds: 1_500_000_000)
         picture("21 connected")
+        see(app.buttons["Show my screen"].firstMatch)
 
         for k in ["Up", "Down", "Left", "Right", "OK", "Back", "Home", "Quick settings", "Rewind"] { press(k) }
         pressPlay()
@@ -569,6 +572,35 @@ final class ScreensTests: XCTestCase {
         see(ours, 6).tap()
     }
 
+    /// "Show my screen" on, as far as the app knows (Apple's broadcast doesn't run in a simulator): what the pages say, stopping it, and Apple's
+    /// sheet for it, if it comes up here.
+    func testShowing() async throws {
+        try await standIn("/do?what=forget")
+        try await standIn("/do?what=newremote")
+        try await standIn("/do?what=play&film=0&at=1500000")
+        app.launchArguments.append("-showing")
+        app.launch()
+        try await pairLivingRoom(remote: true)
+        wait(title, 15) { $0.contains("Your screen is on the TV") }
+        see(app.buttons["Stop"].firstMatch)
+        try await Task.sleep(nanoseconds: 1_200_000_000)
+        picture("32 its screen on the TV")
+        tab("TVs")
+        see(app.buttons["Stop showing my screen"].firstMatch)
+        try await Task.sleep(nanoseconds: 900_000_000)
+        picture("33 TVs, its screen on one")
+        tab("Remote")
+        tap(app.buttons["Stop"].firstMatch)
+        wait(line, 15) { $0.contains("left") }
+        tab("TVs")
+        let show = see(app.buttons["Show my screen"].firstMatch)
+        try await Task.sleep(nanoseconds: 900_000_000)
+        picture("34 TVs")
+        if !over { show.tap() }
+        try await Task.sleep(nanoseconds: 3_000_000_000)
+        picture("35 Apple's sheet for it")
+    }
+
     /// A TV with no remote service, as Samsung's: it takes searches and links, and says so. (Last: the stand-in's remote is
     /// gone for good after this.)
     func testZSendOnly() async throws {
@@ -579,6 +611,8 @@ final class ScreensTests: XCTestCase {
         let ask = see(app.buttons["Search on it"].firstMatch, 15)
         try await Task.sleep(nanoseconds: 700_000_000)
         picture("30 a TV that takes searches only")
+        tap(app.buttons["Show my screen"].firstMatch)
+        wait(app.staticTexts["said"]) { $0.contains("Control Center") }
         tap(ask)
         let search = see(app.textFields["search"])
         write(search, "nonsense\n")

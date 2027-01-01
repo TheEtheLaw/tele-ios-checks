@@ -143,7 +143,7 @@ struct Drawn: Shape {
 struct Glyph: View {
     nonisolated static let up = "up", down = "down", left = "left", right = "right", back = "back", home = "home", menu = "menu", power = "power", keyboard = "keyboard"
     nonisolated static let search = "search", check = "check", plus = "plus", minus = "minus", x = "x", tv = "tv", remote = "remote", grid = "grid"
-    nonisolated static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert", bird = "bird", edit = "edit", star = "star", send = "send"
+    nonisolated static let volume = "vol", mute = "mute", play = "play", pause = "pause", rewind = "rew", forward = "fwd", alert = "alert", bird = "bird", edit = "edit", star = "star", send = "send", show = "show"
 
     private let name: String
     private let size, line: CGFloat
@@ -180,6 +180,7 @@ struct Glyph: View {
         grid: "M5.6 4h3a2 2 0 0 1 2 2v5.4a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM15.4 4h3a2 2 0 0 1 2 2v1.4a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
             + "M5.4 16.4h3.4a1.8 1.8 0 0 1 0 3.6H5.4a1.8 1.8 0 0 1 0-3.6ZM15.4 12.4h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3.6a2 2 0 0 1 2-2Z",
         send: "M12 19V5M6 11l6-6 6 6",
+        show: "M8 17.4H5.6A2.6 2.6 0 0 1 3 14.8V7.6A2.6 2.6 0 0 1 5.6 5h12.8A2.6 2.6 0 0 1 21 7.6v7.2a2.6 2.6 0 0 1-2.6 2.6H16M12 20.5v-9M8.6 14.4 12 11l3.4 3.4",
         edit: "M4.4 19.6l1-4.4L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.8 18.6ZM14 6.6l3.4 3.4",
         volume: "M15 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.7 7.7 0 0 1 0 10.8", mute: "M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"
     ].mapValues(Svg.path)

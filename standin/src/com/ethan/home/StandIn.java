@@ -211,6 +211,15 @@ public final class StandIn implements PhoneServer.Tv {
         return true;
     }
 
+    /** (4.72) A phone's screen: what came is kept in out/show. */
+    private final StandInScreen screen = new StandInScreen(new File("out/show"));
+    private volatile boolean hevc = true;
+
+    public int screens() { return old ? 0 : 1; }
+    public JSONObject screen(String phone, byte[] pair, JSONObject asked) {
+        return old ? null : screen.open(pair, asked, hevc); // (from before 4.72 it isn't there)
+    }
+
     public String id() { return id; }
     public String name() { return name; }
     public int appVersion() { return 7; }
@@ -258,7 +267,7 @@ public final class StandIn implements PhoneServer.Tv {
             synchronized (tv) {
                 o.put("id", tv.id).put("name", tv.name).put("port", port).put("code", tv.code).put("typing", tv.typing).put("remote", tv.remote)
                         .put("opened", new JSONArray(tv.opened)).put("log", new JSONArray(tv.log)).put("phones", tv.phones.size())
-                        .put("film", tv.film).put("at", tv.film < 0 ? 0 : tv.at()).put("paused", tv.paused).put("arts", tv.arts).put("shelves", tv.shelves);
+                        .put("film", tv.film).put("at", tv.film < 0 ? 0 : tv.at()).put("paused", tv.paused).put("arts", tv.arts).put("shelves", tv.shelves).put("screen", tv.screen.state());
             }
             remote.state(o);
             answer(x, o);
@@ -276,6 +285,9 @@ public final class StandIn implements PhoneServer.Tv {
             else if ("play".equals(what)) tv.play(Integer.parseInt(q.get("film")), Long.parseLong(q.getOrDefault("at", "0")));
             else if ("old".equals(what)) tv.old = "1".equals(q.get("on"));
             else if ("game".equals(what)) tv.game = "1".equals(q.get("on"));
+            else if ("hevc".equals(what)) tv.hevc = "1".equals(q.get("on"));
+            else if ("close".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.CLOSED, 0);
+            else if ("slower".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.SLOWER, Integer.parseInt(q.get("bits")));
             else if ("left".equals(what)) tv.left = Integer.parseInt(q.get("min"));
             else if ("clear".equals(what)) synchronized (tv) {
                 tv.opened.clear();

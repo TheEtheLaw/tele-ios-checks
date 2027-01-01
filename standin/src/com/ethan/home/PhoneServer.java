@@ -111,6 +111,19 @@ final class PhoneServer {
             return false;
         }
 
+        /** (4.72) Whether paired phones can show their screens here: ScreenWire's version; 0: no. */
+        default int screens() {
+            return 0;
+        }
+
+        /**
+         * (4.72) A paired phone wants to show its screen here ({@link com.ethan.link.ScreenWire}): where it sends it ({port, nonce, w, h, fps,
+         * hevc}); null: this TV can't.
+         */
+        default JSONObject screen(String phoneName, byte[] pairKey, JSONObject asked) {
+            return null;
+        }
+
         /** The phones paired so far (read once, at start), and saving them after a change. */
         Collection<Phone> load();
 
@@ -358,6 +371,7 @@ final class PhoneServer {
                 boolean known = who instanceof Phone || "time".equals(who) || "again".equals(who);
                 put(o, "paired", known);
                 if (known) put(o, "kind", tv.kind());
+                if (known && tv.screens() > 0) put(o, "screen", tv.screens()); // (4.72) this phone's screen can show here
             }
             json(out, 200, o);
         } else if ("GET".equals(m) && ("/phone".equals(p) || "/phone/".equals(p) || "/".equals(p))) {
@@ -422,6 +436,12 @@ final class PhoneServer {
             } else {
                 o = tv.title(cap(query(r, "id"), 80), number(query(r, "season")));
             }
+            if (o == null) json(out, 404, obj("error", "gone"));
+            else json(out, 200, o);
+        } else if ("POST".equals(m) && "/screen".equals(p)) { // (4.72)
+            Phone phone = known(r, out);
+            if (phone == null) return;
+            JSONObject o = tv.screen(phone.name, phone.key, body(r));
             if (o == null) json(out, 404, obj("error", "gone"));
             else json(out, 200, o);
         } else if ("POST".equals(m) && ("/go".equals(p) || "/seek".equals(p))) { // (4.66)

@@ -20,6 +20,16 @@ struct TvCall: Sendable {
         let paired: Bool?
         /// What it says it is ("box", "projector"), once it knows this iPhone.
         var kind: String?
+        /// It can show this iPhone's screen (its app from 4.72 on).
+        var screen = false
+    }
+
+    /// Where this iPhone's screen goes, and the most the TV takes of it.
+    struct Screen: Equatable, Sendable {
+        let port: Int
+        let nonce: String
+        let w, h, fps: Int
+        let hevc: Bool
     }
 
     /// What the TV did with something sent to it.
@@ -32,7 +42,7 @@ struct TvCall: Sendable {
     func hello(_ at: Address, as who: Signer? = nil, seconds: Double = 5) async throws -> Hello {
         let r = try await call(at, "GET", "/hello", nil, who, seconds)
         guard let id = r["tv"] as? String, Wire.isId(id) else { throw LinkError.odd("not a TV") }
-        return Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String)
+        return Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String, screen: (r["screen"] as? Int ?? 0) > 0)
     }
 
     /// Asks the TV to show a pairing code for this iPhone; the TV, and how many digits its code has.
@@ -109,6 +119,14 @@ struct TvCall: Sendable {
     /// What's on, moved to a place in it (ms): whether the TV did.
     func seek(_ at: Address, as who: Signer, _ ms: Int64) async throws -> Bool {
         try await call(at, "POST", "/seek", ["at": ms], who, 6)["ok"] as? Bool ?? false
+    }
+
+    /// Asks the TV to show this iPhone's screen (`ScreenWire`); `nonce`: a number for this once (`Wire.nonce`). The TV wakes up and its page
+    /// opens; it waits 15 s for the screen.
+    func screen(_ at: Address, as who: Signer, nonce: String) async throws -> Screen {
+        let r = try await call(at, "POST", "/screen", ["nonce": nonce, "v": ScreenWire.version, "kind": "iphone"], who, 8)
+        guard let port = r["port"] as? Int, (1...65535).contains(port), let theirs = r["nonce"] as? String else { throw LinkError.odd("no line for the screen") }
+        return Screen(port: port, nonce: theirs, w: max(640, r["w"] as? Int ?? 1920), h: max(360, r["h"] as? Int ?? 1080), fps: r["fps"] as? Int ?? 60, hevc: r["hevc"] as? Bool ?? false)
     }
 
     func forget(_ at: Address, as who: Signer) async throws {

@@ -11,7 +11,7 @@
 		<string>_ethanhome._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Tele finds your TVs on this Wi-Fi, sends them what you press, type and share, and shows what’s on them.</string>
+	<string>Tele finds your TVs on this Wi-Fi, sends them what you press, type and share, and your screen when you show it, and tells you what’s on them.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Newsreader-SemiBold.ttf</string>

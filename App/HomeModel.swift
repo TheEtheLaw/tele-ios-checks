@@ -65,6 +65,12 @@ final class HomeModel: ObservableObject {
     /// The TVs on this Wi-Fi that he has seen on the TVs' page: the remote's page doesn't offer them.
     @Published private(set) var seen = Set(Store.shared.read().seen ?? [])
 
+    /// This iPhone's screen on a TV ("Show my screen"): which one, and whether it's there yet.
+    @Published private(set) var show = ShowState()
+    /// The TVs whose Tele is too old to take it (by id).
+    private var tooOld = Set<String>()
+    private var ear: ShowState.Ear?
+
     /// The edges the iPhone keeps for itself (the clock, the bar at the foot).
     @Published var edges = UIEdgeInsets.zero
     /// The picture on top of the remote's page is dark; and so the clock over it is light.
@@ -94,6 +100,10 @@ final class HomeModel: ObservableObject {
         finding.home = self
         tvs = Store.shared.read().inOrder
         remote.show(tvs.first)
+        ear = ShowState.Ear(stop: false) { [weak self] in
+            MainActor.assumeIsolated { self?.showing() }
+        }
+        showing()
     }
 
     func phase(_ p: ScenePhase) {
@@ -103,6 +113,7 @@ final class HomeModel: ObservableObject {
             guard !active else { return }
             active = true
             reload() // the Share sheet may have changed something
+            showing()
             finding.fresh()
             finder.start()
             remote.wake()
@@ -219,6 +230,7 @@ final class HomeModel: ObservableObject {
                         say("\(t.name) doesn’t know this iPhone anymore. Pair it again.")
                     } else {
                         answers[t.id] = true
+                        if h.screen { tooOld.remove(t.id) } else { tooOld.insert(t.id) }
                         if h.name != t.name || h.kind != nil && h.kind != t.kind {
                             Store.shared.change {
                                 $0.change(t.id) {
@@ -258,6 +270,7 @@ final class HomeModel: ObservableObject {
             var round = 0
             while !Task.isCancelled {
                 guard let self else { return }
+                self.showing()
                 if self.page == .remote, let t = self.remote.tv { self.ask(t) }
                 if self.page == .tvs, round % 2 == 0 { for t in self.tvs { self.ask(t) } }
                 if self.page == .browse { self.fetchShelf(still: true) }
@@ -332,6 +345,40 @@ final class HomeModel: ObservableObject {
             do { _ = try await TvLink.call.seek(t.address, as: TvLink.signer(t), ms) } catch { say("Couldn’t move it on \(t.name).") }
         }
         soon()
+    }
+
+    // MARK: - This iPhone's screen
+
+    /// Whether this iPhone's screen is on that TV, or on its way to it.
+    func shows(on t: Tv?) -> Bool { show.on && show.tv == t?.id }
+
+    /// How it is now, as the piece that sends the screen says.
+    private func showing() {
+        var now = ShowState.read()
+        #if DEBUG // the screen tests can't start Apple's broadcast: as far as the app knows, it's on
+        if Self.madeUp, let t = remote.tv, !t.isDemo { now = ShowState(tv: t.id, name: t.name, seen: true, at: Date()) }
+        #endif
+        let new = now.on ? now : ShowState()
+        if new.tv != show.tv || new.seen != show.seen { show = new }
+    }
+
+    #if DEBUG
+    private static var madeUp = CommandLine.arguments.contains("-showing")
+    #endif
+
+    func stopShowing() {
+        #if DEBUG
+        Self.madeUp = false
+        #endif
+        ShowState.askToStop()
+        show = ShowState()
+    }
+
+    /// Why a TV can't take this iPhone's screen, and what to do instead (nil: it can).
+    func whyNot(show t: Tv) -> String? {
+        if t.isDemo { return "The demo TV can’t show it. A TV with Tele does." }
+        if t.sendOnly { return "Open the Control Center, tap Screen Mirroring and pick \(t.name)." }
+        return tooOld.contains(t.id) ? "Tele on \(t.name) is too old for this. It updates by itself within a day." : nil
     }
 
     // MARK: - What to watch
