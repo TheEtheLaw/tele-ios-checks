@@ -1,0 +1,39 @@
+Living Room (9c634a1f1c32ae1e5803eed09d17847f): link on 18791, remote on 6467 and 6466, control on 18799
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: A phone says: screen: 1918 x 886, HEVC, held 6, 94 pictures, 0 left out, 1359 packets of sound at 44100 Hz
+Living Room: phone link: A phone says: screen: 886 x 1918, H.264, held 3, 95 pictures, 0 left out, 525 packets of sound at 44100 Hz
+Living Room: phone link: A phone says: screen: over (onTv): 886 x 1918, H.264, held 3, 120 pictures, 0 left out, 627 packets of sound at 44100 Hz
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: forgot A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: A phone says: remote: a check
+Living Room: forgot A phone
+Living Room: pairing A phone: code on screen
+Living Room: pairing A phone: out of tries
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: IllegalStateException
+Living Room: forgot A phone
+Living Room: forgot A phone
+Living Room: forgot A phone
+Living Room: forgot A phone
+Living Room: forgot A phone
+Living Room: pairing Phone: code on screen
+Living Room: paired Phone
+Living Room: phone link: Phone says: remote: connected to Qwerno Living Room, its remote 6.3
+Living Room: forgot Phone
+Living Room: pairing Phone: code on screen
+Living Room: paired Phone
+Living Room: phone link: Phone says: remote: connected to Qwerno Living Room, its remote 6.3
+Living Room: phone link: Phone says: remote: timedOut
+Living Room: phone link: Phone says: remote: connected to Qwerno Living Room, its remote 6.3
+Living Room: forgot Phone
