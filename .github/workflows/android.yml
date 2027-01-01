@@ -1,5 +1,6 @@
-# "Show my screen" of Tele's Android phone app, on emulated phones with the newest Androids (android.tgz: the app as built, a test app and a
-# pretend TV). What it found goes to branches of its own ("android-36"). For a public repository, where these machines are free.
+# Tele's Android phone app on emulated phones with the newest Androids (android.tgz: the app as built, a test app, a pretend TV, and what.json:
+# which Androids, and what to run on them). What it found goes to branches of its own ("android-36"). For a public repository, where these
+# machines are free.
 name: Android
 on:
   workflow_dispatch:
@@ -12,20 +13,26 @@ concurrency:
 permissions:
   contents: write
 jobs:
+  what:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      what: ${{ steps.what.outputs.what }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: what
+        run: |
+          tar xzf android.tgz -C "$RUNNER_TEMP"
+          echo "what=$(tr -d '\n' < "$RUNNER_TEMP/a/what.json")" >> "$GITHUB_OUTPUT"
   phone:
+    needs: what
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {api: 36, gpu: guest}
-          - {api: 36, gpu: swangle_indirect}
-          - {api: 36, gpu: lavapipe}
-          - {api: 36, gpu: host}
-          - {api: 34, gpu: guest}
-          - {api: 35, gpu: swangle_indirect}
-    name: Android ${{ matrix.api }} ${{ matrix.gpu }}
+        one: ${{ fromJson(needs.what.outputs.what) }}
+    name: ${{ matrix.one.name }}
     steps:
       - uses: actions/checkout@v4
       - name: Unpack
@@ -43,7 +50,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/w"
           cd "$RUNNER_TEMP/w"
-          bash "$RUNNER_TEMP/a/check.sh" ${{ matrix.api }} ${{ matrix.gpu }}
+          bash "$RUNNER_TEMP/a/check.sh" ${{ matrix.one.api }} ${{ matrix.one.gpu }} ${{ matrix.one.run }}
       - name: Results
         if: always()
         env:
@@ -53,4 +60,4 @@ jobs:
           git init -q -b results .
           git add -A .
           git -c user.name=results -c user.email=results@users.noreply.github.com commit -q -m "Results of $GITHUB_SHA"
-          git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:android-${{ matrix.api }}-${{ matrix.gpu }}"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:${{ matrix.one.name }}"
