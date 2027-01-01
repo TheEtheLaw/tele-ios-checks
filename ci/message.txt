@@ -1,1 +1,1 @@
-Tele for iPhone 1.2: why each pick is there, easy to read; by Xcode 27
+Tele for iPhone 1.2: the tests that a busy Mac broke off, again
