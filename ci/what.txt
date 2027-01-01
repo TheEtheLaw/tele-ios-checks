@@ -1,2 +1,2 @@
-iPhone 16 Pro Max|HomeRemoteUITests/ScreensTests/testDemo HomeRemoteUITests/ScreensTests/testZSendOnly|27.2|
-iPhone 17|HomeRemoteUITests/ScreensTests/testTv HomeRemoteUITests/ScreensTests/testZSendOnly|27.2|
+iPhone 16 Pro Max||27.2|
+archive||27.2|

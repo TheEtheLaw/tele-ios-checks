@@ -44,7 +44,7 @@ struct TvsView: View {
                     }
                     add(1 + small.count + others.count)
                 }
-                foot.padding(.top, 14)
+                if editing { Links().padding(.top, 6).transition(.opacity) } // help, privacy and the version: only while he edits
             }
             .padding(.horizontal, 18).padding(.top, 18)
         }
@@ -133,13 +133,6 @@ struct TvsView: View {
         }
         .buttonStyle(Shrink())
         .accessibilityLabel("Add a TV")
-    }
-
-    private var foot: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("In any app, tap Share, then Tele, and it opens on the TV.").font(.footnote).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4)
-            Links()
-        }
     }
 }
 
