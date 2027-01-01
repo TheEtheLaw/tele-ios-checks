@@ -43,7 +43,7 @@ final class KeptTests: XCTestCase {
             x.place = place
             return x
         }
-        let his = [t("a", "SHIELD", "box"), t("b", "XGIMI Horizon Pro"), t("c", "Nebula Capsule Air"), t("d", "Ethan's Chromecast"), t("e", "Living Room TV", only: true)]
+        let his = [t("a", "SHIELD", "box"), t("b", "XGIMI Horizon Pro"), t("c", "Nebula Capsule Air"), t("d", "Upstairs Chromecast"), t("e", "Living Room TV", only: true)]
         XCTAssertEqual(Places.of(his), ["a": Places.box, "b": Places.box + 1, "c": Places.box + 2, "d": Places.box + 3, "e": Places.box + 4])
         XCTAssertEqual(Places.of([t("a", "Living Room", "tv")]), ["a": Places.box + 4], "what it says goes before its name")
         XCTAssertNil(Places.guess(kind: "", name: "Connecticut", sendOnly: false)) // "onn" is a word of its own
@@ -60,9 +60,16 @@ final class KeptTests: XCTestCase {
         k.put(t("a", "SHIELD"))
         XCTAssertEqual(k.tvs.first?.place, Places.tent)
         XCTAssertEqual(k.tvs.first?.kind, "box")
+        // Its remote, paired by this iPhone's own name: that stays when its link is paired again.
+        k.change("a") { $0.own = true }
+        k.put(t("a", "SHIELD"))
+        XCTAssertEqual(k.tvs.first?.own, true)
         // Kept by 1.0, before there were places.
         let old = #"{"phone":"\#(k.phone)","tvs":[{"id":"a","name":"TV","address":{"host":"192.168.1.8","port":8791},"key":[1],"used":1,"sendOnly":false}]}"#
-        XCTAssertNil(try JSONDecoder().decode(Kept.self, from: Data(old.utf8)).tvs.first?.place)
+        let read = try JSONDecoder().decode(Kept.self, from: Data(old.utf8))
+        XCTAssertEqual(read.tvs.count, 1)
+        XCTAssertNil(read.tvs.first?.place)
+        XCTAssertNil(read.tvs.first?.own)
     }
 
     func testDemo() {

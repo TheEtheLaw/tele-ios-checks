@@ -125,7 +125,7 @@ final class RemoteModel: ObservableObject {
         }
         Task {
             do {
-                let me = try await Task.detached(priority: .userInitiated) { try Me.kept() }.value
+                let me = try await Task.detached(priority: .userInitiated) { try Me.of(t) }.value
                 var at = t.address
                 var line: SecureLine
                 do {

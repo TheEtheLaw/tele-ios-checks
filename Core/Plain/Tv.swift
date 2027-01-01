@@ -12,6 +12,8 @@ struct Tv: Codable, Equatable, Identifiable, Sendable {
     var used: Date
     /// Its own remote's fingerprint, once a remote session has worked (nil: not yet).
     var pin: String?
+    /// Its remote knows this iPhone by the iPhone's own name (`Me`), not by the one all phones had at first (nil: it was paired then).
+    var own: Bool?
     /// It has no remote of Android TV's (a Samsung TV): it takes what's sent to it, not keys.
     var sendOnly = false
     /// What it says it is ("box", "stick", "projector", "portable", "tv"; nil: it hasn't said).
@@ -37,6 +39,9 @@ struct Kept: Codable, Equatable {
     /// This iPhone's id on the link.
     var phone = Wire.newId()
     /// This iPhone's key and certificate for the TVs' own remotes (made when first needed).
+    var ownKey: Data?
+    var ownCertificate: Data?
+    /// The ones from when all phones had one name, for the TVs paired then.
     var remoteKey: Data?
     var remoteCertificate: Data?
     var tvs = [Tv]()
@@ -54,6 +59,7 @@ struct Kept: Codable, Equatable {
         let old = tvs[i]
         tvs[i] = tv
         if tv.kind == nil { tvs[i].kind = old.kind }
+        if tv.own == nil { tvs[i].own = old.own } // the link was paired again, not its remote
         if tv.place == nil { tvs[i].place = old.place } // paired again: it stays where he put it
     }
 

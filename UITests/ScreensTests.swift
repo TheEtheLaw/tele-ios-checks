@@ -385,6 +385,44 @@ final class ScreensTests: XCTestCase {
         }
     }
 
+    /// Two phones on one TV. This iPhone was paired when all phones had one name: it goes on with no code. Another one pairs by that
+    /// name, and the TV forgets this one: it's asked for a code a last time, and from then on nobody's pairing forgets it.
+    func testTwoPhones() async throws {
+        try await standIn("/do?what=forget")
+        try await standIn("/do?what=newremote")
+        try await standIn("/do?what=clear")
+        func names() async throws -> [String] { try await standIn("/state")["remoteNames"] as? [String] ?? [] }
+        func again() {
+            app.terminate()
+            app.launchArguments = []
+            app.launch()
+        }
+        app.launchArguments = ["-fresh", "-before"]
+        app.launch()
+        try await pairLivingRoom(remote: true)
+        var known = try await names()
+        XCTAssertEqual(known, ["CN=atvremote"])
+        again()
+        wait(tv, 15) { $0.contains("Connected") }
+        app.terminate()
+        try await standIn("/do?what=rival")
+        again()
+        tap(app.buttons["Show the code"].firstMatch, 15)
+        see(app.staticTexts["One more code"], 15)
+        try await state("the remote's code") { ($0["remoteCode"] as? String)?.count == 6 }
+        type((try await standIn("/state")["remoteCode"] as? String ?? "").uppercased())
+        wait(tv, 15) { $0.contains("Connected") }
+        known = try await names()
+        XCTAssertTrue(known.count == 2 && known[0] == "CN=atvremote" && known[1].range(of: "^CN=atvremote/[0-9a-f]{16}$", options: .regularExpression) != nil, "\(known)")
+        app.terminate()
+        try await standIn("/do?what=rival")
+        try await standIn("/do?what=rival&name=CN%3Datvremote%2F0011223344556677")
+        again()
+        wait(tv, 15) { $0.contains("Connected") }
+        press("Up")
+        try await state("a key") { ($0["keys"] as? [String] ?? []).last == "19" }
+    }
+
     func testTv() async throws {
         try await standIn("/do?what=forget")
         try await standIn("/do?what=newremote")
@@ -416,6 +454,20 @@ final class ScreensTests: XCTestCase {
         see(app.staticTexts["Keep watching"], 15)
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("21b browse")
+        // It stays current while it's open: less left of the film, and a game on now comes first; pressed, it plays there.
+        try await standIn("/do?what=left&min=21")
+        try await standIn("/do?what=game&on=1")
+        see(app.buttons["Herons at Lanterns, Live, 12 channels"].firstMatch, 45)
+        see(having("1 h 21 min left"))
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("21b2 a game on now")
+        tap(app.buttons["Herons at Lanterns, Live, 12 channels"].firstMatch)
+        try await state("the game played") { "\($0["opened"] ?? "")".contains("l:00000000000000a3") }
+        try await standIn("/do?what=game&on=0")
+        try await standIn("/do?what=left&min=22")
+        try await standIn("/do?what=play&film=0&at=1500000")
+        tab("Browse")
+        see(having("1 h 22 min left"), 45)
         tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'min left'")).element(boundBy: 1))
         wait(title, 12) { $0.contains("Low Tide Radio") }
         try await state("opened from the shelf") { "\($0["opened"] ?? "")".contains("cw:tt0000001") }

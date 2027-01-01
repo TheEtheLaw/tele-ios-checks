@@ -173,7 +173,7 @@ final class Pairing: ObservableObject, Identifiable {
             return
         }
         do {
-            let me = try await Task.detached(priority: .userInitiated) { try Me.kept() }.value
+            let me = try await Task.detached(priority: .userInitiated) { try Me.own() }.value
             let at = Store.shared.read().tvs.first { $0.id == t.id }?.address ?? t.address
             let line = try await me.line(at.host, port: Atv.pairPort)
             remote = try await AtvPairing(line, mine: me.key, name: "Tele on \(UIDevice.current.name)")
@@ -207,6 +207,7 @@ final class Pairing: ObservableObject, Identifiable {
         Store.shared.change {
             $0.change(t.id) {
                 $0.pin = nil // the first session keeps the TV's fingerprint
+                $0.own = Me.byOwnName ? true : nil
                 $0.sendOnly = false
             }
         }

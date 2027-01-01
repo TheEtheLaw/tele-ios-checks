@@ -102,13 +102,14 @@ enum Der {
 
     private static let sha256WithRsa = sequence(oid("1.2.840.113549.1.1.11"), tagged(5, []))
 
-    /// What gets signed in a self-signed certificate for `name`, good for 10 years: `publicKey` is the RSA key as PKCS #1.
-    static func toBeSigned(name: String, publicKey: [UInt8], serial: [UInt8] = Bits.random(8), now: Date = Date()) -> [UInt8] {
+    /// What gets signed in a self-signed certificate for `name`, good for 10 years: `publicKey` is the RSA key as PKCS #1. `alt`: its
+    /// other name (a plain one: letters, digits, dashes).
+    static func toBeSigned(name: String, alt: String = "atvremote", publicKey: [UInt8], serial: [UInt8] = Bits.random(8), now: Date = Date()) -> [UInt8] {
         let who = sequence(tagged(0x31, sequence(oid("2.5.4.3"), tagged(0x0c, Array(name.utf8)))))
         let good = sequence(time(now.addingTimeInterval(-86_400)), time(now.addingTimeInterval(10 * 365 * 86_400)))
         let key = sequence(sequence(oid("1.2.840.113549.1.1.1"), tagged(5, [])), tagged(3, [0] + publicKey))
         let limits = sequence(oid("2.5.29.19"), tagged(4, sequence(tagged(1, [0xff]), integer([0]))))
-        let names = sequence(oid("2.5.29.17"), tagged(4, sequence(tagged(0x82, Array(name.utf8)))))
+        let names = sequence(oid("2.5.29.17"), tagged(4, sequence(tagged(0x82, Array(alt.utf8)))))
         var number = serial
         number[0] = number[0] & 0x7f | 1 // positive, and never zero
         return sequence(tagged(0xa0, integer([2])), integer(number), sha256WithRsa, who, good, who, key, tagged(0xa3, sequence(limits, names)))

@@ -297,6 +297,33 @@ final class TalkTests: XCTestCase {
         _ = try await Self.control("/do?what=silent&to=off")
     }
 
+    /// A TV keeps one phone for each name: two that say the same take turns being forgotten; one with a name of its own stays.
+    func testTwoPhones() async throws {
+        func pair(_ me: TestNet.Me) async throws {
+            let p = try await AtvPairing(try await me.line(TestNet.pair), mine: me.key, name: "A phone")
+            let right = try await p.finish(try await state()["remoteCode"] as? String ?? "")
+            XCTAssertTrue(right)
+            p.close()
+        }
+        func known(_ me: TestNet.Me) async throws -> Bool {
+            do {
+                try await AtvSession.start(try await me.line(TestNet.remote), pin: nil) { _ in }.close()
+                return true
+            } catch AtvError.needsPairing { return false }
+        }
+        _ = try await Self.control("/do?what=newremote")
+        let one = try TestNet.Me("atvremote"), two = try TestNet.Me("atvremote"), own = try TestNet.Me("atvremote/0011223344556677"), other = try TestNet.Me("atvremote/8899aabbccddeeff")
+        try await pair(one)
+        try await pair(two)
+        var now = [try await known(one), try await known(two)]
+        XCTAssertEqual(now, [false, true], "as it was: the second one's pairing forgot the first")
+        try await pair(own)
+        try await pair(other)
+        try await pair(one)
+        now = [try await known(one), try await known(two), try await known(own), try await known(other)]
+        XCTAssertEqual(now, [true, false, true, true])
+    }
+
     func testCertificate() throws {
         let me = try TestNet.Me()
         let read = Der.rsaKey(certificate: me.certificate)

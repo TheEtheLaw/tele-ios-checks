@@ -82,11 +82,18 @@ public final class StandIn implements PhoneServer.Tv {
                 .json(PhoneNow.number(FILMS[film][1]));
     }
 
+    private volatile boolean game;
+    private volatile int left = 22, shelves;
+
     public JSONObject shelf() {
         if (old) throw new IllegalStateException("a TV from before 4.66");
         JSONArray watching = new JSONArray(), tonight = new JSONArray();
+        synchronized (this) {
+            shelves++;
+        }
+        if (game) watching.put(PhoneServer.obj("id", "l:00000000000000a3", "title", "Herons at Lanterns", "line", "Live, 12 channels", "art", PhoneNow.number(FILMS[2][1])).put("live", true)); // (4.71)
         for (int i = 0; i < FILMS.length; i++) {
-            JSONObject o = PhoneServer.obj("id", (i < 2 ? "cw:" : "t:") + "tt000000" + i + ":movie", "title", FILMS[i][0], "line", i == 0 ? "1 h 22 min left" : i == 1 ? "Season 1, episode 4, 18 min left" : "2026");
+            JSONObject o = PhoneServer.obj("id", (i < 2 ? "cw:" : "t:") + "tt000000" + i + ":movie", "title", FILMS[i][0], "line", i == 0 ? "1 h " + left + " min left" : i == 1 ? "Season 1, episode 4, 18 min left" : "2026");
             o.put("art", PhoneNow.number(FILMS[i][1]));
             if (i < 2) o.put("done", i == 0 ? 34 : 62);
             (i < 2 ? watching : tonight).put(o);
@@ -251,7 +258,7 @@ public final class StandIn implements PhoneServer.Tv {
             synchronized (tv) {
                 o.put("id", tv.id).put("name", tv.name).put("port", port).put("code", tv.code).put("typing", tv.typing).put("remote", tv.remote)
                         .put("opened", new JSONArray(tv.opened)).put("log", new JSONArray(tv.log)).put("phones", tv.phones.size())
-                        .put("film", tv.film).put("at", tv.film < 0 ? 0 : tv.at()).put("paused", tv.paused).put("arts", tv.arts);
+                        .put("film", tv.film).put("at", tv.film < 0 ? 0 : tv.at()).put("paused", tv.paused).put("arts", tv.arts).put("shelves", tv.shelves);
             }
             remote.state(o);
             answer(x, o);
@@ -268,6 +275,8 @@ public final class StandIn implements PhoneServer.Tv {
             else if ("clock".equals(what)) offset[0] = Long.parseLong(q.get("ms"));
             else if ("play".equals(what)) tv.play(Integer.parseInt(q.get("film")), Long.parseLong(q.getOrDefault("at", "0")));
             else if ("old".equals(what)) tv.old = "1".equals(q.get("on"));
+            else if ("game".equals(what)) tv.game = "1".equals(q.get("on"));
+            else if ("left".equals(what)) tv.left = Integer.parseInt(q.get("min"));
             else if ("clear".equals(what)) synchronized (tv) {
                 tv.opened.clear();
                 tv.log.clear();

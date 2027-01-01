@@ -78,7 +78,7 @@ final class HomeModel: ObservableObject {
     private var active = false
     private var follow: Task<Void, Never>?, polling: Task<Void, Never>?, soonAsk: Task<Void, Never>?, quiet: Task<Void, Never>?
     private var asking = Set<String>()
-    private var shelfOf = "", shelfAt = 0.0
+    private var shelfOf = "", shelfAt = 0.0, asksShelf = false
     private var moment = UIBackgroundTaskIdentifier.invalid
 
     /// The TVs to pick from are up.
@@ -251,7 +251,7 @@ final class HomeModel: ObservableObject {
 
     func now(_ t: Tv?) -> Now { t.flatMap { nows[$0.id] } ?? Now() }
 
-    /// Asks what's on every few seconds: the remote's TV on its page, all of them on theirs.
+    /// Asks what's on every few seconds: the remote's TV on its page, all of them on theirs. On Browse, the shelf stays current.
     private func poll() {
         polling?.cancel()
         polling = Task { [weak self] in
@@ -260,6 +260,7 @@ final class HomeModel: ObservableObject {
                 guard let self else { return }
                 if self.page == .remote, let t = self.remote.tv { self.ask(t) }
                 if self.page == .tvs, round % 2 == 0 { for t in self.tvs { self.ask(t) } }
+                if self.page == .browse { self.fetchShelf(still: true) }
                 round += 1
                 try? await Task.sleep(nanoseconds: 4_000_000_000)
             }
@@ -335,11 +336,12 @@ final class HomeModel: ObservableObject {
 
     // MARK: - What to watch
 
-    /// The TV's shelf, when it's another TV's or a minute old.
-    func fetchShelf() {
+    /// The TV's shelf, when it's another TV's or half a minute old. `still`: he's looking at it already; if not, a TV that didn't answer
+    /// the last time is asked again at once.
+    func fetchShelf(still: Bool = false) {
         guard let t = remote.tv else { return }
         let clock = Self.clock
-        if t.id == shelfOf, clock - shelfAt < 60 { return }
+        if t.id == shelfOf, asksShelf || clock - shelfAt < 30 && (still || !shelfAway) { return }
         if t.id != shelfOf {
             shelf = nil // the last ones stay while the same TV is asked again
             answer = nil
@@ -347,10 +349,11 @@ final class HomeModel: ObservableObject {
         shelfOf = t.id
         shelfAt = clock
         if t.isDemo {
-            shelf = DemoTv.shelf
+            if shelf != DemoTv.shelf { shelf = DemoTv.shelf }
             shelfAway = false
             return
         }
+        asksShelf = true
         Task {
             var got = Shelf(), away = false
             do {
@@ -359,9 +362,9 @@ final class HomeModel: ObservableObject {
                 // from before 4.66, or a Samsung TV: it has none
             } catch { away = true }
             guard shelfOf == t.id else { return }
-            if away { shelfAt = 0 }
-            if !away || shelf == nil { shelf = got }
-            shelfAway = away
+            asksShelf = false
+            if !away || shelf == nil, shelf != got { shelf = got }
+            if shelfAway != away { shelfAway = away }
         }
     }
 

@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javax.net.ssl.KeyManagerFactory;
@@ -44,7 +43,8 @@ public final class StandInRemote {
     private final String name;
     private final boolean plain;
     private AtvCert id;
-    private final Set<String> paired = ConcurrentHashMap.newKeySet();
+    /** The phones paired, each one's certificate and the name in it. As Google's service does, one is kept for each name. */
+    private final Map<String, String> paired = new ConcurrentHashMap<>();
     private final List<String> keys = new ArrayList<>();
     private volatile String code = "", field = "", label = "", client = "";
     private volatile boolean on = true, muted, wantsTyping, silent;
@@ -145,7 +145,7 @@ public final class StandInRemote {
             Proto.write(out, AtvOut.ok(31, new Proto.Out()));
             byte[] secret = Proto.In.parse(Proto.read(in)).msg(40).raw(1);
             if (Arrays.equals(secret, want)) {
-                paired.add(Arrays.toString(c.getEncoded()));
+                pairs(Arrays.toString(c.getEncoded()), c.getSubjectX500Principal().getName());
                 Proto.write(out, AtvOut.ok(41, new Proto.Out().bytes(1, secret)));
             } else {
                 Proto.write(out, new Proto.Out().num(1, 2).num(2, 402));
@@ -157,10 +157,15 @@ public final class StandInRemote {
         }
     }
 
+    private void pairs(String certificate, String name) {
+        paired.values().removeIf(name::equals);
+        paired.put(certificate, name);
+    }
+
     private void session(Socket s) {
         try (Socket sock = s) {
             X509Certificate c = caller(sock);
-            if (!paired.contains(Arrays.toString(c.getEncoded()))) return;
+            if (!paired.containsKey(Arrays.toString(c.getEncoded()))) return;
             InputStream in = sock.getInputStream();
             OutputStream out = sock.getOutputStream();
             send(out, new Proto.Out().msg(1, new Proto.Out().num(1, 1023).msg(2, new Proto.Out().str(1, name).str(2, "Qwerno").num(3, 1).str(4, "1")
@@ -230,7 +235,7 @@ public final class StandInRemote {
     }
 
     public synchronized void state(JSONObject o) {
-        o.put("remoteCode", code).put("remotes", paired.size()).put("client", client).put("keys", new JSONArray(keys)).put("field", field)
+        o.put("remoteCode", code).put("remotes", paired.size()).put("remoteNames", new JSONArray(new java.util.TreeSet<>(paired.values()))).put("client", client).put("keys", new JSONArray(keys)).put("field", field)
                 .put("on", on).put("volume", volume).put("muted", muted);
     }
 
@@ -261,6 +266,9 @@ public final class StandInRemote {
                     break;
                 case "newremote": // the TV's remote was reset: another certificate, and nobody paired
                     paired.clear();
+                    break;
+                case "rival": // another phone pairs, one from before 1.13 (they all had this name), or one with its own
+                    pairs("another phone", q.getOrDefault("name", "CN=atvremote"));
                     break;
                 case "clear":
                     synchronized (this) {

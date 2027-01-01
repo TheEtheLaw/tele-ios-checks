@@ -46,6 +46,11 @@ final class AtvCert {
 
     /** A new identity: RSA 2048, a self-signed certificate for {@code name}, good for 10 years. */
     static AtvCert make(String name) throws Exception {
+        return make(name, name);
+    }
+
+    /** The same, with {@code alt} as its other name (a plain one: letters, digits, dashes). */
+    static AtvCert make(String name, String alt) throws Exception {
         KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
         g.initialize(2048, new SecureRandom());
         KeyPair kp = g.generateKeyPair();
@@ -54,7 +59,7 @@ final class AtvCert {
         long now = System.currentTimeMillis();
         byte[] validity = der(0x30, concat(time(now - 86_400_000L), time(now + 10L * 365 * 86_400_000L)));
         byte[] basicConstraints = der(0x30, concat(oid("2.5.29.19"), der(0x04, der(0x30, concat(der(0x01, new byte[]{(byte) 0xFF}), integer(BigInteger.ZERO))))));
-        byte[] altName = der(0x30, concat(oid("2.5.29.17"), der(0x04, der(0x30, der(0x82, name.getBytes(StandardCharsets.US_ASCII))))));
+        byte[] altName = der(0x30, concat(oid("2.5.29.17"), der(0x04, der(0x30, der(0x82, alt.getBytes(StandardCharsets.US_ASCII))))));
         byte[] extensions = der(0xA3, der(0x30, concat(basicConstraints, altName)));
         BigInteger serial = new BigInteger(63, new SecureRandom()).add(BigInteger.ONE);
         byte[] tbs = der(0x30, concat(der(0xA0, integer(BigInteger.valueOf(2))), integer(serial), sha256WithRsa, subject, validity,

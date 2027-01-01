@@ -14,8 +14,8 @@ struct TestNet: Dialer {
         let key: Der.RsaKey
         private let me: HomeRemote.Me
 
-        init() throws {
-            let m = try HomeRemote.Me.make()
+        init(_ name: String = "atvremote/0123456789abcdef") throws {
+            let m = try HomeRemote.Me.make(name)
             me = try HomeRemote.Me(key: m.key, certificate: m.certificate)
             certificate = [UInt8](m.certificate)
             key = me.key
