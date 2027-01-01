@@ -212,10 +212,10 @@ final class ScreensTests: XCTestCase {
         // What to watch.
         tab("Browse")
         see(app.staticTexts["What to watch"])
-        see(app.buttons["Nine Lanterns"].firstMatch)
+        see(app.buttons["Nine Lanterns, New to stream"].firstMatch) // and why it's picked
         try await Task.sleep(nanoseconds: 500_000_000)
         picture("7 browse")
-        tap(app.buttons["Nine Lanterns"].firstMatch)
+        tap(app.buttons["Nine Lanterns, New to stream"].firstMatch)
         wait(title) { $0.contains("Nine Lanterns") }
 
         // Looked for here: what's found as he types, a show's page, another season of it, the TV to play on.
@@ -578,7 +578,7 @@ final class ScreensTests: XCTestCase {
     private func shareFrom(_ safari: XCUIApplication, _ page: String = "Dune") async throws {
         if over { return }
         let bar = safari.textFields["Address"].firstMatch
-        see(bar, 20).tap() // the first time, Safari takes a while
+        see(bar, 90).tap() // the first time, Safari takes a while (most of all with an iOS that was just put on)
         for _ in 0..<3 where !safari.keyboards.firstMatch.waitForExistence(timeout: 4) { bar.tap() }
         safari.typeText("http://127.0.0.1:18799/page/\(page)\n")
         see(safari.staticTexts[page].firstMatch, 30) // while it loads, there's no Share in Safari's menu

@@ -147,6 +147,7 @@ final class TalkTests: XCTestCase {
         XCTAssertEqual(shelf.rows.map(\.name), ["Continue watching", "For you"])
         XCTAssertEqual(shelf.rows.map(\.items.count), [2, 6])
         XCTAssertEqual(shelf.rows[0].items[0].done, 34)
+        XCTAssertEqual(shelf.rows[1].items[0].why, "Highly rated")
         let did = try await call.go(at, as: me, shelf.rows[1].items[0].id)
         XCTAssertEqual(did, .init(ok: true, name: "Nine Lanterns", said: "Playing on Living Room"))
         await refused("gone") { _ = try await self.call.go(self.at, as: me, "t:tt0000099:movie") }

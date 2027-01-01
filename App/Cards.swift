@@ -7,7 +7,8 @@ struct PictureCard<Picture: View>: View {
     var line = ""
     /// How far he is in it, in percent (nil: no line).
     var done: Int?
-    var radius: CGFloat = 20, pad: CGFloat = 14, name: CGFloat = 19, lines = 2
+    /// `lines`: the most its name takes; `under`: the line under it (a tall card's says why it's picked, in up to three).
+    var radius: CGFloat = 20, pad: CGFloat = 14, name: CGFloat = 19, lines = 2, under = 1
     var small = Font.footnote.weight(.medium)
     /// A place on the street: it's drawn with room for one line of its name, so the name keeps to one and it's shaded less.
     var street = false
@@ -23,7 +24,7 @@ struct PictureCard<Picture: View>: View {
             if shaded { shade }
             VStack(alignment: .leading, spacing: 2) {
                 if !title.isEmpty { Text(title).font(Look.serif(name)).tracking(-0.2).foregroundStyle(Look.onPicture).lineLimit(street ? 1 : lines).minimumScaleFactor(street ? 0.6 : 0.8).multilineTextAlignment(.leading) }
-                if !line.isEmpty { Text(line).font(small).foregroundStyle(Look.onPicture.opacity(0.84)).lineLimit(1) }
+                if !line.isEmpty { Text(line).font(small).foregroundStyle(Look.onPicture.opacity(0.84)).lineLimit(under).multilineTextAlignment(.leading) }
                 if let done {
                     GeometryReader { g in
                         Capsule().fill(Look.onPicture.opacity(0.28))

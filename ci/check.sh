@@ -58,9 +58,18 @@ xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState discharging -
 xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
 FILTER=()
 for t in $TESTS; do FILTER+=("-only-testing:$t"); done
-xcodebuild test-without-building "${WHAT[@]}" -destination "id=$SIM" -resultBundlePath out/tests.xcresult \
-    ${FILTER[@]+"${FILTER[@]}"} > out/test.log 2>&1
-GOOD=$?
+for i in 1 2 3; do
+    rm -rf out/tests.xcresult
+    xcodebuild test-without-building "${WHAT[@]}" -destination "id=$SIM" -resultBundlePath out/tests.xcresult \
+        ${FILTER[@]+"${FILTER[@]}"} > out/test.log 2>&1
+    GOOD=$?
+    grep -q "Unable to find a device matching" out/test.log || break # Xcode's look at the simulators came to nothing
+    echo "$(date +%T) Xcode didn't find it: once more"
+    xcrun simctl list devices | grep -A3 "iOS ${IOS:-2}" | head -6
+    sleep 30
+    xcrun simctl boot "$SIM" 2> /dev/null
+    xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+done
 grep -E "Test Case .*(passed|failed)|error: |Executed |TEST FAILED|crashed" out/test.log | sed "s#$PWD/##" | head -80 | tee -a out/tests.txt
 xcrun simctl spawn "$SIM" log show --last 20m --style compact --predicate 'process CONTAINS "HomeRemote" AND subsystem != "com.apple.dt.xctest"' 2>/dev/null \
     | grep -vE 'CoreAnimation|RunningBoard|BackBoard|TextInput|com.apple.dt.xctest' | tail -400 > out/phone.log || true

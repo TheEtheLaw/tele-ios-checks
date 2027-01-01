@@ -39,6 +39,9 @@ enum TvLink {
 /// What the demo TV does with something sent to it. The films are made up.
 enum Demo {
     static let films = ["The Quiet Orchard", "Low Tide Radio", "Nine Lanterns", "The Last Ferry North", "Orbit Street", "Paper Harbor", "A Map of Rain", "Saltwater Postcards"]
+    /// Why each of its picks is there, as a TV says it.
+    static let why = ["Nine Lanterns": "New to stream", "The Last Ferry North": "Because you watched The Quiet Orchard", "Orbit Street": "Highly rated",
+                      "Paper Harbor": "In theaters", "A Map of Rain": "Hidden gems", "Saltwater Postcards": "New to stream"]
 
     static func open(_ text: String, _ subject: String?) -> TvCall.Did {
         let words = [subject, text].compactMap { $0 }.joined(separator: " ").lowercased()

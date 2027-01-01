@@ -70,6 +70,8 @@ struct Shelf: Equatable, Sendable {
         /// How far he is in it, in percent.
         let done: Int?
         let art: String?
+        /// Why it's among the TV's picks ("New to stream"), as the TV has it over the name.
+        var why = ""
     }
 
     struct Row: Equatable, Identifiable, Sendable {
@@ -89,7 +91,7 @@ struct Shelf: Equatable, Sendable {
             let items = (x["items"] as? [[String: Any]] ?? []).compactMap { i -> Item? in
                 guard let id = i["id"] as? String, !id.isEmpty, let title = i["title"] as? String, !title.isEmpty else { return nil }
                 return Item(id: id, title: title, line: i["line"] as? String ?? "", done: (i["done"] as? NSNumber)?.intValue,
-                            art: (i["art"] as? String).flatMap { $0.isEmpty ? nil : $0 })
+                            art: (i["art"] as? String).flatMap { $0.isEmpty ? nil : $0 }, why: i["why"] as? String ?? "")
             }
             if !items.isEmpty { rows.append(Row(name: x["name"] as? String ?? "", wide: x["kind"] as? String == "wide", items: items)) }
         }

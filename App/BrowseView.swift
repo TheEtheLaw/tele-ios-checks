@@ -208,7 +208,7 @@ struct BrowseView: View {
                             Feel.press()
                             home.open(i)
                         } label: {
-                            PictureCard(title: i.title, line: r.wide ? i.line : "", done: r.wide ? i.done : nil, radius: r.wide ? 20 : 18, pad: r.wide ? 14 : 12, name: r.wide ? 19 : 18.5, lines: r.wide ? 2 : 4) {
+                            PictureCard(title: i.title, line: r.wide ? i.line : i.why, done: r.wide ? i.done : nil, radius: r.wide ? 20 : 18, pad: r.wide ? 14 : 12, name: r.wide ? 19 : 18.5, lines: r.wide ? 2 : 4, under: r.wide ? 1 : 3) {
                                 TvPicture(tv: remote.tv, number: i.art)
                             }
                             .frame(width: r.wide ? 252 : 134, height: r.wide ? 150 : 202)

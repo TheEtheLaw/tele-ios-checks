@@ -86,7 +86,7 @@ final class DemoTv {
     /// What it has to pick from.
     nonisolated static var shelf: Shelf {
         let all = films.map { f in
-            Shelf.Item(id: f.picture, title: f.name, line: f.done == nil ? "" : words(f), done: f.done, art: f.picture)
+            Shelf.Item(id: f.picture, title: f.name, line: f.done == nil ? "" : words(f), done: f.done, art: f.picture, why: Demo.why[f.name] ?? "")
         }
         return Shelf(rows: [.init(name: "Continue watching", wide: true, items: all.filter { $0.done != nil }), .init(name: "For you", wide: false, items: all.filter { $0.done == nil })])
     }

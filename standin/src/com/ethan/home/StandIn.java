@@ -96,6 +96,7 @@ public final class StandIn implements PhoneServer.Tv {
             JSONObject o = PhoneServer.obj("id", (i < 2 ? "cw:" : "t:") + "tt000000" + i + ":movie", "title", FILMS[i][0], "line", i == 0 ? "1 h " + left + " min left" : i == 1 ? "Season 1, episode 4, 18 min left" : "2026");
             o.put("art", PhoneNow.number(FILMS[i][1]));
             if (i < 2) o.put("done", i == 0 ? 34 : 62);
+            else o.put("why", new String[]{"New to stream", "Because you watched The Quiet Orchard", "Highly rated", "The Criterion Collection"}[i % 4]); // (4.79)
             (i < 2 ? watching : tonight).put(o);
         }
         return new JSONObject().put("rows", new JSONArray().put(new JSONObject().put("name", "Continue watching").put("kind", "wide").put("items", watching))
