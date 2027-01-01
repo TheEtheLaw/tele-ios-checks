@@ -63,7 +63,7 @@ struct Now: Equatable, Sendable {
     }
 }
 
-/// What a TV has to pick from: what he can go on with there, and tonight's picks.
+/// What a TV has to pick from: what he can go on with there, and its picks for him.
 struct Shelf: Equatable, Sendable {
     struct Item: Equatable, Identifiable, Sendable {
         let id, title, line: String

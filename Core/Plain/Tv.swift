@@ -95,10 +95,12 @@ enum Words {
         return "Couldn’t reach \(tv). Is it on, and is this iPhone on the same Wi-Fi?"
     }
 
-    /// What the TV made of something sent to it: what it is, and what it did.
+    /// What the TV made of something sent to it: what it is, and what it did; or why not, in the TV's own words (one with an app from before
+    /// 4.74 only says that it couldn't tell).
     static func answer(_ d: TvCall.Did, _ tv: String) -> (title: String, line: String, ok: Bool) {
         if d.ok { return (d.name.isEmpty ? "Sent to \(tv)" : d.name, d.said, true) }
-        return (d.said.isEmpty ? "Couldn’t tell what that is" : d.said, "Try other words, or another link.", false)
+        if d.said.isEmpty || d.said.hasPrefix("Couldn't tell") { return ("Couldn’t tell what that is", "Try other words, or another link.", false) }
+        return ("Not on \(tv)", d.said.hasSuffix(".") ? d.said : d.said + ".", false)
     }
 
     /// The same for the TV's own remote.

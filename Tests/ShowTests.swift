@@ -135,7 +135,7 @@ final class ShowTests: XCTestCase {
             XCTAssertEqual(took["sound"] as? String, "1 44100 480")
             XCTAssertGreaterThan(took["pictures"] as? Int ?? 0, 110)
             XCTAssertGreaterThan(took["packets"] as? Int ?? 0, 300)
-            XCTAssertGreaterThan(took["wholes"] as? Int ?? 0, 3) // one for each size, and the one the TV asks for
+            XCTAssertGreaterThanOrEqual(took["wholes"] as? Int ?? 0, 3) // one for each size (and the one the TV asks for, when it isn't the same one)
             var said = [String]() // its numbers, once, for the TV's notes
             for _ in 0..<50 where said.count <= round {
                 said = (try await state()["log"] as? [String] ?? []).filter { $0.contains("says: screen: 8") || $0.contains("says: screen: 1") }

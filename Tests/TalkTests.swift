@@ -94,6 +94,19 @@ final class TalkTests: XCTestCase {
         await refused("empty") { _ = try await self.call.send(self.at, as: me, text: " ", subject: nil) }
         let opened = try await state()["opened"] as? [String]
         XCTAssertEqual(opened?.suffix(3), ["https://www.imdb.com/title/tt15239678/ | Dune: Part Two (2024)", "بلویی 🐶", "nonsense"])
+        // A post that only people signed in there see: why not, and the link that this iPhone can show by its own screen.
+        let post = "https://www.instagram.com/p/abc/", walled = try await call.send(at, as: me, text: post, subject: nil)
+        let why = "Instagram only shows that to people signed in there"
+        XCTAssertEqual(walled, .init(ok: false, name: "", said: why, show: post))
+        XCTAssertEqual(odd.show + film.show, "")
+        // Shared, it waits on the TV for the app, which hears of it once.
+        let sent = try await call.hello(at, as: me)
+        XCTAssertNil(sent.later)
+        let shared = try await call.send(at, as: me, text: post, subject: nil, share: true)
+        XCTAssertEqual(shared, .init(ok: false, name: "", said: why, show: post, kept: true))
+        let told = try await call.hello(at, as: me), once = try await call.hello(at, as: me)
+        XCTAssertEqual(told.later, .init(ok: false, name: "", said: why, show: post))
+        XCTAssertNil(once.later)
         // The TV's clock ten minutes off: the request goes again on the TV's time.
         _ = try await Self.control("/do?what=clock&ms=600000")
         let late = try await call.send(at, as: me, text: "Bluey", subject: nil)
@@ -131,7 +144,7 @@ final class TalkTests: XCTestCase {
         let later = try await call.whatsOn(at, as: me, clock: clock)
         XCTAssertTrue(later.at >= 3_600_000 && later.at < 3_610_000)
         let shelf = try await call.shelf(at, as: me)
-        XCTAssertEqual(shelf.rows.map(\.name), ["Keep watching", "Tonight"])
+        XCTAssertEqual(shelf.rows.map(\.name), ["Continue watching", "For you"])
         XCTAssertEqual(shelf.rows.map(\.items.count), [2, 6])
         XCTAssertEqual(shelf.rows[0].items[0].done, 34)
         let did = try await call.go(at, as: me, shelf.rows[1].items[0].id)
@@ -222,7 +235,8 @@ final class TalkTests: XCTestCase {
         do {
             _ = try await AtvSession.start(try await me.line(TestNet.remote), pin: nil) { _ in }
             XCTFail("a session before pairing")
-        } catch { XCTAssertEqual(error as? AtvError, .needsPairing) }
+        } catch LinkError.tls { // (turned away in TLS's own greeting already, on a slow Mac: the app takes it the same way)
+        } catch { XCTAssertEqual(error as? AtvError, .needsPairing, "\(error)") }
         let p = try await AtvPairing(try await me.line(TestNet.pair), mine: me.key, name: "Tele on iPhone")
         let s = try await state(), code = s["remoteCode"] as? String ?? ""
         XCTAssertEqual(code.count, 6)

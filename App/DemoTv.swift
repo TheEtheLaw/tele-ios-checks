@@ -88,7 +88,7 @@ final class DemoTv {
         let all = films.map { f in
             Shelf.Item(id: f.picture, title: f.name, line: f.done == nil ? "" : words(f), done: f.done, art: f.picture)
         }
-        return Shelf(rows: [.init(name: "Keep watching", wide: true, items: all.filter { $0.done != nil }), .init(name: "Tonight", wide: false, items: all.filter { $0.done == nil })])
+        return Shelf(rows: [.init(name: "Continue watching", wide: true, items: all.filter { $0.done != nil }), .init(name: "For you", wide: false, items: all.filter { $0.done == nil })])
     }
 
     nonisolated private static func words(_ f: Film) -> String {

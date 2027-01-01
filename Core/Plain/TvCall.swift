@@ -22,6 +22,8 @@ struct TvCall: Sendable {
         var kind: String?
         /// It can show this iPhone's screen (its app from 4.72 on).
         var screen = false
+        /// A link shared to it that it couldn't get by itself: it says so once, for the app to offer this iPhone's screen (from 4.77 on).
+        var later: Did?
     }
 
     /// Where this iPhone's screen goes, and the most the TV takes of it.
@@ -35,14 +37,20 @@ struct TvCall: Sendable {
     /// What the TV did with something sent to it.
     struct Did: Equatable, Sendable {
         let ok: Bool
-        /// What it's about ("Dune: Part Two"), and what the TV did, in words.
+        /// What it's about ("Dune: Part Two"), and what the TV did (or why it didn't), in words.
         let name, said: String
+        /// The link, when the TV can't get it by itself and this iPhone can show it there by its own screen ("": not so; its app from 4.74 on).
+        var show = ""
+        /// That link waits on the TV for this iPhone's app (`Hello.later`).
+        var kept = false
     }
 
     func hello(_ at: Address, as who: Signer? = nil, seconds: Double = 5) async throws -> Hello {
         let r = try await call(at, "GET", "/hello", nil, who, seconds)
         guard let id = r["tv"] as? String, Wire.isId(id) else { throw LinkError.odd("not a TV") }
-        return Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String, screen: (r["screen"] as? Int ?? 0) > 0)
+        var h = Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String, screen: (r["screen"] as? Int ?? 0) > 0)
+        if let l = r["later"] as? [String: Any], let link = Self.link(l["link"]) { h.later = Did(ok: false, name: "", said: l["why"] as? String ?? "", show: link) }
+        return h
     }
 
     /// Asks the TV to show a pairing code for this iPhone; the TV, and how many digits its code has.
@@ -63,12 +71,20 @@ struct TvCall: Sendable {
         return k.key
     }
 
-    /// Sends the TV a link or words to open. Can take a while: the TV reads the link.
-    func send(_ at: Address, as who: Signer, text: String, subject: String?) async throws -> Did {
-        var b = ["text": text]
+    /// Sends the TV a link or words to open. Can take a while: the TV reads the link. `share`: from the Share sheet, which can't start this
+    /// iPhone's screen: a link that needs it waits on the TV for the app.
+    func send(_ at: Address, as who: Signer, text: String, subject: String?, share: Bool = false) async throws -> Did {
+        var b: [String: Any] = ["text": text]
         if let subject, !subject.isEmpty { b["subject"] = subject }
-        let r = try await call(at, "POST", "/open", b, who, 45)
-        return Did(ok: r["ok"] as? Bool ?? true, name: r["name"] as? String ?? "", said: r["said"] as? String ?? "")
+        if share { b["share"] = true }
+        let r = try await call(at, "POST", "/open", b, who, 45), ok = r["ok"] as? Bool ?? true
+        return Did(ok: ok, name: r["name"] as? String ?? "", said: r["said"] as? String ?? "", show: ok ? "" : Self.link(r["show"]) ?? "", kept: r["kept"] as? Bool ?? false)
+    }
+
+    /// A web address, and nothing else.
+    private static func link(_ s: Any?) -> String? {
+        guard let s = s as? String, s.range(of: "^https?://[^\\s]+$", options: [.regularExpression, .caseInsensitive]) != nil else { return nil }
+        return s
     }
 
     /// Tells the TV that this iPhone is typing into the TV (said again every 20 s), or done: the app there then gives the TV its own

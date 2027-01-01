@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A picture with its name on it: a film to go on with, one of tonight's, or a TV (with what's on it, or its place on the street). How
+/// A picture with its name on it: a film to go on with, one of the TV's picks, or a TV (with what's on it, or its place on the street). How
 /// far he is in it is a line at the foot.
 struct PictureCard<Picture: View>: View {
     let title: String

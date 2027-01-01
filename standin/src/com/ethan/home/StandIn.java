@@ -98,8 +98,8 @@ public final class StandIn implements PhoneServer.Tv {
             if (i < 2) o.put("done", i == 0 ? 34 : 62);
             (i < 2 ? watching : tonight).put(o);
         }
-        return new JSONObject().put("rows", new JSONArray().put(new JSONObject().put("name", "Keep watching").put("kind", "wide").put("items", watching))
-                .put(new JSONObject().put("name", "Tonight").put("kind", "poster").put("items", tonight)));
+        return new JSONObject().put("rows", new JSONArray().put(new JSONObject().put("name", "Continue watching").put("kind", "wide").put("items", watching))
+                .put(new JSONObject().put("name", "For you").put("kind", "poster").put("items", tonight)));
     }
 
     public byte[] art(String number, int w, int h) {
@@ -253,6 +253,11 @@ public final class StandIn implements PhoneServer.Tv {
                 Thread.sleep(3000);
             } catch (InterruptedException ignored) { }
         }
+        if (t.contains("instagram.com") || t.contains("/page/private")) { // (one in this Mac's own pages too, to open for real)
+            return PhoneServer.obj("said", "Instagram only shows that to people signed in there", "name", "", "what", "none").put("ok", false)
+                    .put("show", text.replaceAll("(?s).*?(https?://\\S+).*", "$1"));
+        }
+        if (t.contains("x.com/")) return PhoneServer.obj("said", "Playing it on " + name, "name", "At dawn from the gateway to Mars", "what", "video");
         if (t.contains("nonsense")) return PhoneServer.obj("said", "Couldn't tell what that is", "name", "", "what", "none").put("ok", false);
         if (t.contains("youtu")) return PhoneServer.obj("said", "Playing on " + name, "name", "A video", "what", "youtube");
         if (t.contains("dune")) return PhoneServer.obj("said", "Showing it on " + name, "name", "Dune: Part Two", "what", "title");

@@ -1,1 +1,1 @@
-Tele 1.2: this iPhone's screen on the TV
+Tele for iPhone 1.2: a link the TV can't get, shown from here; by Xcode 27

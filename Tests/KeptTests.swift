@@ -72,6 +72,19 @@ final class KeptTests: XCTestCase {
         XCTAssertNil(read.tvs.first?.own)
     }
 
+    /// The TV's answer in words: what it did, or why not.
+    func testAnswers() {
+        func a(_ ok: Bool, _ name: String, _ said: String) -> [String] {
+            let x = Words.answer(.init(ok: ok, name: name, said: said), "SHIELD")
+            return [x.ok ? "yes" : "no", x.title, x.line]
+        }
+        XCTAssertEqual(a(true, "Dune", "Showing it on SHIELD"), ["yes", "Dune", "Showing it on SHIELD"])
+        XCTAssertEqual(a(true, "", "Playing it on SHIELD"), ["yes", "Sent to SHIELD", "Playing it on SHIELD"])
+        XCTAssertEqual(a(false, "", "Couldn't tell what that is"), ["no", "Couldn’t tell what that is", "Try other words, or another link."])
+        XCTAssertEqual(a(false, "", ""), ["no", "Couldn’t tell what that is", "Try other words, or another link."])
+        XCTAssertEqual(a(false, "", "That channel isn’t live right now"), ["no", "Not on SHIELD", "That channel isn’t live right now."])
+    }
+
     func testDemo() {
         XCTAssertTrue(Tv.demo().isDemo)
         XCTAssertTrue(Wire.isId(Tv.demoId))

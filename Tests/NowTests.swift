@@ -71,10 +71,10 @@ final class NowTests: XCTestCase {
 
     func testShelf() throws {
         let s = Shelf(try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"""
-        {"rows":[{"name":"Keep watching","kind":"wide","items":[{"id":"cw:tt1:movie","title":"A","line":"1 h left","done":34,"art":"00000000000000aa"},{"id":"","title":"no id"}]},
-        {"name":"Tonight","kind":"poster","items":[{"id":"t:tt2:movie","title":"B"}]},{"name":"Empty","kind":"poster","items":[]}]}
+        {"rows":[{"name":"Continue watching","kind":"wide","items":[{"id":"cw:tt1:movie","title":"A","line":"1 h left","done":34,"art":"00000000000000aa"},{"id":"","title":"no id"}]},
+        {"name":"For you","kind":"poster","items":[{"id":"t:tt2:movie","title":"B"}]},{"name":"Empty","kind":"poster","items":[]}]}
         """#.utf8)) as? [String: Any]))
-        XCTAssertEqual(s.rows.map(\.name), ["Keep watching", "Tonight"])
+        XCTAssertEqual(s.rows.map(\.name), ["Continue watching", "For you"])
         XCTAssertTrue(s.rows[0].wide && !s.rows[1].wide)
         XCTAssertEqual(s.rows[0].items, [.init(id: "cw:tt1:movie", title: "A", line: "1 h left", done: 34, art: "00000000000000aa")])
         XCTAssertNil(s.rows[1].items[0].done)

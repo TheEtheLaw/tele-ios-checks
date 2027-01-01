@@ -385,6 +385,8 @@ final class PhoneServer {
                 put(o, "paired", known);
                 if (known) put(o, "kind", tv.kind());
                 if (known && tv.screens() > 0) put(o, "screen", tv.screens()); // (4.72) this phone's screen can show here
+                JSONObject l = who instanceof Phone ? later(((Phone) who).id) : null;
+                if (l != null) put(o, "later", l);
             }
             json(out, 200, o);
         } else if ("GET".equals(m) && ("/phone".equals(p) || "/phone/".equals(p) || "/".equals(p))) {
@@ -520,6 +522,12 @@ final class PhoneServer {
             }
             JSONObject did = tv.open(phone.name, cap(text, 4000), cap(subject, 1000));
             if (!did.has("ok")) put(did, "ok", true);
+            if (b.optBoolean("share") && did.has("show")) {
+                synchronized (later) {
+                    later.put(phone.id, new Object[]{did.optString("show"), did.optString("said"), clock.getAsLong()});
+                }
+                put(did, "kept", true);
+            }
             json(out, 200, did);
         } else {
             json(out, 404, obj("error", "not here"));
@@ -544,6 +552,24 @@ final class PhoneServer {
 
     private static int number(String s) {
         return s.matches("[0-9]{1,6}") ? Integer.parseInt(s) : 0;
+    }
+
+    // ---------------------------------------------------------------- a link that waits for the phone's own app
+
+    /**
+     * (4.77) Links shared from an iPhone that this TV couldn't get, by the phone's id: {the link, why not, when}. Its Share sheet can't start its screen
+     * here, only its app can; so the app is told the link with its next "/hello", once, within ten minutes. In memory only, and nothing of it on the phone.
+     */
+    private final Map<String, Object[]> later = new HashMap<>();
+    private static final long LATER_MS = 10 * 60_000L;
+
+    private JSONObject later(String phoneId) {
+        Object[] l;
+        synchronized (later) {
+            l = later.remove(phoneId);
+        }
+        long ago = l == null ? 0 : clock.getAsLong() - (Long) l[2];
+        return l == null || ago < 0 || ago > LATER_MS ? null : obj("link", (String) l[0], "why", (String) l[1]);
     }
 
     // ---------------------------------------------------------------- notes (a phone's line for the log)

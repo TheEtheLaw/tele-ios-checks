@@ -1,14 +1,16 @@
 #!/bin/bash
 # check.sh PHONE [TESTS [IOS [OLDER]]]: builds the app and its tests, starts the stand-in TV, and runs the tests (none named:
 # all) on a new simulated iPhone of that name ("iPhone 17 Pro dark": with it dark). IOS ("27.2"): with that iOS, by the Xcode
-# of that number. OLDER: the app isn't built here, it's in build/Build/Products as an older Xcode built it ("build" for the
-# phone's name makes that). "archive" for the name builds the app for real iPhones.
+# of that number; "26.5 by 27.2": iOS 26.5, by Xcode 27.2. OLDER: the app isn't built here, it's in build/Build/Products as an
+# older Xcode built it ("build" for the phone's name makes that). "archive" for the name builds the app for real iPhones.
 set -o pipefail
 PHONE=$1
 TESTS=$2
 IOS=$3
 OLDER=$4
-[ -n "$IOS" ] && export DEVELOPER_DIR=/Applications/Xcode_$IOS.app/Contents/Developer
+BY=${IOS##* by }
+IOS=${IOS%% by *}
+[ -n "$BY" ] && export DEVELOPER_DIR=/Applications/Xcode_$BY.app/Contents/Developer
 mkdir -p out build
 xcodebuild -version | tee out/xcode.txt
 if [ "$PHONE" = archive ]; then
@@ -24,6 +26,12 @@ build() {
     echo "Built."
 }
 [ "$PHONE" = build ] && { build; exit; }
+if [ -n "$IOS" ] && ! xcrun simctl list runtimes | grep -q "^iOS $IOS "; then # not on this Mac yet: from Apple, a few minutes
+    echo "$(date +%T) fetching iOS $IOS"
+    xcodebuild -downloadPlatform iOS -buildVersion "$IOS" -architectureVariant arm64 > out/ios.txt 2>&1 || xcodebuild -downloadPlatform iOS -buildVersion "$IOS" >> out/ios.txt 2>&1
+    tail -2 out/ios.txt | cut -c1-200
+    echo "$(date +%T) $(xcrun simctl list runtimes | grep "^iOS $IOS ")"
+fi
 # It takes minutes to start the first time, so it starts now, while the app is built.
 SIM=$(xcrun simctl create "Phone" "${PHONE% dark}" ${IOS:+"com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"}) || exit 1
 xcrun simctl boot "$SIM"

@@ -40,6 +40,8 @@ final class HomeModel: ObservableObject {
     struct Answer: Equatable {
         let name, said: String
         var bad = false
+        /// The link, when the TV can't get it by itself and this iPhone can show it there by its own screen.
+        var show: URL?
     }
 
     /// The page that's up.
@@ -70,6 +72,9 @@ final class HomeModel: ObservableObject {
     /// The TVs whose Tele is too old to take it (by id).
     private var tooOld = Set<String>()
     private var ear: ShowState.Ear?
+    /// A link to open on this iPhone once the TV shows its screen, and till when that still makes sense.
+    private var toOpen: (link: URL, till: Date)?
+    private var opens = false
 
     /// The edges the iPhone keeps for itself (the clock, the bar at the foot).
     @Published var edges = UIEdgeInsets.zero
@@ -110,6 +115,8 @@ final class HomeModel: ObservableObject {
         switch p {
         case .active:
             finder.inFront = true
+            if toOpen != nil, show.tv.isEmpty { toOpen?.till = Date().addingTimeInterval(20) } // Apple's sheet is gone: started, or never mind
+            openIt()
             guard !active else { return }
             active = true
             reload() // the Share sheet may have changed something
@@ -241,6 +248,7 @@ final class HomeModel: ObservableObject {
                             reload()
                         }
                         ask(t)
+                        if let l = h.later { offer(t, l) }
                     }
                 } catch { answers[t.id] = false }
             }
@@ -360,6 +368,39 @@ final class HomeModel: ObservableObject {
         #endif
         let new = now.on ? now : ShowState()
         if new.tv != show.tv || new.seen != show.seen { show = new }
+        openIt()
+    }
+
+    /// A link the TV can't get by itself (only for people signed in, say): open here, in its own app, once the TV shows this iPhone's screen.
+    func openHere(_ link: URL) {
+        toOpen = (link, Date().addingTimeInterval(180))
+        openIt()
+    }
+
+    private func openIt() {
+        guard let o = toOpen, !opens, show.seen, UIApplication.shared.applicationState != .background else { return }
+        guard Date() < o.till else { return toOpen = nil }
+        opens = true
+        Task {
+            try? await Task.sleep(nanoseconds: 900_000_000) // the TV shows this iPhone first
+            let did = await UIApplication.shared.open(o.link)
+            opens = false
+            // (Not while Apple's sheet is still up, maybe: then once it's gone.)
+            guard did || UIApplication.shared.applicationState == .active else { return }
+            toOpen = nil
+            if !did { say("Nothing on this iPhone opens that link.") }
+        }
+    }
+
+    /// A link that the Share sheet couldn't get onto a TV: here with what this iPhone can do for it.
+    private func offer(_ t: Tv, _ d: TvCall.Did) {
+        guard let link = URL(string: d.show), !picking, pairing == nil else { return }
+        if remote.tv?.id != t.id { use(t) }
+        finding.typed = ""
+        finding.closeAll()
+        go(to: .browse)
+        let a = Words.answer(d, t.name)
+        answer = Answer(name: a.title, said: a.line, bad: true, show: link)
     }
 
     #if DEBUG
@@ -462,7 +503,7 @@ final class HomeModel: ObservableObject {
         do {
             let d = try await TvLink.send(t, text: text)
             let a = Words.answer(d, t.name)
-            answer = Answer(name: a.title, said: a.line, bad: !a.ok)
+            answer = Answer(name: a.title, said: a.line, bad: !a.ok, show: URL(string: d.show))
             UINotificationFeedbackGenerator().notificationOccurred(d.ok ? .success : .warning)
             if t.isDemo { remote.demo?.look() }
             soon()

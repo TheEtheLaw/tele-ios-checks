@@ -8,16 +8,16 @@ enum TvLink {
 
     /// Sends a TV a link or words: at its last address, else wherever it is on the Wi-Fi now (kept for next time). A TV
     /// that no longer knows this iPhone is forgotten here too.
-    static func send(_ tv: Tv, text: String, subject: String? = nil) async throws -> TvCall.Did {
+    static func send(_ tv: Tv, text: String, subject: String? = nil, share: Bool = false) async throws -> TvCall.Did {
         if tv.isDemo { return Demo.open(text, subject) }
         let who = signer(tv)
         do {
             do {
-                return used(tv, tv.address, try await call.send(tv.address, as: who, text: text, subject: subject))
+                return used(tv, tv.address, try await call.send(tv.address, as: who, text: text, subject: subject, share: share))
             } catch let e as LinkError {
                 if case .refused = e { throw e }
                 guard let f = await Finder.find(tv.id, seconds: 6), f.address != tv.address else { throw e }
-                return used(tv, f.address, try await call.send(f.address, as: who, text: text, subject: subject))
+                return used(tv, f.address, try await call.send(f.address, as: who, text: text, subject: subject, share: share))
             }
         } catch LinkError.refused(let status, "unpaired") {
             Store.shared.change { $0.forget(tv.id) }

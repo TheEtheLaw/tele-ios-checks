@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// What to watch: a box for a search or a link; then what the TV has for him: what he can go on with, and tonight's picks. As he types,
+/// What to watch: a box for a search or a link; then what the TV has for him: what he can go on with, and its picks for him. As he types,
 /// what the TV's own search finds shows here, on this iPhone alone: a title opens its page here (`TitleView`), a video or a channel plays
 /// on the TV. The words or the link itself can always be sent to the TV, the first line under the box.
 struct BrowseView: View {
@@ -25,6 +25,7 @@ struct BrowseView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("answer")
                 .transition(.opacity)
+                if let link = a.show, let t = remote.tv { byScreen(t, link) }
             }
             if finding.trimmed.isEmpty { shelf } else { looking }
         }
@@ -59,6 +60,27 @@ struct BrowseView: View {
         .background(Capsule().fill(Look.card).overlay(Capsule().strokeBorder(Look.line, lineWidth: 1)))
         .contentShape(Capsule())
         .onTapGesture { focused = true }
+    }
+
+    /// What this iPhone can do for a link the TV can't get by itself: its own screen on the TV, and the link open here.
+    private func byScreen(_ t: Tv, _ link: URL) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ShowButton(tv: t, link: link) {
+                HStack(spacing: 10) {
+                    Glyph(Glyph.show, 20)
+                    Text(ShowButton<EmptyView>.showIt).font(.callout.weight(.semibold)).lineLimit(1)
+                }
+                .foregroundStyle(Look.ink).padding(.horizontal, 19).frame(minHeight: 50)
+                .background(Capsule().fill(Look.lake))
+                .contentShape(Capsule())
+            }
+            if !home.shows(on: t) {
+                Text("Tap Start Broadcast, then anywhere outside Apple’s sheet. The link opens here, and \(t.name) shows it.")
+                    .font(.footnote).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4)
+            }
+        }
+        .padding(.horizontal, 18).padding(.top, 12)
+        .transition(.opacity)
     }
 
     /// The words or the link itself, to the TV.
@@ -200,8 +222,8 @@ struct BrowseView: View {
                 Text(empty).font(.subheadline).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.top, 24)
             }
         } else {
-            row("Keep watching") { ForEach(0..<2, id: \.self) { _ in RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.tile).frame(width: 252, height: 150) } }
-            row("Tonight") { ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.tile).frame(width: 134, height: 202) } }
+            row("Continue watching") { ForEach(0..<2, id: \.self) { _ in RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.tile).frame(width: 252, height: 150) } }
+            row("For you") { ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.tile).frame(width: 134, height: 202) } }
         }
     }
 
@@ -220,7 +242,7 @@ struct BrowseView: View {
         let name = tvName
         if home.shelfAway { return "Couldn’t reach \(name). Is it on, and is this iPhone on its Wi-Fi?" }
         if remote.tv?.sendOnly == true { return "Search here, or share something from another app with Tele: it opens on \(name)." }
-        return "\(name) has nothing to show here yet. Once it has the newest Tele, what you’re watching and tonight’s picks come here."
+        return "\(name) has nothing to show here yet. Once it has the newest Tele, what you’re watching and its picks for you come here."
     }
 }
 

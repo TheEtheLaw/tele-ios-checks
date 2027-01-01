@@ -257,7 +257,7 @@ final class ScreensTests: XCTestCase {
         tab("Browse")
         tab("Browse") // its page is still up: once more, and Browse is back as it was
         tap(app.buttons["Clear"].firstMatch)
-        see(app.staticTexts["Keep watching"])
+        see(app.staticTexts["Continue watching"])
         write(search, "Low Tide Radio")
         tap(app.buttons["send it"].firstMatch)
         wait(app.descendants(matching: .any)["answer"].firstMatch) { $0.contains("Low Tide Radio") }
@@ -454,7 +454,7 @@ final class ScreensTests: XCTestCase {
 
         // What it has to watch, with the TV's own pictures; one opened there.
         tab("Browse")
-        see(app.staticTexts["Keep watching"], 15)
+        see(app.staticTexts["Continue watching"], 15)
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("21b browse")
         // It stays current while it's open: less left of the film, and a game on now comes first; pressed, it plays there.
@@ -546,6 +546,15 @@ final class ScreensTests: XCTestCase {
         picture("26 sent")
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("27 the card went by itself")
+        // One that the TV can't get: the card says why, and Tele has it ready.
+        try await shareFrom(safari, "Private")
+        wait(safari.descendants(matching: .any)["share words"].firstMatch, 15) { $0.contains("Not on Living Room") && $0.contains("Open Tele to show it") }
+        picture("28 only this iPhone can show it")
+        app.activate()
+        wait(app.descendants(matching: .any)["answer"].firstMatch, 15) { $0.contains("Not on Living Room") && $0.contains("signed in there") }
+        see(app.buttons["Show it from this iPhone"].firstMatch)
+        picture("29 and Tele offers to")
+        tab("Remote")
 
         // Cut off, it comes back by itself.
         app.activate()
@@ -566,13 +575,13 @@ final class ScreensTests: XCTestCase {
 
     /// Opens a page in Safari and shares it with Tele. In iOS 26's Safari, Share is in the "more" menu, and a tip can
     /// be in front of it the first time.
-    private func shareFrom(_ safari: XCUIApplication) async throws {
+    private func shareFrom(_ safari: XCUIApplication, _ page: String = "Dune") async throws {
         if over { return }
         let bar = safari.textFields["Address"].firstMatch
         see(bar, 20).tap() // the first time, Safari takes a while
         for _ in 0..<3 where !safari.keyboards.firstMatch.waitForExistence(timeout: 4) { bar.tap() }
-        safari.typeText("http://127.0.0.1:18799/page/Dune\n")
-        see(safari.staticTexts["A page to share."].firstMatch, 30) // while it loads, there's no Share in Safari's menu
+        safari.typeText("http://127.0.0.1:18799/page/\(page)\n")
+        see(safari.staticTexts[page].firstMatch, 30) // while it loads, there's no Share in Safari's menu
         try await Task.sleep(nanoseconds: 1_500_000_000)
         picture("24 a page")
         let share = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share' OR identifier == 'ShareButton'")).firstMatch
@@ -591,7 +600,7 @@ final class ScreensTests: XCTestCase {
         try await Task.sleep(nanoseconds: 2_500_000_000)
         picture("25 the Share sheet")
         let ours = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Tele'")).firstMatch
-        see(ours, 6).tap()
+        see(ours, 25).tap() // (the sheet stays empty for a while on a slow Mac)
     }
 
     /// "Show my screen" on, as far as the app knows (Apple's broadcast doesn't run in a simulator): what the pages say, stopping it, and Apple's
@@ -607,6 +616,17 @@ final class ScreensTests: XCTestCase {
         see(app.buttons["Stop"].firstMatch)
         try await Task.sleep(nanoseconds: 1_200_000_000)
         picture("32 its screen on the TV")
+        // A link the TV can't get by itself: its screen is on the TV already, so the link opens here.
+        tab("Browse")
+        let answer = app.descendants(matching: .any)["answer"].firstMatch
+        write(app.textFields["search"], "http://127.0.0.1:18799/page/Private\n")
+        wait(answer, 12) { $0.contains("Not on Living Room") && $0.contains("signed in there") }
+        tap(app.buttons["Show it from this iPhone"].firstMatch)
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        if !over, !safari.wait(for: .runningForeground, timeout: 15) { fail("the link didn't open here", #line) }
+        see(safari.staticTexts["A page to share."].firstMatch, 40)
+        picture("32b the link, opened here")
+        app.activate()
         tab("TVs")
         see(app.buttons["Stop showing my screen"].firstMatch)
         try await Task.sleep(nanoseconds: 900_000_000)
@@ -625,6 +645,13 @@ final class ScreensTests: XCTestCase {
         tab("Remote")
         press("Show my screen")
         wait(app.buttons["Show my screen"].firstMatch) { $0.contains("pressed") }
+        // That link with its screen not on the TV: Apple's sheet comes first.
+        tab("Browse")
+        see(app.buttons["Show it from this iPhone"].firstMatch)
+        try await Task.sleep(nanoseconds: 700_000_000)
+        picture("36 a link that only this iPhone can show")
+        tap(app.buttons["Show it from this iPhone"].firstMatch)
+        wait(app.buttons["Show it from this iPhone"].firstMatch) { $0.contains("pressed") }
     }
 
     /// A TV with no remote service, as Samsung's: it takes searches and links, and says so. (Last: the stand-in's remote is

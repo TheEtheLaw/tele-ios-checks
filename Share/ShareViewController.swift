@@ -104,9 +104,10 @@ final class ShareModel: ObservableObject {
         step = .sending(tv)
         job = Task {
             do {
-                let d = try await TvLink.send(tv, text: what.text, subject: what.subject)
+                let d = try await TvLink.send(tv, text: what.text, subject: what.subject, share: true)
                 let a = Words.answer(d, tv.name)
-                step = .said(title: a.title, line: a.line, ok: a.ok, again: nil)
+                // (Only the app can start this iPhone's screen: the link waits on the TV for it.)
+                step = .said(title: a.title, line: d.kept ? a.line + " Open Tele to show it from this iPhone." : a.line, ok: a.ok, again: nil)
                 UINotificationFeedbackGenerator().notificationOccurred(d.ok ? .success : .warning)
                 guard d.ok else { return }
                 try? await Task.sleep(nanoseconds: 2_600_000_000)
