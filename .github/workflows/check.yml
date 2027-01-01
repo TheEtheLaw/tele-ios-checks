@@ -3,7 +3,8 @@
 # picture go to a branch of its own ("results-1" for the first line). For a public repository, where Macs are free. An upload
 # whose message says [skip ci] starts nothing (the Release run unpacks it then).
 # A line is PHONE[ dark]|TESTS|IOS|OLDER: the phone, the tests by name (none: all of them), an iOS of 27 ("27.2") with its own
-# Xcode, and, if anything stands there, the app as Xcode 26 builds it, tried on that iOS.
+# Xcode or an older one with the app as Xcode 27 builds it ("26.5 by 27.2"), and, if anything stands there, the app as Xcode 26
+# builds it, tried on that iOS.
 name: Check
 on:
   workflow_dispatch:
@@ -43,7 +44,7 @@ jobs:
               if not l.strip(): continue
               phone, tests, ios, older = (l.strip().split('|') + [''] * 3)[:4]
               what.append({'n': len(what) + 1, 'phone': phone, 'tests': tests, 'ios': ios, 'older': older,
-                           'mac': 'xcode-27' if ios.startswith('27') else 'macos-26'})
+                           'mac': 'xcode-27' if ios.split(' by ')[-1].startswith('27') else 'macos-26'})
           print('what=' + json.dumps(what))
           print('older=' + ('yes' if any(w['older'] for w in what) else ''))
           P
