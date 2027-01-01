@@ -1,0 +1,14 @@
+here at 18791
+a phone asks for a code
+paired=true
+screen asked for: corner=0.06527778 kind=android
+first picture ms=4021
+rests 2 at 5800 ms
+rests 0 at 13021 ms
+rests 2 at 16777 ms
+rests 0 at 23454 ms
+rests 1 at 30963 ms
+rests 2 at 31113 ms
+rests 0 at 31361 ms
+rests 2 at 37628 ms
+took H.264 1600x720 H.264 1600x720 H.264 1600x720 pictures=140 a second=3.5 keys=4 gaps=124 mbit=0.3 biggest=56KB later than the quickest: half 3216 ms, 99% 6776 ms, most 6977 ms; packets=3088 sound gaps=17 here=7 whole after=1722 ms end=bye

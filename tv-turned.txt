@@ -1,0 +1,6 @@
+here at 18791
+screen asked for: corner=0.06527778 kind=android
+first picture ms=995
+rests 2 at 13155 ms
+rests 0 at 23714 ms
+took H.264 720x1600 H.264 1600x720 H.264 720x1600 pictures=143 a second=5.2 keys=4 gaps=130 mbit=0.1 biggest=40KB later than the quickest: half 126 ms, 99% 983 ms, most 1008 ms; packets=750 sound gaps=1 here=8 whole after=19 ms end=bye

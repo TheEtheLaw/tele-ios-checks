@@ -1,0 +1,45 @@
+20:03:07 Android 15 (35) is up, Physical size: 720x1600
+20:03:11 installed
+20:03:43 pressed: Show my screen (at 532 204)
+20:03:48 pressed: Go on (at 527 1464)
+20:03:53 pressed: While using the app|Allow|Only this time (at 360 821)
+20:03:58 pressed: Allow (at 360 904)
+20:04:04 Android asks:  text="Start recording or casting with Tele?"  text="A single app"  text="When you’re sharing, recording, or casting an app, Tele has access to anything shown or played on that app. So be careful with things like passwords, payment details, messages, photos, and audio and video."  text="Cancel"  text="Start" 
+20:04:07 pressed: Next|Start|Share screen|Start casting|Start recording|Start now (at 578 1200)
+20:04:14 pressed: Show test (at 154 631)
+20:04:21 the app that was picked; in front: ResumedActivity=ActivityRecord{ad191d3 u0 com.ethan.showtest/.Flash t9}
+20:04:23 left for the home screen
+20:04:30 back to it
+20:04:39 Tele in front of it
+20:04:40 back to it again
+20:04:45 the phone dark
+20:04:49 awake again
+20:04:56 the app closed for good
+20:05:01 the TV: took H.264 1600x720 H.264 1600x720 H.264 1600x720 pictures=140 a second=3.5 keys=4 gaps=124 mbit=0.3 biggest=56KB later than the quickest: half 3216 ms, 99% 6776 ms, most 6977 ms; packets=3088 sound gaps=17 here=7 whole after=1722 ms end=bye
+20:05:09 pressed: Show my screen (at 532 204)
+20:05:14 Android asks:  text="Start recording or casting with Tele?"  text="A single app"  text="When you’re sharing, recording, or casting an app, Tele has access to anything shown or played on that app. So be careful with things like passwords, payment details, messages, photos, and audio and video."  text="Cancel"  text="Start" 
+20:05:16 pressed: Next|Start|Share screen|Start casting|Start recording|Start now (at 578 1200)
+20:05:23 pressed: Clock (at 630 1429)
+20:05:29 the Clock picked; in front: ResumedActivity=ActivityRecord{2d130de u0 com.google.android.deskclock/com.android.deskclock.DeskClock t11}
+20:05:29 turned over
+20:05:35 upright again
+20:05:39 left
+20:05:41 another app, sideways, with its sound
+20:05:49 the Clock again
+20:05:54 the TV: took H.264 720x1600 H.264 1600x720 H.264 720x1600 pictures=143 a second=5.2 keys=4 gaps=130 mbit=0.1 biggest=40KB later than the quickest: half 126 ms, 99% 983 ms, most 1008 ms; packets=750 sound gaps=1 here=8 whole after=19 ms end=bye
+20:06:02 pressed: Show my screen (at 532 204)
+20:06:07 Android asks:  text="Start recording or casting with Tele?"  text="A single app"  text="When you’re sharing, recording, or casting an app, Tele has access to anything shown or played on that app. So be careful with things like passwords, payment details, messages, photos, and audio and video."  text="Cancel"  text="Start" 
+20:06:09 pressed: A single app|Share one app (at 360 794)
+20:06:13 pressed: Entire screen|Share entire screen (at 300 937)
+20:06:16 pressed: Start now|Start|Share screen|Start casting|Start recording|Next (at 578 1220)
+20:06:22 the whole screen; in front: ResumedActivity=ActivityRecord{4ff2b6e u0 com.ethan.homeremote/.MainActivity t10}
+20:06:22 home
+20:06:25 an app, sideways
+20:06:30 home again
+20:06:33 dark
+20:06:37 awake
+20:06:42 the TV: took H.264 720x1600 H.264 1600x720 H.264 720x1600 pictures=143 a second=6.1 keys=4 gaps=121 mbit=0.6 biggest=89KB later than the quickest: half 714 ms, 99% 4610 ms, most 4630 ms; packets=802 sound gaps=1 here=4 whole after=688 ms end=bye
+20:06:42 film: sound 1 48000 480;start 1 1 1600 720 0;rests 2;start 2 1 1600 720 12947;rests 0;rests 2;start 3 1 1600 720 23324;rests 0;rests 1;rests 2;rests 0;rests 2;
+20:06:42 turned: start 1 1 720 1600 0;sound 1 48000 480;start 2 1 1600 720 4660;start 3 1 720 1600 9891;rests 2;rests 0;
+20:06:42 whole: start 1 1 720 1600 0;sound 1 48000 480;start 2 1 1600 720 8095;start 3 1 720 1600 14564;rests 1;rests 0;
+20:06:45 crashes: 0

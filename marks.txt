@@ -1,0 +1,20 @@
+1798833861844 the app that was picked; in front: ResumedActivity=ActivityRecord{ad191d3 u0 com.ethan.showtest/.Flash t9}
+1798833863984 left for the home screen
+1798833870176 back to it
+1798833879513 Tele in front of it
+1798833880285 back to it again
+1798833885493 the phone dark
+1798833889790 awake again
+1798833896572 the app closed for good
+1798833929515 the Clock picked; in front: ResumedActivity=ActivityRecord{2d130de u0 com.google.android.deskclock/com.android.deskclock.DeskClock t11}
+1798833929916 turned over
+1798833935248 upright again
+1798833939304 left
+1798833941405 another app, sideways, with its sound
+1798833949550 the Clock again
+1798833982791 the whole screen; in front: ResumedActivity=ActivityRecord{4ff2b6e u0 com.ethan.homeremote/.MainActivity t10}
+1798833982126 home
+1798833985224 an app, sideways
+1798833990514 home again
+1798833993736 dark
+1798833997951 awake
