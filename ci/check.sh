@@ -43,7 +43,14 @@ for i in $(seq 60); do curl -s http://127.0.0.1:18799/state > /dev/null && break
 ID=$(curl -s http://127.0.0.1:18799/state | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 nohup dns-sd -R "Living Room" _ethanhome._tcp local 18791 "id=$ID" v=1 > out/bonjour.txt 2>&1 &
 
-xcrun simctl bootstatus "$SIM" -b > /dev/null
+# (The simulators' own service can stop in the middle of it, most of all when an iOS that was just fetched starts for the first time.)
+for i in 1 2 3; do
+    xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+    sleep 5
+    xcrun simctl list devices | grep "$SIM" | grep -q Booted && break
+    echo "$(date +%T) it isn't up: once more"
+    xcrun simctl boot "$SIM"
+done
 echo "$(date +%T) $PHONE is up${IOS:+, with iOS $IOS}" | tee out/tests.txt
 [ "$PHONE" = "${PHONE% dark}" ] || xcrun simctl ui "$SIM" appearance dark
 xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4 --operatorName "" || true
