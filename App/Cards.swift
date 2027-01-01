@@ -21,7 +21,7 @@ struct PictureCard<Picture: View>: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             picture
-            if shaded { shade }
+            if shaded && under < 2 { shade }
             VStack(alignment: .leading, spacing: 2) {
                 if !title.isEmpty { Text(title).font(Look.serif(name)).tracking(-0.2).foregroundStyle(Look.onPicture).lineLimit(street ? 1 : lines).minimumScaleFactor(street ? 0.6 : 0.8).multilineTextAlignment(.leading) }
                 if !line.isEmpty { Text(line).font(small).foregroundStyle(Look.onPicture.opacity(0.84)).lineLimit(under).multilineTextAlignment(.leading) }
@@ -34,12 +34,24 @@ struct PictureCard<Picture: View>: View {
                 }
             }
             .padding(pad)
+            .frame(maxWidth: under > 1 ? .infinity : nil, alignment: .leading)
+            .background { if under > 1 { foot } }
         }
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(line.isEmpty ? title : "\(title), \(line)")
+    }
+
+    /// A tall card's words go up as far as they need: it's shaded from a little over them, so they're read on a bright poster too.
+    private var foot: some View {
+        let ink = Color(hex: 0x080C0A), over: CGFloat = 60
+        return VStack(spacing: 0) {
+            LinearGradient(colors: [ink.opacity(0), ink.opacity(0.5)], startPoint: .top, endPoint: .bottom).frame(height: over)
+            LinearGradient(colors: [ink.opacity(0.5), ink.opacity(0.84)], startPoint: .top, endPoint: .bottom)
+        }
+        .padding(.top, -over)
     }
 
     private var shade: some View {

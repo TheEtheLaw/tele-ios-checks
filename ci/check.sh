@@ -30,6 +30,8 @@ if [ -n "$IOS" ] && ! xcrun simctl list runtimes | grep -q "^iOS $IOS "; then # 
     echo "$(date +%T) fetching iOS $IOS"
     xcodebuild -downloadPlatform iOS -buildVersion "$IOS" -architectureVariant arm64 > out/ios.txt 2>&1 || xcodebuild -downloadPlatform iOS -buildVersion "$IOS" >> out/ios.txt 2>&1
     tail -2 out/ios.txt | cut -c1-200
+    # Its system files are made ready first: done by themselves at its first start, they'd take the Mac's whole strength for many minutes.
+    xcrun simctl runtime dyld_shared_cache update --all > /dev/null 2>&1 || echo "(not made ready ahead)"
     echo "$(date +%T) $(xcrun simctl list runtimes | grep "^iOS $IOS ")"
 fi
 # It takes minutes to start the first time, so it starts now, while the app is built.
