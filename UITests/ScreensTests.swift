@@ -597,8 +597,12 @@ final class ScreensTests: XCTestCase {
         try await Task.sleep(nanoseconds: 900_000_000)
         picture("34 TVs")
         if !over { show.tap() }
-        try await Task.sleep(nanoseconds: 3_000_000_000)
+        wait(app.buttons["Show my screen"].firstMatch) { $0.contains("pressed") }
+        try await Task.sleep(nanoseconds: 2_000_000_000)
         picture("35 Apple's sheet for it")
+        tab("Remote")
+        press("Show my screen")
+        wait(app.buttons["Show my screen"].firstMatch) { $0.contains("pressed") }
     }
 
     /// A TV with no remote service, as Samsung's: it takes searches and links, and says so. (Last: the stand-in's remote is

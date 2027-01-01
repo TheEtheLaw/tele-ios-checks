@@ -231,9 +231,10 @@ final class ShowSender: @unchecked Sendable {
 
     private func end(_ why: End) { queue.async { self.finish(why) } }
 
-    private func finish(_ why: End) {
+    private func finish(_ how: End) {
         guard !ended else { return }
         ended = true
+        let why = bye && how == .line ? End.here : how // (the TV closes the line at the goodbye)
         Self.log.info("over: \(String(describing: why), privacy: .public); \(self.encoder?.name ?? "no encoder", privacy: .public); \(self.sent) pictures, \(self.waiting?.left ?? 0) left out, \(self.sounds) packets of sound")
         beat?.cancel()
         line?.cancel()

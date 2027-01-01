@@ -1,2 +1,3 @@
-iPhone 17 Pro|HomeRemoteTests/ShowTests HomeRemoteTests/ScreenTests HomeRemoteUITests/ScreensTests/testShowing HomeRemoteUITests/ScreensTests/testDemo||
+iPhone 16 Pro Max||27.2|26
+iPhone 17 Pro
 archive|||

@@ -13,6 +13,8 @@ final class ShowHandler: RPBroadcastSampleHandler {
     private var ear: ShowState.Ear?
     private var beat: DispatchSourceTimer?
     private let lock = NSLock()
+    /// The app asked for the end of it.
+    private var asked = false
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
         let kept = Store.shared.read()
@@ -25,7 +27,7 @@ final class ShowHandler: RPBroadcastSampleHandler {
             self?.change { $0.seen = true }
         }, over: { [weak self] why in
             switch why {
-            case .here: break // iOS knows already, or the app asked
+            case .here: if self?.asked == true { self?.leave(nil) } // (else iOS ended it, and knows)
             case .onTv: self?.leave(nil)
             case .line: self?.leave("The line to \(tv.name) broke.")
             case .cant(let words): self?.leave(words)
@@ -33,8 +35,8 @@ final class ShowHandler: RPBroadcastSampleHandler {
         })
         sender = s
         ear = ShowState.Ear(stop: true) { [weak self] in
-            self?.sender?.stop()
-            self?.leave(nil)
+            self?.asked = true
+            self?.sender?.stop() // (its goodbye to the TV first)
         }
         let t = DispatchSource.makeTimerSource(queue: .global())
         t.schedule(deadline: .now() + 3, repeating: 3)

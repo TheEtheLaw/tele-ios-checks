@@ -214,10 +214,11 @@ public final class StandIn implements PhoneServer.Tv {
     /** (4.72) A phone's screen: what came is kept in out/show. */
     private final StandInScreen screen = new StandInScreen(new File("out/show"));
     private volatile boolean hevc = true;
+    private volatile int mostW = 3840, mostH = 2160;
 
     public int screens() { return old ? 0 : 1; }
     public JSONObject screen(String phone, byte[] pair, JSONObject asked) {
-        return old ? null : screen.open(pair, asked, hevc); // (from before 4.72 it isn't there)
+        return old ? null : screen.open(pair, asked, mostW, mostH, hevc); // (from before 4.72 it isn't there)
     }
 
     public String id() { return id; }
@@ -286,7 +287,10 @@ public final class StandIn implements PhoneServer.Tv {
             else if ("old".equals(what)) tv.old = "1".equals(q.get("on"));
             else if ("game".equals(what)) tv.game = "1".equals(q.get("on"));
             else if ("hevc".equals(what)) tv.hevc = "1".equals(q.get("on"));
-            else if ("close".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.CLOSED, 0);
+            else if ("most".equals(what)) {
+                tv.mostW = Integer.parseInt(q.get("w"));
+                tv.mostH = Integer.parseInt(q.get("h"));
+            } else if ("close".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.CLOSED, 0);
             else if ("slower".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.SLOWER, Integer.parseInt(q.get("bits")));
             else if ("left".equals(what)) tv.left = Integer.parseInt(q.get("min"));
             else if ("clear".equals(what)) synchronized (tv) {

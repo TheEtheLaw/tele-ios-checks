@@ -19,7 +19,7 @@ import java.nio.ByteBuffer;
 
 /**
  * A phone's screen ("Show my screen") as the stand-in TV takes it: what comes is kept in a folder (the pictures as they came, their moments, the
- * sound), and how it goes is told at /state. The 2nd picture's second on it asks for a whole one, as a TV does that has lost its place.
+ * sound), and how it goes is told at /state. At the 45th picture it asks for a whole one, as a TV does that has lost its place.
  */
 final class StandInScreen {
     private final File dir;
@@ -50,7 +50,7 @@ final class StandInScreen {
         } catch (IOException ignored) { }
     }
 
-    synchronized JSONObject open(byte[] pair, JSONObject asked, boolean hevc) {
+    synchronized JSONObject open(byte[] pair, JSONObject asked, int w, int h, boolean hevc) {
         try {
             ServerSocket server = new ServerSocket(0);
             String mine = PhoneWire.nonce(), theirs = asked.optString("nonce");
@@ -65,7 +65,7 @@ final class StandInScreen {
                     put("end", e.getClass().getSimpleName() + ": " + e.getMessage());
                 }
             }, "stand-in-screen").start();
-            return PhoneServer.obj("nonce", mine).put("ok", true).put("v", 1).put("port", server.getLocalPort()).put("w", 3840).put("h", 2160).put("fps", 60).put("hevc", hevc);
+            return PhoneServer.obj("nonce", mine).put("ok", true).put("v", 1).put("port", server.getLocalPort()).put("w", w).put("h", h).put("fps", 60).put("hevc", hevc);
         } catch (IOException e) {
             return null;
         }
@@ -108,7 +108,7 @@ final class StandInScreen {
                         pictures.write(x.b, x.off + 1, x.n - 1);
                         times.println("picture " + kind + " " + x.atUs + " " + (x.n - 1) + " " + x.b[x.off]);
                         put("pictures", n);
-                        if (n == 20 && !asked) {
+                        if (n == 45 && !asked) {
                             asked = true;
                             say(ScreenWire.WHOLE, 0);
                         }

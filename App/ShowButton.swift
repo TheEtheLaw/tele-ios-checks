@@ -61,6 +61,11 @@ private struct Sheet: UIViewRepresentable {
             for v in picker.subviews { v.frame = picker.bounds }
         }
 
-        @objc private func pressed() { Feel.press() }
+        @objc private func pressed(_ b: UIButton) {
+            Feel.press()
+            #if DEBUG // Apple's sheet doesn't come up in a simulator: the screen tests see that the press reached its button
+            b.accessibilityValue = "pressed"
+            #endif
+        }
     }
 }

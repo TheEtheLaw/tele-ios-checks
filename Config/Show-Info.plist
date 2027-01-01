@@ -4,6 +4,12 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Tele</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ethanhome._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Tele finds your TVs on this Wi-Fi, sends them what you press, type and share, and your screen when you show it, and tells you what’s on them.</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

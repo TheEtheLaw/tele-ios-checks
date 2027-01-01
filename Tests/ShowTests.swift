@@ -154,6 +154,27 @@ final class ShowTests: XCTestCase {
         }
     }
 
+    /// A TV that takes no more than 1080 lines gets it that small, whole.
+    func testSmallerTv() async throws {
+        _ = try await TalkTests.control("/do?what=old&on=0")
+        _ = try await TalkTests.control("/do?what=hevc&on=1")
+        _ = try await TalkTests.control("/do?what=most&w=1920&h=1080")
+        let (tv, me) = try await paired(), over = End(), s = ShowSender(tv, as: me, seen: {}, over: { over.say($0) })
+        s.begin()
+        try await wait("the TV was asked") { $0["kind"] as? String == "iphone" }
+        try await Task.sleep(nanoseconds: 400_000_000)
+        for n in 0..<50 {
+            let held = n < 25 ? CGImagePropertyOrientation.up : .left
+            autoreleasepool { s.screen(picture(held, n), held: held) }
+            try await Task.sleep(nanoseconds: 28_000_000)
+        }
+        try await wait("both ways") { ($0["sizes"] as? String ?? "").hasPrefix("498x1080") && ($0["sizes"] as? String ?? "").contains("1918x886") && $0["pictures"] as? Int ?? 0 > 35 }
+        s.stop()
+        let e = try await over.wait()
+        XCTAssertEqual(e, ShowSender.End.here)
+        _ = try await TalkTests.control("/do?what=most&w=3840&h=2160")
+    }
+
     /// TVs that can't.
     func testNot() async throws {
         _ = try await TalkTests.control("/do?what=old&on=0")
