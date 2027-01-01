@@ -1,0 +1,5 @@
+01-01 09:01:16.180   669   700 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService
+01-01 09:01:16.180   669   700 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+01-01 09:01:21.291   669  3316 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.media.projection.MediaProjectionManagerService
+01-01 09:01:21.291   669  3316 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+01-01 09:06:19.570  4031  4031 I TeleShow: (test) off: OFF

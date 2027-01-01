@@ -1,0 +1,18 @@
+09:01:11 Android 16 (36) is up, Physical size: 720x1600
+09:01:18 installed
+09:01:41 the page of a paired TV is up (gpu swangle_indirect)
+09:01:44 pressed: Show my screen (at 640 204)
+09:02:36 NOT there: Go on. What is:  text="No nearby devices were found." 
+09:03:24 NOT there: While using the app|Allow|Only this time. What is:  text="No nearby devices were found." 
+09:03:45 NOT there: Allow. What is:  text="No nearby devices were found." 
+09:04:33 NOT there: Start now|Start|Share screen|Share entire screen|Start casting|Start recording|Next. What is:  text="No nearby devices were found." 
+09:04:38 in front: ResumedActivity=ActivityRecord{120906509 u0 com.android.settings/.Settings$WifiDisplaySettingsActivity t9}
+09:04:48 the TV: no screen came
+09:05:01 pressed: Show my screen (at 640 204)
+09:05:49 NOT there: Start now|Start|Share screen|Share entire screen|Start casting|Start recording|Next. What is:  text="No nearby devices were found." 
+09:06:20 NOT there: Stop. What is:  text="Silent"  text="Android System"  text="•"  text="5 minutes ago"  text="2"  text="Physical keyboards configured"  text="Tap to view keyboards"  text="Serial console enabled"  text="Performance is impacted. To disable, check bootloader."  text="Manage"  text="Internet, AndroidWifi"  text="Internet"  text="Bluetooth, On"  text="Bluetooth"  text="Flashlight, Camera in use"  text="Flashlight"  text="Modes, No active modes"  text="Modes"  text="9:06"  text="Fri, Jan 1"  text="100%" 
+09:07:02 the TV: no screen came
+09:07:12 pressed: Show my screen (at 640 204)
+09:08:00 NOT there: Start now|Start|Share screen|Share entire screen|Start casting|Start recording|Next. What is:  text="No nearby devices were found." 
+09:08:48 the TV: no screen came
+09:08:52 crashes: 0
