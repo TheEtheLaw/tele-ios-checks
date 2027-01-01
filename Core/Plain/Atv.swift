@@ -4,6 +4,8 @@ import Foundation
 /// Assistant's androidtvremote2 (Apache 2.0) describes it: TLS with this iPhone's certificate; pairing on port 6467 (the
 /// TV shows a 6-character code, both sides prove they have it), then on 6466 a session that takes key presses, held keys and
 /// typing, and says whether the TV is on and how loud it is. The same as the Android remote's AtvLink.
+/// (1.2, seen on the Shield) The TV says what its text field holds as its keyboard becomes the phone's, and after every change; and it takes
+/// text sooner than keys, so letters sent right after Deletes went in first and were the ones deleted: now they wait for those.
 enum Atv {
     static let pairPort = 6467, remotePort = 6466
 
@@ -133,6 +135,9 @@ final class AtvSession: @unchecked Sendable {
         case volume(level: Int, max: Int, muted: Bool)
         /// A text field on the TV wants typing: what's in it now, and its name.
         case typing(value: String, label: String)
+        /// What the TV's text field holds (nil: none has the focus), and its name. `fresh`: another field, or the same one begun anew, not a
+        /// change told back.
+        case field(value: String?, label: String, fresh: Bool)
         /// The app that's up on the TV (its package).
         case front(String)
         /// The TV ended it, or it broke (not said when this side closed it).
@@ -146,6 +151,15 @@ final class AtvSession: @unchecked Sendable {
     private var features = Atv.wants, app = 0, field = 0, haveApp = false, haveField = false
     private var messages = 0, ready = false, over = false, closedHere = false, heard = Date()
     private var waiting: CheckedContinuation<Void, Error>?
+    /// Keys and typing go out one after the other, off the main thread: letters may have to wait for the Deletes before them.
+    private let out = DispatchQueue(label: "tv-keys", qos: .userInteractive)
+    /// The TV's text field, all under this: what it holds as the TV last said (nil: it hasn't, or there's none) and its cursor; what it should
+    /// hold after all that was sent (nil: not known); how many changes were sent, how many the TV has told back (one word for each letter or
+    /// Delete), the last Delete's place among them; when the last change and the last Delete went.
+    private let fieldLock = NSCondition()
+    private var has: String?, hasAt = 0, should: String?
+    private var went = 0, back = 0, cut = 0
+    private var sentAt = Date.distantPast, cutAt = Date.distantPast
 
     /// The TV's remote's fingerprint, to know it's the same TV next time.
     let pin: String
@@ -233,6 +247,7 @@ final class AtvSession: @unchecked Sendable {
         waiting = nil
         lock.unlock()
         line.close()
+        fieldLock.withLock { fieldLock.broadcast() } // nothing more will be told
         if let c {
             c.resume(throwing: why as? AtvError == .notReady ? AtvError.notReady : silent ? AtvError.needsPairing : AtvError.notReady)
         } else if wasReady && !ours {
@@ -277,13 +292,22 @@ final class AtvSession: @unchecked Sendable {
                 haveField = f != 0
             }
             if !name.isEmpty { news(.front(name)) }
-        } else if m.has(22) { // a text field wants typing
+            heard(f != 0 ? try k.msg(2) : nil, fresh: true)
+        } else if m.has(22) { // a text field wants typing, or the TV tells back what was just typed here
             let f = try m.msg(22).msg(2)
             lock.withLock {
                 field = f.num(1)
                 haveField = true
             }
-            news(.typing(value: f.str(2), label: f.str(6)))
+            let mine = fieldLock.withLock { back < went && Date().timeIntervalSince(sentAt) < 1.5 }
+            heard(f, fresh: false)
+            if !mine { news(.typing(value: f.str(2), label: f.str(6))) }
+        } else if m.has(23) { // where its cursor is
+            let at = try m.msg(23).num(3)
+            fieldLock.withLock {
+                hasAt = at
+                fieldLock.broadcast()
+            }
         } else if m.has(21) { // the TV's own typing
             let b = try m.msg(21)
             lock.withLock {
@@ -293,22 +317,107 @@ final class AtvSession: @unchecked Sendable {
         }
     }
 
-    var isOpen: Bool { lock.withLock { !over } }
+    private func heard(_ f: Proto.In?, fresh: Bool) {
+        let value = f?.str(2)
+        fieldLock.withLock {
+            has = value
+            hasAt = f?.num(4) ?? 0
+            if fresh { // its keyboard became the phone's, or another field: from the start
+                back = went
+                should = value
+            } else if back < went { // (never ahead of what was sent: the TV's own changes are told the same way)
+                back += 1
+            }
+            fieldLock.broadcast()
+        }
+        if fresh, let value { typing(from: value) }
+        news(.field(value: value, label: f?.str(6) ?? "", fresh: fresh))
+    }
+
+    /// What the TV's text field holds now: the TV's own word for it, but while a change is on its way (a second at most), and where it says
+    /// there's nothing though there should be (a password's field, maybe): then `assumed`, what it should, after all that was sent.
+    private func holds(_ assumed: String) -> String {
+        fieldLock.withLock {
+            guard let has, has != assumed, !has.isEmpty, Date().timeIntervalSince(sentAt) >= 1 else { return assumed }
+            return has
+        }
+    }
+
+    var isOpen: Bool { lock.withLock { !over && !closedHere } }
 
     /// A key: a short press, or `start` then `end` for a held one.
-    func key(_ code: Int, _ press: Atv.Press = .short) { line.send(Atv.keyMessage(code, press).framed) }
+    func key(_ code: Int, _ press: Atv.Press = .short) { out.async { [self] in send(code, press) } }
 
-    /// A change to the TV's text field: Delete this many times, then add these letters.
-    func edit(_ d: TypeDiff) {
-        for _ in 0..<d.deletes { key(Key.delete) }
+    private func send(_ code: Int, _ press: Atv.Press = .short) { line.send(Atv.keyMessage(code, press).framed) }
+
+    /// What the field holds as far as this iPhone knows (on `out` alone).
+    private var mine = ""
+
+    /// The typing box opened here, with this in it.
+    func typing(from value: String) { out.async { [self] in mine = value } }
+
+    /// The TV's text field to hold this: only what's different goes (Deletes, then letters), after the keys before it.
+    func type(_ want: String) {
+        out.async { [self] in
+            let d = TypeDiff(from: holds(mine), to: want)
+            if !d.isNothing { change(d) }
+            mine = want
+        }
+    }
+
+    /// Waits for the TV to say so; `seconds` at most. Called under `fieldLock`.
+    private func await(_ seconds: Double, _ there: () -> Bool) {
+        let till = Date().addingTimeInterval(seconds)
+        while !there(), !lock.withLock({ over }) { if !fieldLock.wait(until: till) { return } }
+    }
+
+    /// Delete this many times, then add these letters. A cursor left in the middle goes to the end first, and the letters wait for the Deletes:
+    /// the TV takes text sooner than keys.
+    private func change(_ d: TypeDiff) {
+        fieldLock.lock()
+        defer { fieldLock.unlock() }
+        if let has, should == nil || Date().timeIntervalSince(sentAt) >= 1 {
+            should = has
+            back = went
+        }
+        let base = should
+        if let now = has, back >= went, hasAt < now.utf16.count {
+            send(Key.end)
+            self.await(0.4) { has == nil || hasAt >= (has ?? "").utf16.count }
+        }
+        for _ in 0..<d.deletes { send(Key.delete) }
+        // What it says can't be right (a password's field, say): then a moment for the Deletes is all there is.
+        let left = base.flatMap { TypeDiff.without($0, d.deletes) }
+        should = left
+        if d.deletes > 0 {
+            sentAt = Date()
+            cutAt = sentAt
+            went += d.deletes
+            cut = went
+        }
         guard !d.insert.isEmpty else { return }
+        if left != nil {
+            self.await(0.8) { has == nil || back >= cut }
+        } else {
+            let since = Date().timeIntervalSince(cutAt)
+            if since < 0.25 { self.await(0.25 - since) { false } }
+        }
+        if left != nil, let has, back < cut { // it didn't tell them all back: what it says now is what's there
+            should = has + d.insert
+            back = went
+        } else {
+            should = left.map { $0 + d.insert }
+        }
+        went += 1
+        sentAt = Date()
         let (a, f) = lock.withLock { (app, field) }
         line.send(Atv.textMessage(app: a, field: f, d.insert).framed)
     }
 
+    /// After the keys and letters before it.
     func close() {
         lock.withLock { closedHere = true }
-        finish(nil)
+        out.async { [self] in finish(nil) }
     }
 }
 
@@ -318,5 +427,5 @@ enum Key {
     static let back = 4, home = 3, settings = 176
     static let playPause = 85, rewind = 89, forward = 90
     static let volumeUp = 24, volumeDown = 25, mute = 164
-    static let power = 26, enter = 66, delete = 67
+    static let power = 26, enter = 66, delete = 67, end = 123
 }

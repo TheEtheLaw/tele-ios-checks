@@ -261,12 +261,37 @@ final class TalkTests: XCTestCase {
         let asked = await news.wait { $0 == .typing(value: "Blu", label: "Search") }
         XCTAssertTrue(asked)
         _ = try await Self.control("/do?what=clear")
-        var had = ""
-        for t in ["B", "Bl", "Blue", "Bluey", "Blu", "Blu 😀", "Blu سلام"] {
-            session.edit(TypeDiff(from: had, to: t))
-            had = t
-        }
+        _ = try await Self.control("/do?what=typing&value=&label=Name")
+        let empty = await news.wait { $0 == .field(value: "", label: "Name", fresh: true) }
+        XCTAssertTrue(empty)
+        for t in ["B", "Bl", "Blue", "Bluey", "Blu", "Blu 😀", "Blu سلام"] { session.type(t) }
         try await wait("the typing") { $0["field"] as? String == "Blu سلام" && ($0["keys"] as? [String] ?? []).allSatisfy { $0 == "67" } }
+        let asks = news.said.filter { if case .typing = $0 { return true } else { return false } }.count
+        XCTAssertEqual(asks, 2, "told back of what was typed here isn't a field asking for typing")
+        // What a field holds already is known at once, and letters in the place of others come out right: they wait for the Deletes.
+        _ = try await Self.control("/do?what=typing&value=half%20a%20wo&label=Search")
+        let held = await news.wait { $0 == .field(value: "half a wo", label: "Search", fresh: true) }
+        XCTAssertTrue(held)
+        session.type("half a word")
+        session.type("half a worry")
+        try await wait("letters in the place of others") { $0["field"] as? String == "half a worry" }
+        var want = "half a worry"
+        var r = SystemRandomNumberGenerator()
+        for _ in 0..<40 {
+            want.removeLast(Int.random(in: 0...min(4, want.count), using: &r))
+            for _ in 0..<Int.random(in: 0...3, using: &r) { want.append("abcdefghijklmnopqrstuvwxyz ".randomElement(using: &r)!) }
+            session.type(want)
+        }
+        try await wait("forty changes one after the other: \(want)") { $0["field"] as? String == want }
+        // Typed on the TV meanwhile, its cursor left in the middle.
+        _ = try await Self.control("/do?what=typing&value=hello%20there&label=Search")
+        _ = try await Self.control("/do?what=cursor&at=5")
+        _ = try await Self.control("/do?what=letters&value=,")
+        let there = await news.wait { $0 == .field(value: "hello, there", label: "Search", fresh: false) }
+        XCTAssertTrue(there)
+        try await Task.sleep(nanoseconds: 1_100_000_000)
+        session.type("hello, there you")
+        try await wait("on at the end") { $0["field"] as? String == "hello, there you" }
         // The TV's screen off, and on.
         _ = try await Self.control("/do?what=screen&to=off")
         let off = await news.wait { $0 == .ready(on: false) }
@@ -295,6 +320,86 @@ final class TalkTests: XCTestCase {
         XCTAssertTrue(gone)
         XCTAssertFalse(third.isOpen)
         _ = try await Self.control("/do?what=silent&to=off")
+    }
+
+    /// Tele's own text box on the TV and the typing box here, kept the same (`TypeLink`).
+    @MainActor
+    func testTypeLink() async throws {
+        let me = try await paired(), call = call, at = at
+        _ = try await Self.control("/do?what=clear")
+        _ = try await Self.control("/do?what=nobox&on=0")
+        final class Box {
+            var text = "", hint = "", shows = 0, own: Bool?
+        }
+        func link(_ b: Box, _ shown: String = "") -> TypeLink {
+            b.text = shown
+            return TypeLink(.init(look: { try await call.field(at, as: me, after: $0, wait: $1) }, put: { try await call.type(at, as: me, box: $0, $1, $2, $3, go: $4) }),
+                            shown: shown, show: { b.text = $0; b.hint = $1; b.shows += 1 }, own: { b.own = $0 })
+        }
+        func until(_ what: String, _ ok: () -> Bool) async throws {
+            for _ in 0..<100 {
+                if ok() { return }
+                try await Task.sleep(nanoseconds: 30_000_000)
+            }
+            XCTFail(what)
+        }
+        // Half a word on the TV: here at once, and on from there, once.
+        _ = try await Self.control("/do?what=box&value=half%20a%20wo&hint=Search%20Tube")
+        let b = Box(), l = link(b)
+        l.start()
+        try await until("what's on the TV already") { b.text == "half a wo" && b.hint == "Search Tube" && b.own == true }
+        for c in "rd 😀 سلام" {
+            b.text.append(c)
+            l.typed(b.text)
+            try await Task.sleep(nanoseconds: 15_000_000)
+        }
+        try await wait("typed on") { $0["box"] as? String == "half a word 😀 سلام" }
+        XCTAssertEqual(b.shows, 1, "this box was left alone")
+        // Typed on the TV: here too. Changed at the front, its cursor there.
+        _ = try await Self.control("/do?what=letters&value=!")
+        try await until("a letter on the TV") { b.text == "half a word 😀 سلام!" }
+        b.text = "full word 😀 سلام!"
+        l.typed(b.text)
+        try await wait("changed at the front") { $0["box"] as? String == "full word 😀 سلام!" && $0["boxAt"] as? Int == 4 }
+        // Enter: the TV's own Search.
+        XCTAssertTrue(l.go())
+        try await wait("searched") { $0["boxWent"] as? [String] == ["full word 😀 سلام!"] }
+        // None any more: what's typed goes the other way.
+        _ = try await Self.control("/do?what=box")
+        try await until("none") { b.own == false }
+        XCTAssertFalse(l.go())
+        // Another one.
+        _ = try await Self.control("/do?what=box&value=new")
+        try await until("another box") { b.own == true && b.text == "new" }
+        l.close()
+        // Typed before the TV answered; then a hundred letters and Deletes, fast.
+        _ = try await Self.control("/do?what=box&value=the%20")
+        let c = Box(), m = link(c)
+        m.start()
+        c.text = "moon"
+        m.typed("moon")
+        try await until("typed before it answered") { c.text == "the moon" }
+        try await wait("there too") { $0["box"] as? String == "the moon" }
+        let shows = c.shows
+        for _ in 0..<100 {
+            if Int.random(in: 0..<5) == 0, !c.text.isEmpty { c.text.removeLast() } else { c.text.append("abcdefghijklmnopqrstuvwxyz".randomElement()!) }
+            m.typed(c.text)
+            if Int.random(in: 0..<3) == 0 { try await Task.sleep(nanoseconds: UInt64.random(in: 0...8) * 1_000_000) }
+        }
+        m.close() // what was typed last still goes
+        try await wait("all of it") { $0["box"] as? String == c.text }
+        XCTAssertEqual(c.shows, shows)
+        // A Tele from before this.
+        _ = try await Self.control("/do?what=nobox&on=1")
+        let d = Box(), o = link(d)
+        o.start()
+        try await until("a Tele from before") { d.own == false }
+        o.close()
+        _ = try await Self.control("/do?what=nobox&on=0")
+        _ = try await Self.control("/do?what=clear")
+        XCTAssertEqual(TypeLink.cursor(from: "ab😀", to: "ab😃"), 4)
+        XCTAssertEqual(TypeLink.cursor(from: "abcd", to: "abXcd"), 3)
+        XCTAssertEqual(TypeLink.cursor(from: "abcd", to: "ad"), 1)
     }
 
     /// A TV keeps one phone for each name: two that say the same take turns being forgotten; one with a name of its own stays.

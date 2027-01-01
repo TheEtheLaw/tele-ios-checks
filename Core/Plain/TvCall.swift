@@ -92,6 +92,17 @@ struct TvCall: Sendable {
     /// What the TV has to pick from. The first time, the TV takes a moment to gather it.
     func shelf(_ at: Address, as who: Signer) async throws -> Shelf { Shelf(try await call(at, "GET", "/shelf", nil, who, 40)) }
 
+    /// Tele's own text box with the focus (a TV's app from 4.73 on; `refused` with 404 before it): now, or once something changed in it since
+    /// `after`, `wait` seconds at most.
+    func field(_ at: Address, as who: Signer, after: Int, wait: Int) async throws -> TvField {
+        TvField(try await call(at, "GET", "/field?after=\(after)&wait=\(wait)", nil, who, Double(wait) + 8))
+    }
+
+    /// The whole text for that box, its cursor in UTF-16 letters (`go`: then its keyboard's Search key): the box after it.
+    func type(_ at: Address, as who: Signer, box: Int, _ text: String, _ from: Int, _ to: Int, go: Bool) async throws -> TvField {
+        TvField(try await call(at, "POST", "/field", ["id": box, "text": text, "at": from, "to": to, "go": go], who, 8))
+    }
+
     /// What the TV's own search finds in one part of it ("titles", "tube", "live"; `only`: that part is all that's searched, so more of
     /// it). Nothing of it shows on the TV; an older one refuses.
     func find(_ at: Address, as who: Signer, _ words: String, in part: String, only: Bool) async throws -> Finds {

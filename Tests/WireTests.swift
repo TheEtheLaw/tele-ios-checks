@@ -127,6 +127,7 @@ final class WireTests: XCTestCase {
         XCTAssertEqual(diff("🇮🇷", ""), ["1", ""])
         XCTAssertEqual(diff("بِ", "ب"), ["2", "ب"])
         XCTAssertTrue(TypeDiff(from: "a", to: "a").isNothing)
+        XCTAssertEqual([TypeDiff.without("abc", 2), TypeDiff.without("ab😀", 1), TypeDiff.without("a", 2), TypeDiff.without("", 0), TypeDiff.without("سَ", 1)], ["a", "ab", nil, "", "س"])
     }
 
     func testAddresses() {

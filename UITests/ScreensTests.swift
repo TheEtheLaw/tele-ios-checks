@@ -477,8 +477,14 @@ final class ScreensTests: XCTestCase {
 
         // Looked for on the TV, shown here: nothing changes there until an episode's played.
         tab("Browse")
-        write(app.textFields["search"], "lo\n")
+        write(app.textFields["search"], "lo")
         see(app.buttons["Low Tide Radio, 2023"].firstMatch, 12)
+        // Tube isn't looked through before he presses Search (YouTube counts how often it's asked).
+        see(app.buttons["Search Tube for “lo”"].firstMatch, 12)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("21b3 Tube waits")
+        try await state("Tube not asked yet") { !($0["opened"] as? [String] ?? []).contains { $0.hasPrefix("find tube") } }
+        write(app.textFields["search"], "\n")
         see(having("How lo is made, part 1"), 12)
         try await Task.sleep(nanoseconds: 2_000_000_000)
         picture("21c found on the TV")
@@ -500,6 +506,22 @@ final class ScreensTests: XCTestCase {
         picture("22 typing")
         tap(app.buttons["Close"].firstMatch)
         gone(field)
+
+        // Half a word typed on the TV, in Tele's own box: here at once to go on with, and one text on both; then its Search.
+        try await standIn("/do?what=clear")
+        try await standIn("/do?what=box&value=blue%20pl&hint=Search%20Tube")
+        press("Type")
+        see(field, 10)
+        wait(field) { $0.hasPrefix("blue pl ") }
+        picture("22a half a word from the TV")
+        write(field, "anet")
+        try await state("gone on with") { $0["box"] as? String == "blue planet" }
+        try await standIn("/do?what=letters&value=s")
+        wait(field) { $0.hasPrefix("blue planets") }
+        write(field, "\n")
+        gone(field)
+        try await state("searched for there") { $0["boxWent"] as? [String] == ["blue planets"] && ($0["keys"] as? [String] ?? []).allSatisfy { $0 != "67" && $0 != "66" } }
+        try await standIn("/do?what=box")
 
         // The TVs' page.
         tab("TVs")

@@ -349,8 +349,8 @@ final class HomeModel: ObservableObject {
 
     // MARK: - This iPhone's screen
 
-    /// Whether this iPhone's screen is on that TV, or on its way to it.
-    func shows(on t: Tv?) -> Bool { show.on && show.tv == t?.id }
+    /// Whether this iPhone's screen is on that TV, or on its way to it. (`showing` clears `show` once it's over; how old `show` itself is says nothing.)
+    func shows(on t: Tv?) -> Bool { !show.tv.isEmpty && show.tv == t?.id }
 
     /// How it is now, as the piece that sends the screen says.
     private func showing() {

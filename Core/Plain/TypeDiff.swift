@@ -17,6 +17,20 @@ struct TypeDiff: Equatable {
 
     var isNothing: Bool { deletes == 0 && insert.isEmpty }
 
+    /// What's left of a text after this many Deletes; nil: it hasn't that many.
+    static func without(_ s: String, _ deletes: Int) -> String? {
+        var left = Array(s), n = deletes
+        while n > 0 {
+            guard let c = left.popLast() else { return nil }
+            n -= presses(c)
+            if n < 0 { // part of a letter made of several marks
+                left.append(Character(String(String.UnicodeScalarView(c.unicodeScalars.dropLast(presses(c) + n)))))
+                n = 0
+            }
+        }
+        return String(left)
+    }
+
     /// How many Deletes take one letter off on Android: an emoji goes whole, however it's made up; any other letter goes one
     /// mark at a time (a Persian letter with a vowel sign takes two).
     private static func presses(_ c: Character) -> Int {

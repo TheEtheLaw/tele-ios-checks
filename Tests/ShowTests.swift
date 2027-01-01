@@ -136,6 +136,13 @@ final class ShowTests: XCTestCase {
             XCTAssertGreaterThan(took["pictures"] as? Int ?? 0, 110)
             XCTAssertGreaterThan(took["packets"] as? Int ?? 0, 300)
             XCTAssertGreaterThan(took["wholes"] as? Int ?? 0, 3) // one for each size, and the one the TV asks for
+            var said = [String]() // its numbers, once, for the TV's notes
+            for _ in 0..<50 where said.count <= round {
+                said = (try await state()["log"] as? [String] ?? []).filter { $0.contains("says: screen: 8") || $0.contains("says: screen: 1") }
+                try await Task.sleep(nanoseconds: 100_000_000)
+            }
+            XCTAssertEqual(said.count, round + 1, "\(said)")
+            print("show: \(said.last ?? "")")
             // A screen that doesn't move: it says it's there.
             s.rests(true)
             try await wait("dark") { $0["rests"] as? Int == 1 && $0["here"] as? Int ?? 0 > 1 }

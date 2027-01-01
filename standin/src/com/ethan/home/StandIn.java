@@ -221,6 +221,12 @@ public final class StandIn implements PhoneServer.Tv {
         return old ? null : screen.open(pair, asked, mostW, mostH, hevc); // (from before 4.72 it isn't there)
     }
 
+    /** (4.73) Tele's own text box; {@code noBox}: a Tele from before it. */
+    private volatile boolean noBox;
+
+    public JSONObject field(long after, long waitMs) { return old || noBox ? null : StandInField.IT.look(after, waitMs); }
+    public JSONObject type(String phoneName, int id, String text, int at, int to, boolean go) { return old || noBox ? null : StandInField.IT.put(id, text, at, to, go); }
+
     public String id() { return id; }
     public String name() { return name; }
     public int appVersion() { return 7; }
@@ -271,6 +277,7 @@ public final class StandIn implements PhoneServer.Tv {
                         .put("film", tv.film).put("at", tv.film < 0 ? 0 : tv.at()).put("paused", tv.paused).put("arts", tv.arts).put("shelves", tv.shelves).put("screen", tv.screen.state());
             }
             remote.state(o);
+            StandInField.IT.state(o);
             answer(x, o);
         });
         control.createContext("/do", x -> {
@@ -292,6 +299,10 @@ public final class StandIn implements PhoneServer.Tv {
                 tv.mostH = Integer.parseInt(q.get("h"));
             } else if ("close".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.CLOSED, 0);
             else if ("slower".equals(what)) tv.screen.say(com.ethan.link.ScreenWire.SLOWER, Integer.parseInt(q.get("bits")));
+            else if ("nobox".equals(what)) tv.noBox = "1".equals(q.get("on"));
+            else if ("box".equals(what)) StandInField.IT.open(q.get("value"), q.getOrDefault("hint", "Search Tube"), true); // Tele's own box (no value: none any more)
+            else if ("letters".equals(what)) StandInField.IT.insert(q.get("value")); // typed on the TV
+            else if ("cursor".equals(what)) StandInField.IT.move(Integer.parseInt(q.get("at")));
             else if ("left".equals(what)) tv.left = Integer.parseInt(q.get("min"));
             else if ("clear".equals(what)) synchronized (tv) {
                 tv.opened.clear();

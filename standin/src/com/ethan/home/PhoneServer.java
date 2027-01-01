@@ -124,6 +124,19 @@ final class PhoneServer {
             return null;
         }
 
+        /**
+         * (4.73) Tele's own text box with the focus, for a phone that types ({@link TypeBox}): {n, open, id, text, at, to, hint}; not before it
+         * changed since {@code after}, or {@code waitMs} passed. Null: this TV can't say.
+         */
+        default JSONObject field(long after, long waitMs) {
+            return null;
+        }
+
+        /** (4.73) A phone's text for that box, whole ({@code go}: then its keyboard's Search key): the box after it, as {@link #field}. */
+        default JSONObject type(String phoneName, int id, String text, int at, int to, boolean go) {
+            return null;
+        }
+
         /** The phones paired so far (read once, at start), and saving them after a change. */
         Collection<Phone> load();
 
@@ -156,7 +169,7 @@ final class PhoneServer {
     LongSupplier clock = System::currentTimeMillis;
     private final Map<String, Phone> phones = new LinkedHashMap<>();
     private final Map<String, Long> nonces = new HashMap<>();
-    private final ExecutorService pool = HavenBitmaps.plain(6, "phone-link"); // (2.78) never a crash for a late task; (4.66) six: pictures beside the rest
+    private final ExecutorService pool = HavenBitmaps.plain(8, "phone-link"); // (2.78) never a crash for a late task; (4.66) pictures beside the rest; (4.73) a phone that types waits on one
     private ServerSocket socket;
     private Pairing pairing;
     private long lastStart;
@@ -435,6 +448,22 @@ final class PhoneServer {
                 o = tv.find(words, query(r, "in"), "1".equals(query(r, "only")));
             } else {
                 o = tv.title(cap(query(r, "id"), 80), number(query(r, "season")));
+            }
+            if (o == null) json(out, 404, obj("error", "gone"));
+            else json(out, 200, o);
+        } else if ("/field".equals(p) && ("GET".equals(m) || "POST".equals(m))) { // (4.73)
+            Phone phone = known(r, out);
+            if (phone == null) return;
+            JSONObject o;
+            if ("GET".equals(m)) {
+                long after = 0;
+                try {
+                    after = Long.parseLong(query(r, "after"));
+                } catch (NumberFormatException ignored) { } // the box as it is now
+                o = tv.field(after, number(query(r, "wait")) * 1000L);
+            } else {
+                JSONObject b = body(r);
+                o = tv.type(phone.name, b.optInt("id", -1), b.optString("text", ""), b.optInt("at", 0), b.optInt("to", 0), b.optBoolean("go", false));
             }
             if (o == null) json(out, 404, obj("error", "gone"));
             else json(out, 200, o);

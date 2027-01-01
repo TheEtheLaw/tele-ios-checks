@@ -101,12 +101,11 @@ struct BrowseView: View {
             }
             .scrollIndicators(.hidden)
             .padding(.top, 14)
+            if nothing {
+                note(lost.map { "Couldn’t reach \($0). Is it on, and is this iPhone on its Wi-Fi?" } ?? (finding.waits("tube") ? "No movies, shows or channels by that name." : "Nothing by that name."))
+            }
             VStack(alignment: .leading, spacing: 0) { ForEach(finding.kind.parts, id: \.self) { part($0) } }
                 .opacity(finding.old ? 0.4 : 1)
-            if nothing {
-                let lost = finding.got.values.contains { $0.finds != nil } ? nil : finding.got.values.first { $0.away }?.tv.name
-                note(lost.map { "Couldn’t reach \($0). Is it on, and is this iPhone on its Wi-Fi?" } ?? "Nothing by that name.")
-            }
         } else if !finding.isLink, remote.tv?.sendOnly == false {
             note("\(tvName) can’t look things up for a phone yet: it needs the newest Tele. The line above sends your words to it.")
         }
@@ -120,10 +119,27 @@ struct BrowseView: View {
                     if r.kind == .poster { finding.open(i, from: g.tv) } else { home.play(i.id, i.title) }
                 }
             }
+        } else if finding.waits(p) {
+            if !nothing || lost == nil { tubeLine } // (out of reach, Tube is no nearer)
         } else if p == "titles" {
             waiting(finding.kind == .shows ? "Shows" : "Movies", 108, 162, 4)
-        } else if p == "tube+" {
+        } else if p.hasPrefix("tube") {
             waiting("Tube", 200, 112, 3)
+        }
+    }
+
+    /// Where Tube's rows go, before he presses Search: a button that does.
+    @ViewBuilder private var tubeLine: some View {
+        if !finding.words.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Tube").font(.headline.weight(.bold)).foregroundStyle(Look.text).padding(.leading, 20).accessibilityAddTraits(.isHeader)
+                Button("Search Tube for “\(finding.words)”") {
+                    focused = false
+                    finding.searchTube()
+                }
+                .buttonStyle(Pill()).lineLimit(1).truncationMode(.middle).padding(.horizontal, 18)
+            }
+            .padding(.top, 20)
         }
     }
 
@@ -146,7 +162,14 @@ struct BrowseView: View {
         .accessibilityHidden(true)
     }
 
-    private var nothing: Bool { finding.done && finding.kind.parts.allSatisfy { p in !(finding.got[p]?.finds?.rows ?? []).contains { shows($0) } } }
+    /// What was asked for came back, and there's nothing in it (Tube may still wait for Search).
+    private var nothing: Bool {
+        guard finding.done, finding.kind != .tube || !finding.waits("tube") else { return false }
+        return finding.kind.parts.allSatisfy { p in !(finding.got[p]?.finds?.rows ?? []).contains { shows($0) } }
+    }
+
+    /// The TV that couldn't be reached, when none could.
+    private var lost: String? { finding.got.values.contains { $0.finds != nil } ? nil : finding.got.values.first { $0.away }?.tv.name }
 
     private func note(_ words: String) -> some View {
         Text(words).font(.subheadline).foregroundStyle(Look.sub).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.top, 24)

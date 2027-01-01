@@ -30,8 +30,10 @@ final class Finding: ObservableObject {
     @Published private(set) var titles = [TitleModel]()
 
     weak var home: HomeModel?
+    /// The words he pressed Search for: only those are looked for on Tube (YouTube counts how often it's asked).
+    @Published private(set) var searched = ""
     private var cant = Set<String>(), asked = Set<String>()
-    private var wait: Task<Void, Never>?, tube: Task<Void, Never>?
+    private var wait: Task<Void, Never>?
 
     var trimmed: String { typed.trimmingCharacters(in: .whitespacesAndNewlines) }
     var isLink: Bool { Finds.isLink(trimmed) }
@@ -39,11 +41,13 @@ final class Finding: ObservableObject {
     /// is sent as it is, by Enter too.
     var able: Bool { (home?.tvs ?? []).contains { !$0.sendOnly && !cant.contains($0.id) } }
     /// Everything asked for came back.
-    var done: Bool { !words.isEmpty && !old && kind.parts.allSatisfy { got[$0] != nil } }
+    var done: Bool { !words.isEmpty && !old && kind.parts.allSatisfy { got[$0] != nil || waits($0) } }
+
+    /// Tube, for words he hasn't pressed Search for yet.
+    func waits(_ part: String) -> Bool { part.hasPrefix("tube") && words != searched }
 
     private func changed() {
         wait?.cancel()
-        tube?.cancel()
         if !trimmed.isEmpty { home?.answer = nil } // it was to the last words
         guard !trimmed.isEmpty, !isLink else {
             words = ""
@@ -58,7 +62,7 @@ final class Finding: ObservableObject {
         }
     }
 
-    /// Looks for what's typed now. `now`: he pressed Search, so YouTube is asked at once too.
+    /// Looks for what's typed now. `now`: he pressed Search, so Tube is looked through too.
     func look(now: Bool = false) {
         wait?.cancel()
         let s = trimmed
@@ -69,7 +73,14 @@ final class Finding: ObservableObject {
             asked = []
             ask()
         }
-        if now, kind == .all { ask("tube") }
+        if now { searchTube() }
+    }
+
+    /// Search pressed (on the keyboard, or where Tube's rows go): Tube is looked through for these words too.
+    func searchTube() {
+        guard !words.isEmpty, words != searched else { return }
+        searched = words
+        ask()
     }
 
     /// Another TV is the one in use: looked for there.
@@ -84,17 +95,7 @@ final class Finding: ObservableObject {
 
     private func ask() {
         guard !words.isEmpty, able else { return }
-        for p in kind.parts {
-            if p != "tube" {
-                ask(p)
-            } else { // YouTube isn't asked at each pause in his typing: once he has stopped
-                tube?.cancel()
-                tube = Task { [weak self] in
-                    try? await Task.sleep(nanoseconds: 850_000_000)
-                    if !Task.isCancelled { self?.ask("tube") }
-                }
-            }
-        }
+        for p in kind.parts where !waits(p) { ask(p) }
     }
 
     private func ask(_ part: String) {

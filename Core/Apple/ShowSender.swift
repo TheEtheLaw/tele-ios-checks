@@ -34,6 +34,9 @@ final class ShowSender: @unchecked Sendable {
     private var beat: DispatchSourceTimer?
     private var rate = 0, quietFrom = 0.0, dark = false
     private var sent = 0, sounds = 0
+    /// Where the TV is, and how it's gone so far, for its notes.
+    private var spot: Address?
+    private var told = false, held: CGImagePropertyOrientation?
 
     /// `over` is told once, on a queue of its own.
     init(_ tv: Tv, as who: TvCall.Signer, seen: @escaping () -> Void, over: @escaping (End) -> Void) {
@@ -64,8 +67,11 @@ final class ShowSender: @unchecked Sendable {
                     r = try await TvLink.call.screen(at, as: who, nonce: nonce)
                 }
                 let up = ScreenWire.key(who.key, phone: nonce, tv: r.nonce, mine: true), down = ScreenWire.key(who.key, phone: nonce, tv: r.nonce, mine: false)
-                let host = at.host
-                queue.async { self.open(host, r, up, down) }
+                let found = at
+                queue.async {
+                    self.spot = found
+                    self.open(found.host, r, up, down)
+                }
             } catch LinkError.refused(let status, _) where status == 404 {
                 end(.cant("Tele on \(tv.name) is too old for this. It updates by itself within a day."))
             } catch { end(.cant(Words.why(error, tv.name))) }
@@ -112,7 +118,12 @@ final class ShowSender: @unchecked Sendable {
         let t = DispatchSource.makeTimerSource(queue: queue)
         t.schedule(deadline: .now() + 1, repeating: 0.5)
         t.setEventHandler { [weak self] in
-            guard let self, !self.ended, !self.sending, Self.now - self.lastSent > 0.9 else { return }
+            guard let self, !self.ended else { return }
+            if !self.told, self.sent > 90 {
+                self.told = true
+                self.note(self.numbers)
+            }
+            guard !self.sending, Self.now - self.lastSent > 0.9 else { return }
             self.waiting?.say(ScreenWire.Mine.here, now: Self.now)
             self.send()
         }
@@ -127,6 +138,7 @@ final class ShowSender: @unchecked Sendable {
         queue.sync { // (the picture is iOS's own again after this)
             guard !ended, let encoder, let p = CMSampleBufferGetImageBuffer(b) else { return }
             if dark { rest(false) }
+            self.held = held
             // (ReplayKit calls it "left" when the top of what's seen is on the picture's left.)
             let turn: ShowEncoder.Turn = switch held {
             case .left, .leftMirrored: .clockwise
@@ -235,7 +247,9 @@ final class ShowSender: @unchecked Sendable {
         guard !ended else { return }
         ended = true
         let why = bye && how == .line ? End.here : how // (the TV closes the line at the goodbye)
-        Self.log.info("over: \(String(describing: why), privacy: .public); \(self.encoder?.name ?? "no encoder", privacy: .public); \(self.sent) pictures, \(self.waiting?.left ?? 0) left out, \(self.sounds) packets of sound")
+        let last = "over (\(why)): \(numbers)"
+        Self.log.info("\(last, privacy: .public)")
+        if why != .here { note(last) }
         beat?.cancel()
         line?.cancel()
         encoder?.close()
@@ -243,6 +257,18 @@ final class ShowSender: @unchecked Sendable {
         waiting = nil
         let tell = over
         DispatchQueue.global().async { tell(why) }
+    }
+
+    /// How it goes, in numbers.
+    private var numbers: String {
+        "\(encoder?.name ?? "no encoder yet"), held \(held.map { "\($0.rawValue)" } ?? "?"), \(sent) pictures, \(waiting?.left ?? 0) left out, \(sounds) packets of sound at \(rate) Hz"
+    }
+
+    /// A line for the TV's own notes: an iPhone's can't be looked at, and what went wrong is seen there.
+    private func note(_ s: String) {
+        guard let spot else { return }
+        let who = who
+        Task { try? await TvLink.call.note(spot, as: who, "screen: " + s) }
     }
 
     // MARK: - Sound, as the TV takes it

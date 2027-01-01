@@ -38,7 +38,7 @@ final class RemoteModel: ObservableObject {
     /// The app that's up on the TV (its package).
     @Published private(set) var front = ""
     @Published var typing: Typing?
-    @Published var typed = "" { didSet { if typing != nil, !quiet { soon() } } }
+    @Published var typed = "" { didSet { if typing != nil, !quiet, typed != oldValue { changed() } } }
     /// The demo TV, when that's the TV.
     @Published private(set) var demo: DemoTv?
 
@@ -48,8 +48,6 @@ final class RemoteModel: ObservableObject {
     /// Goes up with every new try or TV, so that news from an old one is left alone.
     private var turn = 0
     private var retry: Task<Void, Never>?, saying: Task<Void, Never>?, typingSoon: Task<Void, Never>?, stillTyping: Task<Void, Never>?
-    /// What the TV's text field holds, as far as this iPhone knows.
-    private var fieldHas = ""
     private var sent = 0
     private var lastNote = ""
 
@@ -96,6 +94,7 @@ final class RemoteModel: ObservableObject {
 
     private func drop() {
         turn += 1
+        tvField = nil
         retry?.cancel()
         saying?.cancel()
         stepping?.cancel()
@@ -178,6 +177,10 @@ final class RemoteModel: ObservableObject {
             }
             home?.reload()
         }
+        if typing != nil, goes == .other { // typed while it wasn't there
+            s.typing(from: gone)
+            sendTyped()
+        }
         note("remote: connected to \([s.maker, s.model].filter { !$0.isEmpty }.joined(separator: " ")), its remote \(s.version)")
         // While the remote is open, the TV hears it every 20 s: the iPhone is the TV's keyboard in every app.
         saying = Task { [weak self] in
@@ -232,7 +235,9 @@ final class RemoteModel: ObservableObject {
         case .volume(let level, let max, let muted):
             loud(Volume(level: level, max: Swift.max(0, max), muted: muted))
         case .typing(let value, let label):
-            openTyping(value, label)
+            if Date().timeIntervalSince(typingClosed) > 0.7 { openTyping(value, label) } // (not by what was typed as it closed)
+        case .field(let value, let label, let fresh):
+            fieldSaid(value, label, fresh)
         case .front(let app):
             if app != front {
                 front = app
@@ -311,17 +316,32 @@ final class RemoteModel: ObservableObject {
 
     // MARK: - Typing
 
-    /// Opens the typing box: by the TV (its text field wants typing, `value` is what's in it), or by the button.
-    func openTyping(_ value: String = "", _ label: String = "") {
-        guard let t = tv, !t.sendOnly else { return }
-        if typing == nil || value != fieldHas { // the same field again, with what it's known to hold: what's typed here stays
-            fieldHas = value
-            quiet = true
-            typed = value
-            quiet = false
-        }
-        typing = Typing(label: label.trimmingCharacters(in: .whitespacesAndNewlines))
-        demo?.type(value)
+    /// Where what's typed goes: Tele's own text box on the TV, over the phone link (`TypeLink`: what's in it shows here at once, and the two stay the
+    /// same), or another app's, through the TV's remote service. Asked as the box opens, and held for that moment.
+    private enum Where { case asking, tele, other }
+
+    private var goes = Where.other
+    private var tele: TypeLink?
+    /// Goes up with every typing box opened or closed here, so that news for an old one is left alone.
+    private var box = 0
+    /// What the TV's remote service says its text field holds (nil: nothing said, or none has the focus), its name, and whether that was said of
+    /// another field than before, not as a change told back.
+    private var tvField: (value: String, label: String, fresh: Bool)?
+    /// What's typed has gone to the TV's remote service as far as this.
+    private var gone = ""
+    private var typedAt = Date.distantPast, typingClosed = Date.distantPast
+    private var asking: Task<Void, Never>?, adopting: Task<Void, Never>?
+
+    /// Opens the typing box: by the TV (its text field wants typing, `value` is what's in it), or by the button (nil: what the TV said last).
+    func openTyping(_ value: String? = nil, _ label: String = "") {
+        guard let t = tv, !t.sendOnly, typing == nil else { return } // (open: it's kept the same by itself)
+        let v = value ?? tvField?.value ?? "", l = value == nil ? tvField?.label ?? "" : label
+        gone = v
+        typedAt = .distantPast
+        session?.typing(from: v)
+        typing = Typing(label: "")
+        write(v, l)
+        demo?.type(v)
         stillTyping?.cancel()
         stillTyping = Task { [weak self] in
             while !Task.isCancelled {
@@ -330,21 +350,113 @@ final class RemoteModel: ObservableObject {
                 try? await Task.sleep(nanoseconds: 20_000_000_000)
             }
         }
+        askBox(t, v)
     }
 
     func closeTyping() {
         guard typing != nil else { return }
+        if goes == .asking { goes = .other }
         sendTyped()
+        tele?.close()
+        tele = nil
+        box += 1
+        asking?.cancel()
+        adopting?.cancel()
         typing = nil
+        typingClosed = Date()
         stillTyping?.cancel()
         if let tv { tellHome(tv) { try await TvLink.call.typing($0, as: $1, false) } }
     }
 
-    /// The keyboard's own Go key: Enter on the TV.
+    /// The keyboard's own Go key: the box's own Search on the TV, or Enter in another app.
     func enterTyped() {
-        sendTyped()
-        press(Key.enter)
+        if tele?.go() != true {
+            if goes == .asking { otherWay() }
+            sendTyped()
+            press(Key.enter)
+        }
         closeTyping()
+    }
+
+    /// Whether the text box with the focus on the TV is Tele's own, and what's in it.
+    private func askBox(_ t: Tv, _ shown: String) {
+        asking?.cancel()
+        guard !t.isDemo else {
+            goes = .other
+            return
+        }
+        goes = .asking
+        box += 1
+        let mine = box
+        let who = TvLink.signer(t), at = t.address, call = TvLink.call
+        let link = TypeLink(.init(look: { try await call.field(at, as: who, after: $0, wait: $1) }, put: { try await call.type(at, as: who, box: $0, $1, $2, $3, go: $4) }),
+                            shown: shown) { [weak self] text, hint in
+            guard let self, self.box == mine else { return }
+            self.gone = text
+            self.write(text, hint)
+        } own: { [weak self] yes in
+            guard let self, self.box == mine else { return }
+            if yes {
+                self.goes = .tele
+                self.asking?.cancel()
+                self.typingSoon?.cancel()
+            } else {
+                if self.goes == .tele { self.gone = Straight.text(self.typed) } // (all of it went to Tele's box)
+                self.otherWay()
+            }
+        }
+        tele = link
+        link.start()
+        asking = Task { [weak self] in // the TV doesn't say in time whether it's Tele's: what he typed goes the other way
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            if !Task.isCancelled, let self, self.goes == .asking { self.otherWay() }
+        }
+    }
+
+    private func otherWay() {
+        goes = .other
+        asking?.cancel()
+        if typing != nil, Straight.text(typed) != gone { soon() } // typed while the TV was asked
+    }
+
+    /// Words in the typing box that he didn't type here.
+    private func write(_ text: String, _ label: String) {
+        quiet = true
+        if typed != text { typed = text }
+        quiet = false
+        let l = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !l.isEmpty { typing?.label = l }
+    }
+
+    /// He typed here.
+    private func changed() {
+        typedAt = Date()
+        tele?.typed(Straight.text(typed))
+        if goes == .other { soon() }
+    }
+
+    /// What the TV's remote service says of its text field. Typed on the TV meanwhile, in an app, or the focus went on to its next field (a
+    /// password after a name): the box here shows that once he isn't typing. What the TV says back of his own letters changes nothing.
+    private func fieldSaid(_ value: String?, _ label: String, _ fresh: Bool) {
+        tvField = value.map { (value: $0, label: label, fresh: fresh) }
+        guard typing != nil, goes == .other else { return }
+        adopting?.cancel()
+        adopting = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: fresh ? 30_000_000 : 120_000_000)
+            while !Task.isCancelled {
+                guard let self, self.typing != nil, self.goes == .other, let f = self.tvField, !f.value.isEmpty || f.fresh else { return }
+                let wait = (f.fresh ? 0.4 : 1.2) - Date().timeIntervalSince(self.typedAt)
+                if wait <= 0 {
+                    if f.value != Straight.text(self.typed) {
+                        self.gone = f.value
+                        self.session?.typing(from: f.value)
+                        self.write(f.value, f.label)
+                    }
+                    return
+                }
+                try? await Task.sleep(nanoseconds: UInt64((wait + 0.05) * 1_000_000_000))
+            }
+        }
     }
 
     /// What's typed goes a moment after the last letter, so a word typed fast goes in a few pieces, not one per letter.
@@ -358,18 +470,19 @@ final class RemoteModel: ObservableObject {
 
     private func sendTyped() {
         typingSoon?.cancel()
-        let typed = Straight.text(self.typed)
-        let d = TypeDiff(from: fieldHas, to: typed)
-        guard !d.isNothing else { return }
+        guard goes == .other else { return }
+        let now = Straight.text(typed)
+        guard now != gone else { return }
+        tele?.wentElsewhere()
         if let demo {
-            demo.type(typed)
+            demo.type(now)
         } else if let session {
-            session.edit(d)
-            sent += d.deletes + (d.insert.isEmpty ? 0 : 1)
+            session.type(now)
+            sent += 1
         } else {
-            return connect()
+            return connect() // (it goes once the TV's there)
         }
-        fieldHas = typed
+        gone = now
     }
 
     // MARK: - Telling the TV

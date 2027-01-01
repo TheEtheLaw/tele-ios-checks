@@ -46,9 +46,19 @@ public final class StandInRemote {
     /** The phones paired, each one's certificate and the name in it. As Google's service does, one is kept for each name. */
     private final Map<String, String> paired = new ConcurrentHashMap<>();
     private final List<String> keys = new ArrayList<>();
-    private volatile String code = "", field = "", label = "", client = "";
-    private volatile boolean on = true, muted, wantsTyping, silent;
+    private volatile String code = "", client = "";
+    private volatile boolean on = true, muted, silent;
     private volatile int volume = 35, fieldCounter = 9;
+    /**
+     * Its text field, as the Shield's remote service has it (check 736): text goes in at once, keys a moment later, and each change is told
+     * back; another field (or the phone made the TV's keyboard) is said with the app that's up.
+     */
+    private final com.ethan.home.StandInField field = com.ethan.home.StandInField.IT;
+    private final java.util.concurrent.ScheduledExecutorService keysLater = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "keys-later");
+        t.setDaemon(true);
+        return t;
+    });
     private volatile OutputStream session;
     private volatile Socket sessionSocket;
     private final List<ServerSocket> open = new ArrayList<>();
@@ -57,6 +67,14 @@ public final class StandInRemote {
         this.name = name;
         this.plain = plain;
         id = AtvCert.make("atvremote-tv");
+        field.heard = fresh -> {
+            OutputStream out = session;
+            if (out == null) return;
+            try {
+                if (fresh) app(out);
+                else if (field.there()) send(out, new Proto.Out().msg(22, new Proto.Out().msg(2, fieldNow())));
+            } catch (IOException ignored) { } // the phone went
+        };
         ServerSocket pair = listen(pairPort), remote = listen(remotePort);
         open.add(pair);
         open.add(remote);
@@ -69,6 +87,16 @@ public final class StandInRemote {
                 run("session", () -> session(s));
             }
         });
+    }
+
+    private Proto.Out fieldNow() {
+        int at = field.at();
+        return new Proto.Out().num(1, ++fieldCounter).str(2, field.text()).num(3, at).num(4, at).num(5, 1).str(6, field.hint());
+    }
+
+    /** The app that's up, and its text field when one has the focus. */
+    private void app(OutputStream out) throws IOException {
+        send(out, new Proto.Out().msg(20, new Proto.Out().msg(1, new Proto.Out().num(1, 5).str(12, "com.ethan.home")).msg(2, field.there() ? fieldNow() : new Proto.Out())));
     }
 
     private interface Job {
@@ -177,7 +205,7 @@ public final class StandInRemote {
             sessionSocket = sock;
             send(out, new Proto.Out().msg(40, new Proto.Out().bool(1, on)));
             volume(out);
-            send(out, new Proto.Out().msg(20, new Proto.Out().msg(1, new Proto.Out().num(1, 5).str(12, "com.ethan.home")).msg(2, new Proto.Out())));
+            app(out);
             sock.setSoTimeout(500);
             long last = System.currentTimeMillis();
             while (true) {
@@ -201,9 +229,15 @@ public final class StandInRemote {
             int key = (int) m.msg(10).num(1), how = (int) m.msg(10).num(2);
             synchronized (this) {
                 keys.add(key + (how == 1 ? " down" : how == 2 ? " up" : ""));
-                if (key == 67 && !field.isEmpty()) field = field.substring(0, field.offsetByCodePoints(field.length(), -1));
             }
             if (how == 2) return;
+            if (key == 67) keysLater.schedule(field::delete, 15, java.util.concurrent.TimeUnit.MILLISECONDS);
+            else if (key == 123) keysLater.schedule(() -> {
+                field.move(field.text().length());
+                try {
+                    send(out, new Proto.Out().msg(23, new Proto.Out().num(2, field.at()).num(3, field.at())));
+                } catch (IOException ignored) { } // the phone went
+            }, 15, java.util.concurrent.TimeUnit.MILLISECONDS);
             if (onKey != null) onKey.accept(key);
             if (key == 24 || key == 25) {
                 volume = Math.max(0, Math.min(100, volume + (key == 24 ? 5 : -5)));
@@ -217,10 +251,10 @@ public final class StandInRemote {
             }
         } else if (m.has(21)) {
             Proto.In b = m.msg(21);
-            synchronized (this) {
-                if (b.num(1) != 5 || b.num(2) != fieldCounter) keys.add("typed with the wrong counters " + b.num(1) + " " + b.num(2));
-                field += b.msg(3).msg(2).str(3);
+            synchronized (this) { // (several changes may be on their way: the count it had a moment ago will do)
+                if (b.num(1) != 5 || b.num(2) > fieldCounter || b.num(2) < fieldCounter - 60) keys.add("typed with the wrong counters " + b.num(1) + " " + b.num(2));
             }
+            field.insert(b.msg(3).msg(2).str(3));
         }
     }
 
@@ -235,7 +269,7 @@ public final class StandInRemote {
     }
 
     public synchronized void state(JSONObject o) {
-        o.put("remoteCode", code).put("remotes", paired.size()).put("remoteNames", new JSONArray(new java.util.TreeSet<>(paired.values()))).put("client", client).put("keys", new JSONArray(keys)).put("field", field)
+        o.put("remoteCode", code).put("remotes", paired.size()).put("remoteNames", new JSONArray(new java.util.TreeSet<>(paired.values()))).put("client", client).put("keys", new JSONArray(keys)).put("field", field.text())
                 .put("on", on).put("volume", volume).put("muted", muted);
     }
 
@@ -245,10 +279,8 @@ public final class StandInRemote {
             OutputStream out = session;
             switch (what) {
                 case "typing":
-                    fieldCounter++;
-                    field = q.getOrDefault("value", "");
-                    label = q.getOrDefault("label", "");
-                    if (out != null) send(out, new Proto.Out().msg(22, new Proto.Out().msg(2, new Proto.Out().num(1, fieldCounter).str(2, field).str(6, label))));
+                    field.open(q.getOrDefault("value", ""), q.getOrDefault("label", ""), false);
+                    if (out != null) send(out, new Proto.Out().msg(22, new Proto.Out().msg(2, fieldNow())));
                     break;
                 case "screen":
                     on = "on".equals(q.get("to"));
@@ -273,8 +305,8 @@ public final class StandInRemote {
                 case "clear":
                     synchronized (this) {
                         keys.clear();
-                        field = "";
                     }
+                    field.clear();
                     break;
                 default:
                     break;
