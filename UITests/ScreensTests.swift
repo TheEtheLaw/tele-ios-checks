@@ -12,6 +12,7 @@ final class ScreensTests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-fresh"]
+        try await standIn("/do?what=remoteup") // (whatever the test before this one left)
     }
 
     private func picture(_ name: String) {
@@ -430,6 +431,7 @@ final class ScreensTests: XCTestCase {
         try await standIn("/do?what=forget")
         try await standIn("/do?what=newremote")
         try await standIn("/do?what=clear")
+        try await standIn("/do?what=play&film=-1") // nothing on: the page says how it is with the TV
         app.launch()
         try await pairLivingRoom(remote: true)
         wait(line, 15) { !$0.contains("Connecting") }

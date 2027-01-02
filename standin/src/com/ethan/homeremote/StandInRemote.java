@@ -84,6 +84,7 @@ public final class StandInRemote {
 
     /** Listens (again): a TV's remote comes up a while after the TV. */
     private void up() throws Exception {
+        for (ServerSocket s : open) if (!s.isClosed()) return; // (it's up)
         ServerSocket pair = listen(pairPort), remote = listen(remotePort);
         open.clear();
         open.add(pair);

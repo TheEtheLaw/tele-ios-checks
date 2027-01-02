@@ -51,6 +51,9 @@ final class PhoneServer {
 
         byte[] app();
 
+        /** (4.83) A phone this TV knows opened Tele (said hello): a good moment to look for a newer phone app. Never waits. */
+        default void phoneHere() { }
+
         /** The page a phone's browser gets at /phone, having come to {@code hostPort}. */
         String page(String hostPort);
 
@@ -391,6 +394,7 @@ final class PhoneServer {
                 put(o, "paired", known);
                 if (known) put(o, "kind", tv.kind());
                 if (known && tv.screens() > 0) put(o, "screen", tv.screens()); // (4.72) this phone's screen can show here
+                if (who instanceof Phone) tv.phoneHere(); // (4.83)
                 JSONObject l = who instanceof Phone ? later(((Phone) who).id) : null;
                 if (l != null) put(o, "later", l);
             }

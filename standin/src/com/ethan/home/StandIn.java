@@ -298,7 +298,7 @@ public final class StandIn implements PhoneServer.Tv {
             else if ("clock".equals(what)) offset[0] = Long.parseLong(q.get("ms"));
             else if ("play".equals(what)) tv.play(Integer.parseInt(q.get("film")), Long.parseLong(q.getOrDefault("at", "0")));
             else if ("old".equals(what)) tv.old = "1".equals(q.get("on"));
-            else if ("noremote".equals(what)) tv.samsung = true;
+            else if ("noremote".equals(what) || "remoteup".equals(what)) tv.samsung = "noremote".equals(what);
             else if ("seals".equals(what)) link.seals = "1".equals(q.get("on")); // (4.82) 0: a TV from before, which takes no encrypted requests
             else if ("game".equals(what)) tv.game = "1".equals(q.get("on"));
             else if ("hevc".equals(what)) tv.hevc = "1".equals(q.get("on"));
