@@ -1,0 +1,23 @@
+03:29:00 Android 14 (34) is up, Physical size: 720x1600
+03:29:02 installed
+03:29:11 pressed: No TV here? Try the demo (at 360 1464)
+03:29:18 pressed: Show my screen (at 532 204)
+03:29:24 pressed: Allow (at 360 898)
+03:29:28 Android:  text="Allow Tele to send you notifications?"  text="Allow"  text="Don’t allow" 
+03:29:34 NOT there: A single app|Share one app. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:29:36 pressed: Share screen|Start|Start now|Next (at 548 1129)
+03:29:42 the service: isForeground=true foregroundId=7 types=00000020
+03:29:46 the work:  4146 u0_a192 10 -10 13G 157M 76M S 8.0 4.0 0:02.69 com.qwerno.tele
+03:29:55 in front: ResumedActivity=ActivityRecord{24f2f62 u0 com.android.settings/.homepage.SettingsHomepageActivity t9}, the work:  4146 u0_a192 20 0 13G 145M 76M S 0.0 3.6 0:03.24 com.qwerno.tele
+03:30:04 pressed: Stop (at 165 825)
+03:30:13 pressed: Show my screen (at 532 204)
+03:30:23 NOT there: A single app|Share one app. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:25 pressed: Share screen|Start|Start now|Next (at 548 1129)
+03:30:41 pressed: Stop (at 111 627)
+03:30:47 pressed: Show my screen (at 532 204)
+03:30:56 NOT there: Share entire screen|Entire screen|Share your entire screen. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:58 pressed: Share screen|Start|Start now|Next (at 548 1129)
+03:31:25 NOT there: Show test|showtest|Flash|Settings. What is:  text="Demo TV"  text="Stop" 
+03:31:37 pressed: Stop (at 111 627)
+03:31:41 its lines: 14
+03:31:44 crashes: 0
