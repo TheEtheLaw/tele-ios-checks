@@ -1,0 +1,5 @@
+10:21:42 iPhone 17 Pro is up, with iOS 26.5
+Test Case '-[HomeRemoteUITests.ScreensTests testTubeGoesOn]' passed (218.239 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.239 (218.242) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.239 (218.243) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.239 (218.244) seconds

@@ -1,0 +1,400 @@
+2027-01-02 10:26:00.246 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x10a94f070; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:00.705 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:00.706 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.706 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.706 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.723 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.723 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.723 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.730 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:00.730 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.731 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x118be0b40; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:00.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.746 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.763 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.780 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.796 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.846 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.864 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:00.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:00.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:00.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:00.880 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.314 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x118be0b40; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:03.789 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:03.789 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.789 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.789 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.810 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.810 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.810 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:03.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.813 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x118f3fca0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:03.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.846 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.863 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.880 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.896 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.913 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.930 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.947 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:03.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:03.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:03.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:03.963 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.397 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x118f3fca0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:06.785 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:06.785 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.785 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.785 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.801 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.801 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.801 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:06.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.813 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x10beafb60; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:06.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.847 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.847 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.847 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.863 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.880 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.896 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.913 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.929 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.946 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:06.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:06.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:06.963 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:06.963 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.396 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x10beafb60; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:09.795 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:09.795 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.795 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.795 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.809 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.809 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.809 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:09.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.814 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:09.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.847 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.847 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.847 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.863 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.879 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.880 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.896 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.913 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.929 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.930 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.930 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.930 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.946 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.947 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.947 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.947 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:09.964 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:09.964 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:09.964 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:09.964 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.396 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:12.681 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:12.681 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.681 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.681 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:12.714 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.714 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:12.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.730 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.746 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.764 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.780 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.780 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.780 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.796 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.846 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:12.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:12.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:12.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:12.863 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.296 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:15.748 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:15.748 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.748 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.748 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.765 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.765 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.765 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.781 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:15.781 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.782 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:15.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.796 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.847 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.863 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.863 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.880 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.880 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.896 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.897 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.897 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.897 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.913 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.914 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:15.930 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:15.930 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:15.930 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:15.930 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.363 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:18.671 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:18.671 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.671 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.671 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.690 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.690 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.690 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.697 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:18.698 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.698 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:18.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.713 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.730 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.730 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.730 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.730 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.747 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.763 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.779 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.780 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.796 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.813 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.813 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.829 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.830 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.830 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:18.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:18.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:18.846 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:18.846 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:19.040 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 644E4F86-0DD4-44FE-81C9-DAB29C36EFFA 192.168.64.6:18791 tcp, attribution: developer, context: Default Network Context (private), proc: 8DC991B3-4429-349A-99D1-1394CD568154, delegated upid: 0, prohibited types: cellular] start
+2027-01-02 10:26:19.041 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 192.168.64.6:18791 initial parent-flow ((null))] event: path:start @0.000s
+2027-01-02 10:26:19.042 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 192.168.64.6:18791 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.001s, uuid: 7A12DFBF-873C-47C5-B3C6-EEC954F3FF18
+2027-01-02 10:26:19.044 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 192.168.64.6:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.003s
+2027-01-02 10:26:19.044 Df HomeRemote[17729:e06a] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C49] reporting state preparing
+2027-01-02 10:26:19.044 Df HomeRemote[17729:e06a] [com.apple.network:connection] nw_socket_handle_socket_event [C49:1] Socket received CONNECTED event
+2027-01-02 10:26:19.045 Df HomeRemote[17729:e06a] [com.apple.network:connection] nw_flow_connected [C49 192.168.64.6:18791 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2027-01-02 10:26:19.045 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 192.168.64.6:18791 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.004s
+2027-01-02 10:26:19.045 Df HomeRemote[17729:e06a] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C49] reporting state ready
+2027-01-02 10:26:19.069 Df HomeRemote[17729:dfb5] [com.apple.network:connection] nw_socket_handle_socket_event [C49:1] Socket received READ_CLOSE event
+2027-01-02 10:26:19.070 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 644E4F86-0DD4-44FE-81C9-DAB29C36EFFA 192.168.64.6:18791 tcp, no cellular, attribution: developer] cancel
+2027-01-02 10:26:19.070 Df HomeRemote[17729:e06a] [com.apple.network:connection] [C49 644E4F86-0DD4-44FE-81C9-DAB29C36EFFA 192.168.64.6:18791 tcp, no cellular, attribution: developer] cancelled
+	[C49 7A12DFBF-873C-47C5-B3C6-EEC954F3FF18 192.168.64.6:52301<->192.168.64.6:18791]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.029s, TCP @0.003s took 0.001s
+	bytes in/out: 297/348, packets in/out: 3/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2027-01-02 10:26:19.070 Df HomeRemote[17729:e06a] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C49] reporting state cancelled
+2027-01-02 10:26:21.285 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:21.621 Df HomeRemote[17729:df11] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.qwerno.homeremote-default
+2027-01-02 10:26:21.621 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.621 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.621 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.635 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.635 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.635 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.647 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2027-01-02 10:26:21.648 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.648 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring beginScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because pointer state is disabled
+2027-01-02 10:26:21.663 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.663 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.663 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.663 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.679 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.679 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.679 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.680 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.696 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.696 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.713 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.713 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.729 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.730 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.746 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.746 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.763 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.763 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.780 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.780 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.780 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.780 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:21.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x107238a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2027-01-02 10:26:21.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2027-01-02 10:26:21.796 Df HomeRemote[17729:df11] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x1072a4400>; contextId: 0xA84289BE
+2027-01-02 10:26:21.796 A  HomeRemote[17729:df11] (UIKitCore) send gesture actions
+2027-01-02 10:26:22.548 Df HomeRemote[17729:df11] [com.apple.UIKit:UIPointerArbiter] Ignoring endScrollingWithRegion: <UIPointerRegion: 0x11b1a9fe0; rect = (0 0; 402 874); identifier = UIScrollView.scrollingPointerRegion> because scrollingRegion does not match: (null)
+2027-01-02 10:26:29.675 Df HomeRemote[17729:dfb0] [com.apple.CoreAnalytics:client] Entering exit handler.
+2027-01-02 10:26:29.687 Df HomeRemoteUITests-Runner[17372:d581] [com.apple.xpc:connection] [0x106e16580] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-02 10:26:30.661 Df HomeRemoteUITests-Runner[17372:d51d] [com.apple.CoreAnalytics:client] Entering exit handler.
+2027-01-02 10:26:30.661 Df HomeRemoteUITests-Runner[17372:d51d] [com.apple.CoreAnalytics:client] Exiting exit handler.

@@ -1,0 +1,4 @@
+Registering Service Living Room._ethanhome._tcp.local port 18791 TXT id=58aba357d10e7cb438b629461a3ec963 v=1
+DATE: ---Sat 02 Jan 2027---
+10:20:19.102  ...STARTING...
+10:20:19.756  Got a reply for service Living Room._ethanhome._tcp.local.: Name now registered and active

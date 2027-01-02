@@ -1,0 +1,4 @@
+Living Room (58aba357d10e7cb438b629461a3ec963): link on 18791, remote on 6467 and 6466, control on 18799
+Living Room: pairing iPhone: code on screen
+Living Room: paired iPhone
+Living Room: phone link: iPhone says: remote: connected to Qwerno Living Room, its remote 6.3
