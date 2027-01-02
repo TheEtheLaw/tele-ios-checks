@@ -1,0 +1,39 @@
+03:02:07 Android 15 (35) is up, Physical size: 720x1600
+03:02:08 installed
+03:02:18 pressed: Add a TV by its address (at 360 1126)
+03:02:25 pressed: Next (at 360 914)
+03:02:32 pressed: 0 (at 360 1468)
+03:02:35 pressed: 9 (at 562 1298)
+03:02:37 pressed: 1 (at 158 938)
+03:02:39 pressed: 6 (at 562 1118)
+03:02:42 pressed: 9 (at 562 1298)
+03:02:44 pressed: 8 (at 360 1298)
+03:02:51 pressed: C (at 126 1319)
+03:02:53 pressed: 3 (at 438 893)
+03:02:56 pressed: 1 (at 126 893)
+03:02:59 pressed: 0 (at 282 1177)
+03:03:01 pressed: D (at 282 1319)
+03:03:03 pressed: D (at 282 1319)
+03:03:08 the remote: True, what's on: 
+03:03:14 film: the remote
+03:03:18 pressed: Show my screen (at 532 204)
+03:03:18 film: Show my screen
+03:03:24 pressed: Go on (at 527 1464)
+03:03:24 film: Go on
+03:03:28 pressed: While using the app|Allow|Only this time (at 360 821)
+03:03:28 film: the phone's sound
+03:03:32 pressed: Allow (at 360 904)
+03:03:32 film: notifications
+03:03:35 Android:  text="Allow Tele to send you notifications?"  text="Allow"  text="Don’t allow" 
+03:03:37 pressed: A single app|Share one app (at 360 794)
+03:03:40 pressed: Share entire screen|Entire screen|Share your entire screen (at 300 937)
+03:03:44 pressed: Share screen|Start|Start now|Next (at 578 1220)
+03:03:44 film: Android's own question
+03:03:50 film: left Tele
+03:03:52 film: another app
+03:04:03 film: its notification
+03:04:10 pressed: Stop (at 165 865)
+03:04:10 film: Stop
+03:04:18 film: over
+03:04:22 the TV: {'here': 3, 'wholes': 2, 'sizes': '486x1080 H.264', 'kind': 'android', 'sound': '1 48000 480', 'end': 'bye', 'turn': 1, 'pictures': 255, 'packets': 109}
+03:04:26 crashes: 0
