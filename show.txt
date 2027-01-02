@@ -1,0 +1,14 @@
+01-02 03:29:38.553   555  2648 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity} from uid 10145
+01-02 03:29:39.069   555   591 I ActivityTaskManager: Displayed com.android.systemui/.media.MediaProjectionPermissionActivity: +464ms
+01-02 03:30:08.360   555  1690 W InputManager-JNI: Input channel object 'ac63090 Sys2003:com.android.systemui/com.android.systemui.media.MediaProjectionPermissionActivity (client)' was disposed without first being removed with the input manager!
+01-02 03:30:08.490  4098  4098 I TeleShow: Android's answer: yes
+01-02 03:30:08.545   555  2202 W InputManager-JNI: Input channel object '41b05cb com.android.systemui/com.android.systemui.media.MediaProjectionPermissionActivity (client)' was disposed without first being removed with the input manager!
+01-02 03:30:08.566  4098  4098 I TeleShow: to a TV, the screen is ours to send
+01-02 03:30:35.477   555  2202 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10145, pid=4098)
+01-02 03:30:44.416   555   649 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity} from uid 10145
+01-02 03:30:44.797   555   591 I ActivityTaskManager: Displayed com.android.systemui/.media.MediaProjectionPermissionActivity: +366ms
+01-02 03:30:55.473   555  2423 W InputManager-JNI: Input channel object '4824cd Sys2003:com.android.systemui/com.android.systemui.media.MediaProjectionPermissionActivity (client)' was disposed without first being removed with the input manager!
+01-02 03:30:55.526  4098  4098 I TeleShow: Android's answer: yes
+01-02 03:30:55.554  4098  4098 I TeleShow: to a TV, the screen is ours to send
+01-02 03:30:55.577   555   589 W InputManager-JNI: Input channel object '17591fc com.android.systemui/com.android.systemui.media.MediaProjectionPermissionActivity (client)' was disposed without first being removed with the input manager!
+01-02 03:31:11.356   555   996 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10145, pid=4098)

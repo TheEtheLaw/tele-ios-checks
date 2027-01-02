@@ -1,0 +1,18 @@
+03:29:22 Android 12 (31) is up, Physical size: 720x1600
+03:29:24 installed
+03:29:32 pressed: No TV here? Try the demo (at 360 1416)
+03:29:39 pressed: Show my screen (at 532 116)
+03:29:57 NOT there: Allow. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:00 Android:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:06 NOT there: A single app|Share one app. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:08 pressed: Share screen|Start|Start now|Next (at 562 1024)
+03:30:14 the service: 
+03:30:18 the work:  4098 u0_a145 10 -10 13G 152M 75M S 7.7 3.8 0:02.00 com.qwerno.tele
+03:30:26 in front: ResumedActivity: ActivityRecord{c99cbcc u0 com.android.settings/.homepage.SettingsHomepageActivity t14}, the work:  4098 u0_a145 20 0 13G 166M 75M S 0.0 4.2 0:02.54 com.qwerno.tele
+03:30:36 pressed: Stop (at 165 819)
+03:30:45 pressed: Show my screen (at 532 116)
+03:30:54 NOT there: A single app|Share one app. What is:  text="Start recording or casting with Tele?"  text="Tele will have access to all of the information that is visible on your screen or played from your device while recording or casting. This includes information such as passwords, payment details, photos, messages, and audio that you play."  text="Cancel"  text="Start now" 
+03:30:55 pressed: Share screen|Start|Start now|Next (at 562 1024)
+03:31:11 pressed: Stop (at 111 579)
+03:31:15 its lines: 4
+03:31:18 crashes: 0
