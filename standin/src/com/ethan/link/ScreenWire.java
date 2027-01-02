@@ -24,8 +24,8 @@ import javax.crypto.spec.SecretKeySpec;
 public final class ScreenWire {
     public static final int VERSION = 1;
     /** The phone's parts: what a decoder starts from (codec 1, width 2, height 2, Annex B); a picture (1: whole in itself, Annex B); the sound's kind
-     *  (kind 1, rate 4, samples a packet 2); a packet of it; its own screen off (1) or back (0); it's over; still here (said when a second
-     *  went by with nothing else: a screen that doesn't move sends nothing). */
+     *  (kind 1, rate 4, samples a packet 2); a packet of it; its own screen off (1), the one app it shows left for another (2; 4.81), or
+     *  back (0); it's over; still here (said when a second went by with nothing else: a screen that doesn't move sends nothing). */
     public static final int START = 1, PICTURE = 2, SOUND = 3, PACKET = 4, RESTS = 5, BYE = 6, HERE = 7;
     /** The TV's: a whole picture, please (its decoder starts anew); closed on the TV; it's on the TV's screen now; send at most this many bits a second. */
     public static final int WHOLE = 1, CLOSED = 2, SEEN = 3, SLOWER = 4;

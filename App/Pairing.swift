@@ -121,7 +121,7 @@ final class Pairing: ObservableObject, Identifiable {
             // The TV starts one pairing every 4 seconds: just after another, it takes a moment.
             for attempt in 0... {
                 do {
-                    let r = try await TvLink.call.startPairing(f.address, phone: phone, phoneName: UIDevice.current.name)
+                    let r = try await TvLink.call.startPairing(f.address, phone: phone, phoneName: UIDevice.current.model)
                     name = r.tv.name
                     tvId = r.tv.id
                     break

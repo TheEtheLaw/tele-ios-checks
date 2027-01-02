@@ -1,11 +1,17 @@
 import Foundation
+#if canImport(CryptoKit)
+import CryptoKit
+#else
+import Crypto
+#endif
 
 /// The phone link's wire, the same as the TV app's (its PhoneWire): how a TV is found, how this iPhone pairs with
 /// it, and how the TV knows that a request came from an iPhone it paired with.
 ///
 /// Pairing is SPAKE2 (RFC 9382) on P-256 with the code the TV shows. Both sides end up with the same key only if the
 /// iPhone was given the TV's code, and nothing that crosses the Wi-Fi lets anyone try codes away from the TV, which takes
-/// three tries per code. After pairing, every request carries an HMAC over what it asks, when, and a one-time number.
+/// three tries per code. After pairing, every request carries an HMAC over what it asks, when, and a one-time number; and it goes encrypted
+/// both ways to a TV whose app takes that (from 4.82 on: `sealAsk`).
 enum Wire {
     /// What the TVs say about themselves on the Wi-Fi (Bonjour), and the port they try first.
     static let service = "_ethanhome._tcp"
@@ -69,6 +75,36 @@ enum Wire {
     static func sign(key: [UInt8], method: String, path: String, time: Int64, nonce: String, body: [UInt8]) -> String {
         Bits.b64(Bits.hmac(key, Array("\(method)\n\(path)\n\(time)\n\(nonce)\n\(Bits.hex(Bits.sha256(body)))".utf8)))
     }
+
+    // MARK: - Sealed requests (a TV's app from 4.82 on)
+
+    /// What this iPhone asks ("GET /now", a line, then its body), encrypted for the TV: AES-256-GCM with a key for this one request, made from the
+    /// pair's key and the request's time and one-time number. So nobody else on the Wi-Fi can read what's searched, sent or typed. It goes as the
+    /// body of a signed "POST /sealed".
+    static func sealAsk(key: [UInt8], time: Int64, nonce: String, _ what: [UInt8]) throws -> [UInt8] {
+        let box = try AES.GCM.seal(Data(what), using: askKey(key, time, nonce), nonce: zero())
+        return [UInt8](box.ciphertext) + [UInt8](box.tag)
+    }
+
+    /// The TV's answer to it, which has a key of its own as well, made from that request and the bytes the TV picked for it (in front). Nil: it's
+    /// not from this TV, or for another request.
+    static func openAnswer(key: [UInt8], time: Int64, nonce: String, _ sealed: [UInt8]) -> [UInt8]? {
+        let salt = 16, tag = 16
+        guard sealed.count >= salt + tag else { return nil }
+        let k = Bits.hmac(key, Array("ethan-home sealed answer\n\(time)\n\(nonce)\n\(Bits.b64(Array(sealed[..<salt])))".utf8))
+        let end = sealed.count - tag
+        guard let box = try? AES.GCM.SealedBox(nonce: zero(), ciphertext: Data(sealed[salt..<end]), tag: Data(sealed[end...])) else { return nil }
+        return (try? AES.GCM.open(box, using: SymmetricKey(data: Data(k)))).map { [UInt8]($0) }
+    }
+
+    private static func askKey(_ key: [UInt8], _ time: Int64, _ nonce: String) -> SymmetricKey {
+        SymmetricKey(data: Data(Bits.hmac(key, Array("ethan-home sealed ask\n\(time)\n\(nonce)".utf8))))
+    }
+
+    /// (Each key is used for one text only, so its number can be 0.)
+    private static func zero() throws -> AES.GCM.Nonce { try AES.GCM.Nonce(data: Data(count: 12)) }
+
+    // MARK: -
 
     static func nonce() -> String { Bits.b64(Bits.random(16)) }
 

@@ -20,6 +20,8 @@ struct Tv: Codable, Equatable, Identifiable, Sendable {
     var kind: String?
     /// Its place on the street, when he picked one (`Places`); nil: the one that goes with it.
     var place: Int?
+    /// It has taken encrypted requests with this key: nothing goes to it in any other way again (nil: not yet).
+    var sealed: Bool?
 
     /// The demo: a TV that's only in the app, for anyone without a TV that runs Tele.
     static let demoId = String(repeating: "0", count: 32)
@@ -72,6 +74,11 @@ struct Kept: Codable, Equatable {
     }
 
     mutating func forget(_ id: String) { tvs.removeAll { $0.id == id } }
+
+    /// The TV of this pair's key takes encrypted requests.
+    mutating func sealed(_ key: [UInt8]) {
+        if let i = tvs.firstIndex(where: { $0.key == key && !$0.isDemo }) { tvs[i].sealed = true }
+    }
 }
 
 /// What went wrong, in words for the person holding the iPhone.
@@ -88,6 +95,7 @@ enum Words {
             case "time": return "This iPhone’s clock and \(tv)’s are far apart. Check the time on both."
             case "empty": return "There was nothing to send."
             case "gone": return "That isn’t on \(tv) anymore."
+            case "old": return "Tele on \(tv) is too old for this app. It updates by itself within a day."
             default: return "\(tv) said no (\(why))."
             }
         }

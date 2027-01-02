@@ -2,9 +2,9 @@ import Foundation
 
 /// Talking to a TV's Tele, for the app and its Share sheet alike.
 enum TvLink {
-    static let call = TvCall(dialer: NetDialer())
+    static let call = TvCall(dialer: NetDialer(), keep: { key in Store.shared.change { $0.sealed(key) } })
 
-    static func signer(_ tv: Tv) -> TvCall.Signer { .init(phone: Store.shared.read().phone, key: tv.key) }
+    static func signer(_ tv: Tv) -> TvCall.Signer { .init(phone: Store.shared.read().phone, key: tv.key, sealed: tv.sealed ?? false) }
 
     /// Sends a TV a link or words: at its last address, else wherever it is on the Wi-Fi now (kept for next time). A TV
     /// that no longer knows this iPhone is forgotten here too.

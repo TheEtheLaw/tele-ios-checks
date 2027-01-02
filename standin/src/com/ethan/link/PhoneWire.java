@@ -18,7 +18,8 @@ import javax.crypto.spec.SecretKeySpec;
  * if the phone was given the TV's code, and nothing that crosses the Wi-Fi lets anyone try codes away from the
  * TV: each try needs the TV, which takes three per code. The two points SPAKE2 needs are made from a hash
  * (try-and-increment), so nobody knows how they relate to the curve's base point. After pairing, every request
- * the phone makes carries an HMAC over what it asks, when, and a one-time nonce. Plain Java (no Android).
+ * the phone makes carries an HMAC over what it asks, when, and a one-time nonce, and since 4.82 it's encrypted as
+ * well, and the TV's answer too ({@link #sealAsk}). Plain Java (no Android).
  */
 public final class PhoneWire {
     /** What the TVs advertise on the Wi-Fi (DNS-SD), and the port they try first (then up to 9 more). */
@@ -227,6 +228,61 @@ public final class PhoneWire {
     public static boolean same(String a, String b) {
         if (a == null || b == null) return false;
         return MessageDigest.isEqual(utf8(a), utf8(b));
+    }
+
+    // ---------------------------------------------------------------- sealed requests (4.82)
+
+    /**
+     * (4.82) What a paired phone asks ("GET /now", a line, then its body), encrypted for the TV: AES-256-GCM with a key for this one request, made from
+     * the pair's key and the request's time and nonce. So nobody else on the Wi-Fi can read what's searched, sent or typed. It goes as the body of a
+     * signed "POST /sealed".
+     */
+    public static byte[] sealAsk(byte[] key, long time, String nonce, byte[] what) {
+        return gcm(true, askKey(key, time, nonce), what, 0, what.length);
+    }
+
+    /** What {@link #sealAsk} sealed, or null if it isn't that. */
+    public static byte[] openAsk(byte[] key, long time, String nonce, byte[] sealed) {
+        return gcm(false, askKey(key, time, nonce), sealed, 0, sealed.length);
+    }
+
+    /** The TV's answer to it, encrypted for that phone: with a key of its own as well, made from that request and {@link #SALT} bytes the TV picks (in front). */
+    public static byte[] sealAnswer(byte[] key, long time, String nonce, byte[] what) {
+        byte[] salt = new byte[SALT];
+        RANDOM.nextBytes(salt);
+        byte[] c = gcm(true, answerKey(key, time, nonce, salt), what, 0, what.length), out = new byte[SALT + c.length];
+        System.arraycopy(salt, 0, out, 0, SALT);
+        System.arraycopy(c, 0, out, SALT, c.length);
+        return out;
+    }
+
+    /** What {@link #sealAnswer} sealed, or null if it isn't that: not from this TV, or for another request. */
+    public static byte[] openAnswer(byte[] key, long time, String nonce, byte[] sealed) {
+        if (sealed.length < SALT) return null;
+        return gcm(false, answerKey(key, time, nonce, java.util.Arrays.copyOf(sealed, SALT)), sealed, SALT, sealed.length - SALT);
+    }
+
+    private static final int SALT = 16;
+
+    private static byte[] askKey(byte[] key, long time, String nonce) {
+        return hmac(key, utf8("ethan-home sealed ask\n" + time + "\n" + nonce));
+    }
+
+    private static byte[] answerKey(byte[] key, long time, String nonce, byte[] salt) {
+        return hmac(key, utf8("ethan-home sealed answer\n" + time + "\n" + nonce + "\n" + b64(salt)));
+    }
+
+    /** AES-256-GCM with a key that's used this once (so its IV can be all zeros); opening: null if it was changed, or sealed with another key. */
+    private static byte[] gcm(boolean seal, byte[] key, byte[] b, int from, int n) {
+        try {
+            javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+            c.init(seal ? javax.crypto.Cipher.ENCRYPT_MODE : javax.crypto.Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"),
+                    new javax.crypto.spec.GCMParameterSpec(128, new byte[12]));
+            return c.doFinal(b, from, n);
+        } catch (java.security.GeneralSecurityException e) {
+            if (seal) throw new IllegalStateException(e);
+            return null;
+        }
     }
 
     // ---------------------------------------------------------------- bits

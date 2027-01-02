@@ -127,6 +127,33 @@ final class TalkTests: XCTestCase {
         await refused("unpaired") { _ = try await self.call.send(self.at, as: me, text: "Bluey", subject: nil) }
     }
 
+    /// (4.82) Everything a paired iPhone asks goes encrypted; a TV with an older app gets it as before, but never one that has taken an encrypted one.
+    func testEncrypted() async throws {
+        _ = try await Self.control("/do?what=seals&on=1")
+        let heard = Heard(), asked = Asked()
+        let call = TvCall(dialer: Tap(net: TestNet(), asked: asked), keep: { heard.add($0) })
+        let who = try await paired()
+        let sent = try await call.send(at, as: who, text: "a very quiet search", subject: nil)
+        XCTAssertTrue(sent.ok)
+        _ = try await call.whatsOn(at, as: who) { 0 }
+        XCTAssertEqual(heard.keys, [who.key], "said once, to be kept")
+        let out = asked.text
+        XCTAssertTrue(out.contains("POST /sealed"))
+        XCTAssertFalse(out.contains("quiet search") || out.contains("/open") || out.contains("/now"), "nothing of it can be read on the way")
+        // It has taken one: an older app there now (or something that says it is) gets nothing at all.
+        _ = try await Self.control("/do?what=seals&on=0")
+        await refused("old") { _ = try await call.send(self.at, as: who, text: "a second search", subject: nil) }
+        XCTAssertFalse(asked.text.contains("second search"))
+        let other = try await paired(), known = TvCall.Signer(phone: other.phone, key: other.key, sealed: true) // (kept from another run)
+        await refused("old") { _ = try await call.hello(self.at, as: known) }
+        // One that never has: signed, as before.
+        let new = try await paired(), plain = try await call.send(at, as: new, text: "Bluey", subject: nil)
+        XCTAssertTrue(plain.ok)
+        XCTAssertTrue(asked.text.contains("Bluey"))
+        XCTAssertEqual(heard.keys, [who.key])
+        _ = try await Self.control("/do?what=seals&on=1")
+    }
+
     /// What's on, what there is to pick from, and moving it (the TV app from 4.66 on).
     func testWhatsOn() async throws {
         let me = try await paired(), clock: @Sendable () -> Double = { Date().timeIntervalSince1970 }
@@ -454,4 +481,56 @@ final class TalkTests: XCTestCase {
         XCTAssertNil(Der.rsaKey(certificate: Array(me.certificate.dropLast(5))).map { _ in 1 })
         XCTAssertNil(Der.rsaKey(certificate: [1, 2, 3]).map { _ in 1 })
     }
+}
+
+/// The keys that a `TvCall` said to keep.
+private final class Heard: @unchecked Sendable {
+    private let lock = NSLock()
+    private var all = [[UInt8]]()
+    func add(_ k: [UInt8]) {
+        lock.lock()
+        all.append(k)
+        lock.unlock()
+    }
+    var keys: [[UInt8]] {
+        lock.lock()
+        defer { lock.unlock() }
+        return all
+    }
+}
+
+/// What went out, as anyone on the Wi-Fi would read it.
+private final class Asked: @unchecked Sendable {
+    private let lock = NSLock()
+    private var all = [UInt8]()
+    func add(_ b: [UInt8]) {
+        lock.lock()
+        all += b
+        lock.unlock()
+    }
+    var text: String {
+        lock.lock()
+        defer { lock.unlock() }
+        return String(decoding: all, as: UTF8.self)
+    }
+}
+
+private struct Tap: Dialer {
+    let net: TestNet
+    let asked: Asked
+    func open(_ to: Address, seconds: Double) async throws -> Line { TapLine(try await net.open(to, seconds: seconds), asked) }
+}
+
+private final class TapLine: Line, @unchecked Sendable {
+    private let line: Line, asked: Asked
+    init(_ line: Line, _ asked: Asked) {
+        self.line = line
+        self.asked = asked
+    }
+    func send(_ b: [UInt8]) {
+        asked.add(b)
+        line.send(b)
+    }
+    func receive() async throws -> [UInt8]? { try await line.receive() }
+    func close() { line.close() }
 }

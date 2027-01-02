@@ -30,7 +30,8 @@ import java.util.function.LongSupplier;
  * the TV is (/hello), get the phone app's page and the app (/phone), and ask to pair, which puts a code on the
  * TV's screen; pairing finishes only with that code (SPAKE2, {@link PhoneWire}), three tries per code. Everything
  * else must be signed by a phone that paired, fresh (its clock within five minutes of the TV's), and never seen
- * before. Plain Java: {@link PhoneLink} gives it the TV (Android) side, the tests a stand-in.
+ * before; and since 4.82 it comes, and is answered, encrypted ("/sealed"; an older phone app's comes as before).
+ * Plain Java: {@link PhoneLink} gives it the TV (Android) side, the tests a stand-in.
  */
 final class PhoneServer {
 
@@ -167,6 +168,8 @@ final class PhoneServer {
     private final Tv tv;
     /** The clock (the tests move it). */
     LongSupplier clock = System::currentTimeMillis;
+    /** (4.82) False: as a TV from before it (the tests). */
+    boolean seals = true;
     private final Map<String, Phone> phones = new LinkedHashMap<>();
     private final Map<String, Long> nonces = new HashMap<>();
     private final ExecutorService pool = HavenBitmaps.plain(8, "phone-link"); // (2.78) never a crash for a late task; (4.66) pictures beside the rest; (4.73) a phone that types waits on one
@@ -302,6 +305,8 @@ final class PhoneServer {
         String method, path, query = "";
         final Map<String, String> headers = new HashMap<>();
         byte[] body = new byte[0];
+        /** (4.82) It came sealed inside another, from this phone (its key opened it): it's signed by that. */
+        Phone by;
 
         String header(String name) {
             return headers.get(name.toLowerCase(Locale.ROOT));
@@ -379,6 +384,7 @@ final class PhoneServer {
             JSONObject o = obj("tv", tv.id(), "name", tv.name());
             put(o, "v", PhoneWire.VERSION);
             put(o, "app", tv.appVersion());
+            if (seals) put(o, "sealed", 1); // (4.82)
             if (r.header(PhoneWire.H_PHONE) != null) {
                 Object who = signed(r); // signed right but late, or sent twice, is still a phone this TV knows
                 boolean known = who instanceof Phone || "time".equals(who) || "again".equals(who);
@@ -402,6 +408,18 @@ final class PhoneServer {
             pairFinish(r, out);
         } else if ("POST".equals(m) && "/pair/done".equals(p)) {
             pairDone(r, out);
+        } else if ("POST".equals(m) && "/sealed".equals(p) && r.by == null && seals) { // (4.82)
+            Phone phone = known(r, out);
+            if (phone != null) sealed(r, phone, out);
+        } else if ("POST".equals(m) && "/name".equals(p)) { // (4.82)
+            Phone phone = known(r, out);
+            if (phone == null) return;
+            String name = cap(body(r).optString("name", "").replaceAll("[\\p{Cntrl}\\s]+", " ").trim(), 40);
+            if (!name.isEmpty() && !name.equals(phone.name)) {
+                phone.name = name;
+                tv.save(phones());
+            }
+            json(out, 200, ok());
         } else if ("POST".equals(m) && "/typing".equals(p)) {
             Object who = signed(r);
             if (!(who instanceof Phone)) {
@@ -532,6 +550,31 @@ final class PhoneServer {
         } else {
             json(out, 404, obj("error", "not here"));
         }
+    }
+
+    /** (4.82) One of a paired phone's requests inside another: what it asks, and the answer, whole, are for the two of them only. */
+    private void sealed(Req r, Phone phone, OutputStream out) throws IOException {
+        long time = Long.parseLong(r.header(PhoneWire.H_TIME)); // (it's signed, so they're there)
+        String nonce = r.header(PhoneWire.H_NONCE);
+        byte[] key = phone.key, in = PhoneWire.openAsk(key, time, nonce, r.body);
+        int end = 0;
+        while (in != null && end < in.length && in[end] != '\n') end++;
+        String[] line = in == null || end == in.length ? new String[0] : new String(in, 0, end, StandardCharsets.UTF_8).split(" ");
+        if (line.length != 2) {
+            json(out, 400, obj("error", "sealed"));
+            return;
+        }
+        Req q = new Req();
+        q.by = phone;
+        q.method = line[0];
+        int at = line[1].indexOf('?');
+        q.path = at < 0 ? line[1] : line[1].substring(0, at);
+        if (at >= 0) q.query = line[1].substring(at + 1);
+        q.body = java.util.Arrays.copyOfRange(in, end + 1, in.length);
+        q.headers.put(PhoneWire.H_PHONE.toLowerCase(Locale.ROOT), phone.id);
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        route(q, o);
+        send(out, 200, "application/octet-stream", PhoneWire.sealAnswer(key, time, nonce, o.toByteArray()), null);
     }
 
     /** (4.66) The paired phone that signed this, or null with the answer sent. */
@@ -709,6 +752,7 @@ final class PhoneServer {
 
     /** The paired phone that signed this request, or why not ("unpaired", "time", "again"). */
     private Object signed(Req r) {
+        if (r.by != null) return r.by;
         String id = r.header(PhoneWire.H_PHONE), t = r.header(PhoneWire.H_TIME), nonce = r.header(PhoneWire.H_NONCE),
                 sign = r.header(PhoneWire.H_SIGN);
         Phone phone;

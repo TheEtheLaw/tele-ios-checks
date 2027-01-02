@@ -1,16 +1,21 @@
 import Foundation
 
 /// This iPhone's side of the phone link: asking a TV who it is, pairing with the code it shows, and sending it things,
-/// each request after pairing signed with the pair's key (`Wire`). The TV's side is its app's PhoneServer.
+/// each request after pairing signed with the pair's key (`Wire`), and encrypted both ways to a TV whose app takes that (from 4.82 on). The
+/// TV's side is its app's PhoneServer.
 struct TvCall: Sendable {
     let dialer: Dialer
     /// The clock (the tests move it).
     var now: @Sendable () -> Int64 = { Int64(Date().timeIntervalSince1970 * 1000) }
+    /// Told once of a pair's key whose TV takes encrypted requests, to keep it with the TV (`Tv.sealed`).
+    var keep: (@Sendable ([UInt8]) -> Void)?
 
     /// Who signs: this iPhone's id and the pair's key.
     struct Signer: Sendable {
         let phone: String
         let key: [UInt8]
+        /// Its TV has taken encrypted requests before: nothing goes to it in any other way again.
+        var sealed = false
     }
 
     /// What a TV says about itself.
@@ -46,14 +51,20 @@ struct TvCall: Sendable {
     }
 
     func hello(_ at: Address, as who: Signer? = nil, seconds: Double = 5) async throws -> Hello {
-        let r = try await call(at, "GET", "/hello", nil, who, seconds)
+        let r: [String: Any]
+        do {
+            r = try await call(at, "GET", "/hello", nil, who, seconds)
+        } catch LinkError.refused(_, "unpaired") where who != nil { // (an encrypted one gets no further than that)
+            let h = try await hello(at, seconds: seconds)
+            return Hello(id: h.id, name: h.name, paired: false)
+        }
         guard let id = r["tv"] as? String, Wire.isId(id) else { throw LinkError.odd("not a TV") }
         var h = Hello(id: id, name: Self.name(r), paired: r["paired"] as? Bool, kind: r["kind"] as? String, screen: (r["screen"] as? Int ?? 0) > 0)
         if let l = r["later"] as? [String: Any], let link = Self.link(l["link"]) { h.later = Did(ok: false, name: "", said: l["why"] as? String ?? "", show: link) }
         return h
     }
 
-    /// Asks the TV to show a pairing code for this iPhone; the TV, and how many digits its code has.
+    /// Asks the TV to show a pairing code for this iPhone; the TV, and how many digits its code has. Anyone on the Wi-Fi can read the name here.
     func startPairing(_ at: Address, phone: String, phoneName: String) async throws -> (tv: Hello, digits: Int) {
         let r = try await call(at, "POST", "/pair/start", ["phone": phone, "name": phoneName], nil, 15)
         guard let id = r["tv"] as? String, Wire.isId(id) else { throw LinkError.odd("not a TV") }
@@ -180,32 +191,85 @@ struct TvCall: Sendable {
 
     private static func json(_ b: [UInt8]) -> [String: Any] { (try? JSONSerialization.jsonObject(with: Data(b)) as? [String: Any]) ?? [:] }
 
-    /// The same, the answer as it came.
+    /// The same, the answer as it came. Encrypted if there's a signer, unless the TV's app is too old for that: then signed, as before, but never
+    /// to a TV that has taken an encrypted one.
     private func answer(_ at: Address, _ method: String, _ path: String, _ body: [String: Any]?, _ who: Signer?, _ seconds: Double) async throws -> [UInt8] {
         let b = body.map { (try? JSONSerialization.data(withJSONObject: $0, options: [.sortedKeys])).map(Array.init) ?? [] } ?? []
+        if let who {
+            let said = Self.takes[who.key], must = who.sealed || said == 0
+            if must || said == nil || now() - (said ?? 0) > 10 * 60_000 {
+                let r = try await once(at, "POST", "/sealed", Array("\(method) \(path)\n".utf8) + b, who, seal: true, seconds)
+                if r.inside {
+                    if said != 0 { Self.takes[who.key] = 0 }
+                    if !who.sealed, said != 0 { keep?(who.key) }
+                }
+                if r.inside || r.status != 404 { return try Self.fine(r.status, r.reply) }
+                if must { throw LinkError.refused(status: 426, why: "old") }
+                Self.takes[who.key] = now() // an app from before 4.82: asked again after a while
+            }
+        }
+        let r = try await once(at, method, path, b, who, seal: false, seconds)
+        return try Self.fine(r.status, r.reply)
+    }
+
+    private static func fine(_ status: Int, _ reply: [UInt8]) throws -> [UInt8] {
+        if status < 400 { return reply }
+        throw LinkError.refused(status: status, why: json(reply)["error"] as? String ?? "status \(status)")
+    }
+
+    /// In this run, by the pair's key: 0, its TV takes encrypted requests; else when it said that it doesn't know them.
+    private final class Takes: @unchecked Sendable {
+        private let lock = NSLock()
+        private var at = [[UInt8]: Int64]()
+        subscript(_ key: [UInt8]) -> Int64? {
+            get {
+                lock.lock()
+                defer { lock.unlock() }
+                return at[key]
+            }
+            set {
+                lock.lock()
+                defer { lock.unlock() }
+                at[key] = newValue
+            }
+        }
+    }
+    private static let takes = Takes()
+
+    /// One request as it goes over the Wi-Fi, again on the TV's clock if that's too far from this iPhone's: the TV's status and its answer. `seal`:
+    /// both encrypted; `inside`: the answer was, so it's that TV's own.
+    private func once(_ at: Address, _ method: String, _ path: String, _ body: [UInt8], _ who: Signer?, seal: Bool, _ seconds: Double) async throws -> (status: Int, reply: [UInt8], inside: Bool) {
         var time = now()
         for attempt in 0... {
-            let (status, reply) = try await exchange(at, Self.request(at, method, path, b, who, time), seconds)
-            if status < 400 { return reply }
-            let r = Self.json(reply)
-            let why = r["error"] as? String ?? "status \(status)"
-            if why == "time", attempt == 0, let t = (r["time"] as? NSNumber)?.int64Value, t > 0 {
-                time = t
-                continue
+            let nonce = Wire.nonce()
+            var b = body
+            if seal, let who { b = try Wire.sealAsk(key: who.key, time: time, nonce: nonce, body) }
+            var (status, reply) = try await exchange(at, Self.request(at, method, path, b, who, time, nonce, type: seal ? "application/octet-stream" : "application/json; charset=utf-8"), seconds)
+            var inside = false
+            if seal, status < 400, let who { // the answer, whole, inside the answer
+                guard let whole = Wire.openAnswer(key: who.key, time: time, nonce: nonce, reply), let r = try? Self.reply(whole, over: true) else { throw LinkError.refused(status: 502, why: "sealed") }
+                (status, reply) = r
+                inside = true
             }
-            throw LinkError.refused(status: status, why: why)
+            if status >= 400, attempt == 0 {
+                let r = Self.json(reply)
+                if r["error"] as? String == "time", let t = (r["time"] as? NSNumber)?.int64Value, t > 0 {
+                    time = t
+                    continue
+                }
+            }
+            return (status, reply, inside)
         }
         throw LinkError.timedOut
     }
 
-    static func request(_ at: Address, _ method: String, _ path: String, _ body: [UInt8], _ who: Signer?, _ time: Int64) -> [UInt8] {
+    static func request(_ at: Address, _ method: String, _ path: String, _ body: [UInt8], _ who: Signer?, _ time: Int64, _ nonce: String = Wire.nonce(), type: String = "application/json; charset=utf-8") -> [UInt8] {
         var h = "\(method) \(path) HTTP/1.1\r\nHost: \(at.host):\(at.port)\r\nAccept: application/json\r\nConnection: close\r\n"
         if let who {
-            let nonce = Wire.nonce()
             h += "\(Wire.headerPhone): \(who.phone)\r\n\(Wire.headerTime): \(time)\r\n\(Wire.headerNonce): \(nonce)\r\n"
             h += "\(Wire.headerSign): \(Wire.sign(key: who.key, method: method, path: path, time: time, nonce: nonce, body: body))\r\n"
         }
-        if method == "POST" { h += "Content-Type: application/json; charset=utf-8\r\nContent-Length: \(body.count)\r\n" }
+        if method == "POST" { h += "Content-Type: \(type)\r\nContent-Length: \(body.count)\r\n" }
         return Array((h + "\r\n").utf8) + body
     }
 

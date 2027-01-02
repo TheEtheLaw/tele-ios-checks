@@ -49,6 +49,23 @@ final class WireTests: XCTestCase {
         XCTAssertEqual(Wire.sign(key: key, method: "GET", path: "/hello", time: 1, nonce: "n", body: []), "W-jzSWuNyGSB7IxLxMD_HCdXvpqRilZQocNwBOhLToI")
     }
 
+    /// (4.82) Encrypted requests: what this iPhone says is what the TV app's own code says, and that one's answer is read; nothing else is.
+    func testSealed() throws {
+        let key = (0..<32).map { UInt8($0) }, time: Int64 = 1_798_840_800_000, nonce = "AAECAwQFBgcICQoLDA0ODw"
+        let ask = try Wire.sealAsk(key: key, time: time, nonce: nonce, Array("POST /open\n{\"text\":\"Bluey\"}".utf8))
+        XCTAssertEqual(Bits.hex(ask), "59efc7a97e32c92f564c1e3531f26412327e971b6c8fd49e5457a640dddafb2f4b847312991b5381e54b69")
+        let answer = Bits.unhex("e9dbd4bfbd620a4ff39a2a6652316bcf539dfb99afdc4c7b35aa4a051cd5f5a416658b79897aeccb02897d0bcfd245118f038db983c7cdaa1e713e00fd2ac0c309926577c022a85b8637624ae5dfd3fb33af")!
+        XCTAssertEqual(Wire.openAnswer(key: key, time: time, nonce: nonce, answer).map { String(decoding: $0, as: UTF8.self) },
+                       "HTTP/1.1 200 OK\r\nContent-Length: 11\r\n\r\n{\"ok\":true}")
+        XCTAssertNil(Wire.openAnswer(key: key, time: time + 1, nonce: nonce, answer), "another request's")
+        XCTAssertNil(Wire.openAnswer(key: key.reversed(), time: time, nonce: nonce, answer), "another TV's")
+        var bent = answer
+        bent[20] ^= 1
+        XCTAssertNil(Wire.openAnswer(key: key, time: time, nonce: nonce, bent), "changed on the way")
+        XCTAssertNil(Wire.openAnswer(key: key, time: time, nonce: nonce, Array(answer[..<20])))
+        XCTAssertNil(Wire.openAnswer(key: key, time: time, nonce: nonce, []))
+    }
+
     func testPairingBothWays() {
         let phone = Wire.newId(), tv = Wire.newId()
         let a = Wire.Pake(phone: true, code: "482913"), b = Wire.Pake(phone: false, code: "482913")
