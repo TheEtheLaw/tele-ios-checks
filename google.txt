@@ -1,0 +1,12 @@
+07:58:22 Tele-phone-26.apk, SHA-256 99f6381f3acbf89e455dc86fa83f75a95c112ff6026e81be0427e68700ba5aa0
+08:00:56 Phone 1: Android 17, Play Store 53.0.45
+08:02:45  Install this app? | Tele | Cancel | Install
+08:02:49  Google Play Protect | App scan recommended | Tele | Play Protect hasn’t seen this app before. To protect your device and data, send this app to Google for a security scan. | More details | Scan app | Don't install app
+08:02:54  This app looks safe | Tele | You can continue to install it | Install | Don't install
+08:02:58  In place | Installer
+08:02:59 Google's answer: 9, asked: 1, scan: SAFE
+08:04:15 Phone 2: Android 17, Play Store 53.0.45
+08:06:04  Install this app? | Tele | Cancel | Install
+08:06:08  In place | Installer
+08:06:09 Google's answer: 15, asked: no, scan: none
+08:06:09 Google knows this version: phone 2, brand-new, got it without a question
