@@ -1,0 +1,20 @@
+02:10:39 Android 17 (37) is up, Physical size: 720x1600
+02:10:42 on the phone: version 23
+02:11:10 before it may install apps:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  text="Update Tele"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:11:12 pressed: Update Tele (at 157 306)
+02:11:19 Android:  text="Tele"  text="1.22"  text="Allow this app to install other apps"  text="Always allow"  text="Ask every time"  text="Allowing this source to install apps may put your device and data at risk."  content-desc="Navigate up"  text="Install apps" 
+02:11:22 pressed: Allow from this source|Always allow (at 232 763)
+02:11:25 allowed: REQUEST_INSTALL_PACKAGES: allow 
+02:11:31 back:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:11:31 in front: ResumedActivity=ActivityRecord{189207282 u0 com.ethan.homeremote/.MainActivity t10}
+02:11:31 tapped: version 24, 0 s after that; in front: ResumedActivity=ActivityRecord{189207282 u0 com.ethan.homeremote/.MainActivity t10}
+02:11:31 its words:
+02:11:52 the next one, in use:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:11:52 version while it's in use: 24
+02:11:57 left: version 25 after 5 s; in front: ResumedActivity=ActivityRecord{38800344 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}
+02:11:58 its words:
+02:11:37.060  5145  5312 I HomeRemote: update 25 is here, in once Tele isn't in use
+02:11:55.961  5145  5519 I HomeRemote: update 25 goes in
+02:12:06 opened again:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:12:06 the TV: here at 18791;a phone asks for a code;paired=true;here at 18791;
+02:12:09 crashes: 0

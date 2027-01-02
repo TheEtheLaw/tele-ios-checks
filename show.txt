@@ -1,0 +1,2 @@
+01-02 02:10:45.250   654   684 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService
+01-02 02:10:45.250   654   684 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
