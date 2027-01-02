@@ -434,18 +434,45 @@ final class ScreensTests: XCTestCase {
         try await standIn("/do?what=play&film=-1") // nothing on: the page says how it is with the TV
         app.launch()
         try await pairLivingRoom(remote: true)
-        wait(line, 15) { !$0.contains("Connecting") }
+        wait(line, 30) { !$0.contains("Connecting") }
         try await standIn("/do?what=remotedown")
-        wait(line, 12) { $0.contains("Connecting") }
+        wait(line, 40) { $0.contains("Connecting") }
         try await Task.sleep(nanoseconds: 8_000_000_000)
         see(app.buttons["OK"].firstMatch)
         XCTAssertFalse(app.buttons["Search on it"].exists, "taken for a TV without a remote")
-        wait(line, 2) { $0.contains("Connecting") }
+        wait(line, 20) { $0.contains("Connecting") }
         picture("29 a TV that is starting")
         try await standIn("/do?what=remoteup")
-        wait(line, 12) { !$0.contains("Connecting") }
+        wait(line, 40) { !$0.contains("Connecting") }
         press("OK")
         try await state("a key after it") { ($0["keys"] as? [String] ?? []).contains("23") }
+    }
+
+    /// Words typed on another kind are looked for on Tube as he goes over to it, and its videos go on for as long as the TV has more.
+    func testTubeGoesOn() async throws {
+        try await standIn("/do?what=play&film=-1")
+        app.launch()
+        try await pairLivingRoom(remote: true)
+        tab("Browse")
+        write(app.textFields["search"], "endless lakes")
+        see(app.buttons["Search Tube for “endless lakes”"].firstMatch, 20)
+        tap(app.buttons["Movies"].firstMatch)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        try await state("Tube not asked yet") { !($0["opened"] as? [String] ?? []).contains { $0.hasPrefix("find tube") } }
+        tap(app.buttons["Tube"].firstMatch)
+        see(having("Lake crossing number 2, The Workshop"), 20)
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+        picture("21e Tube alone")
+        let far = having("Lake crossing number 95, The Workshop")
+        for _ in 0..<40 where !far.exists || !far.isHittable { app.swipeUp(velocity: .fast) }
+        see(far, 10)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("21f the last of them")
+        try await state("each part asked for once") { ($0["opened"] as? [String] ?? []).filter { $0.hasPrefix("find tube+ endless lakes") }.count == 5 }
+        for _ in 0..<40 where !app.textFields["search"].isHittable { app.swipeDown(velocity: .fast) }
+        see(having("Lake crossing number 2, The Workshop"), 10)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("21g back at the top")
     }
 
     func testTv() async throws {

@@ -30,7 +30,7 @@ struct BrowseView: View {
             if finding.trimmed.isEmpty { shelf } else { looking }
         }
         .animation(.easeOut(duration: 0.2), value: home.answer)
-        .animation(.easeOut(duration: 0.18), value: finding.got)
+        .animation(.easeOut(duration: 0.18), value: finding.came)
     }
 
     private var field: some View {
@@ -136,7 +136,7 @@ struct BrowseView: View {
     @ViewBuilder private func part(_ p: String) -> some View {
         if let g = finding.got[p] {
             ForEach((g.finds?.rows ?? []).filter { shows($0) }) { r in
-                FoundRow(row: r, tv: g.tv, most: finding.kind == .all ? 4 : 40) { i in
+                FoundRow(row: r, tv: g.tv, most: finding.kind == .all ? 4 : 40, down: p == "tube+", more: { finding.more(p) }) { i in
                     focused = false
                     if r.kind == .poster { finding.open(i, from: g.tv) } else { home.play(i.id, i.title) }
                 }

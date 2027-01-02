@@ -16,23 +16,32 @@ final class Finding: ObservableObject {
     /// What a part of the search came back with, and which TV said so (nil: none of his can look things up for a phone).
     struct Got: Equatable {
         let tv: Tv
-        let finds: Finds?
+        var finds: Finds?
         let away: Bool
     }
 
     @Published var typed = "" { didSet { if typed != oldValue { changed() } } }
-    @Published var kind = Kind.all { didSet { if kind != oldValue { ask() } } }
+    /// Going over to Tube (or to All, which has it) with the words there already is a search, as pressing Search is: one, not one a letter.
+    @Published var kind = Kind.all {
+        didSet {
+            guard kind != oldValue else { return }
+            if kind == .tube || kind == .all { searched = trimmed }
+            ask()
+        }
+    }
     /// The words looked for (""; none yet), and what each part found. `old`: what's shown is still the last words'.
     @Published private(set) var words = ""
     @Published private(set) var got = [String: Got]()
     @Published private(set) var old = false
+    /// Counts the parts that came in (not what comes after them in a row).
+    @Published private(set) var came = 0
     /// The titles' pages open, the last on top.
     @Published private(set) var titles = [TitleModel]()
 
     weak var home: HomeModel?
     /// The words he pressed Search for: only those are looked for on Tube (YouTube counts how often it's asked).
     @Published private(set) var searched = ""
-    private var cant = Set<String>(), asked = Set<String>()
+    private var cant = Set<String>(), asked = Set<String>(), nexting = Set<String>()
     private var wait: Task<Void, Never>?
 
     var trimmed: String { typed.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -110,6 +119,31 @@ final class Finding: ObservableObject {
                 got = [:]
             }
             got[part] = g
+            came += 1
+        }
+    }
+
+    /// What comes after those a part has: Tube's videos go on for as long as the TV has more. Asked for as he nears the last of them; one
+    /// that doesn't come, again a few times.
+    func more(_ part: String, tries: Int = 0) {
+        let w = words
+        guard let g = got[part], let row = g.finds?.rows.first, row.next > 0, !old, nexting.insert(part).inserted else { return }
+        let only = part.hasSuffix("+"), bare = part.replacingOccurrences(of: "+", with: "")
+        Task {
+            let f = try? await TvLink.call.find(g.tv.address, as: TvLink.signer(g.tv), w, in: bare, only: only, from: row.next)
+            nexting.remove(part)
+            guard w == words, !old, var now = got[part]?.finds, let r = now.rows.first, r.next == row.next else { return }
+            guard let n = f?.rows.first else {
+                if tries < 4 {
+                    try? await Task.sleep(nanoseconds: 4_000_000_000)
+                    if w == words { more(part, tries: tries + 1) }
+                }
+                return
+            }
+            let had = Set(r.items.map(\.id))
+            now.rows[0].items += n.items.filter { !had.contains($0.id) }
+            now.rows[0].next = n.next
+            got[part]?.finds = now
         }
     }
 

@@ -10,7 +10,7 @@ final class NowTests: XCTestCase {
     /// What a TV's search finds, and a title's page, as the TV writes them.
     func testFinds() throws {
         let f = Finds(["rows": [["name": "Movies", "kind": "poster", "items": [["id": "t:tmm603:movie", "title": "The Matrix", "line": "1999", "art": "0123456789abcdef"], ["id": "", "title": "x"]]],
-                                ["name": "Tube", "kind": "video", "items": [["id": "v:abc", "title": "A video", "length": "14:02", "done": 40]]],
+                                ["name": "Tube", "kind": "video", "next": 20, "items": [["id": "v:abc", "title": "A video", "length": "14:02", "done": 40, "line": "A channel, 2 days ago", "by": "A channel"]]],
                                 ["name": "On now", "kind": "channel", "items": [["id": "l:1", "title": "News", "left": "22 min left", "live": true]]],
                                 ["name": "Odd", "kind": "later", "items": [["id": "a", "title": "b"]]]], "down": true])
         XCTAssertEqual(f.rows.map(\.name), ["Movies", "Tube", "On now"])
@@ -18,6 +18,8 @@ final class NowTests: XCTestCase {
         XCTAssertTrue(f.rows[0].items[0].isMovie && !f.rows[0].items[0].isShow && f.down)
         XCTAssertEqual(f.rows[1].items[0].length, "14:02")
         XCTAssertEqual(f.rows[1].items[0].done, 40)
+        XCTAssertEqual(f.rows.map(\.next), [0, 20, 0])
+        XCTAssertEqual(f.rows[1].items[0].by, "A channel")
         XCTAssertTrue(f.rows[2].items[0].live)
         let t = try XCTUnwrap(TitleInfo(["id": "t:tt0903747:series", "title": "Breaking Bad", "facts": ["2008", "5 seasons"], "rating": "9.5", "seasons": [1, 2], "season": 2,
                                          "episodes": [["episode": 1, "title": "Seven Thirty-Seven", "line": "47 min", "seen": true], ["episode": 2, "later": true], ["title": "none"]],

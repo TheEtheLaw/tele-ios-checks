@@ -95,6 +95,14 @@ final class PhoneServer {
             return null;
         }
 
+        /**
+         * (4.85) The same, from the {@code from}th on: a Tube row goes on without an end ("next" in it: how many the phone has with
+         * these, when there's more after them).
+         */
+        default JSONObject find(String words, String part, boolean only, int from) {
+            return find(words, part, only);
+        }
+
         /** (4.69) A title's page ({@code season}: a show's episodes of it, 0 where he's up to); null: not known. */
         default JSONObject title(String id, int season) {
             return null;
@@ -469,7 +477,7 @@ final class PhoneServer {
                     json(out, 400, obj("error", "empty"));
                     return;
                 }
-                o = tv.find(words, query(r, "in"), "1".equals(query(r, "only")));
+                o = tv.find(words, query(r, "in"), "1".equals(query(r, "only")), number(query(r, "from")));
             } else {
                 o = tv.title(cap(query(r, "id"), 80), number(query(r, "season")));
             }

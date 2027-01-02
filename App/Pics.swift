@@ -67,6 +67,8 @@ struct TvPicture: View {
     var sign = false
     /// Nothing in its place until it's there (what's under it shows).
     var quiet = false
+    /// Let go once it's out of sight, and got again when it's back (one of a list that may be very long).
+    var brief = false
     /// How much of its place's height a logo takes.
     var high: CGFloat = 0.3
 
@@ -91,6 +93,12 @@ struct TvPicture: View {
                 if Task.isCancelled { return }
                 got = i
                 of = key
+            }
+        }
+        .onDisappear {
+            if brief {
+                got = nil
+                of = ""
             }
         }
         .accessibilityHidden(true)

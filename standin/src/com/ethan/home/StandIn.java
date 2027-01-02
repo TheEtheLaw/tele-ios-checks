@@ -132,11 +132,12 @@ public final class StandIn implements PhoneServer.Tv {
     }
 
     /** (4.69) Its search: the films by name, the radio (a show), two videos and two channels for any words ("nothing": none). */
-    public JSONObject find(String words, String part, boolean only) {
+    public JSONObject find(String words, String part, boolean only, int from) {
         if (old) return null; // a TV from before 4.69: it isn't there
         synchronized (this) {
-            opened.add("find " + part + (only ? "+" : "") + " " + words);
+            opened.add("find " + part + (only ? "+" : "") + " " + words + (from > 0 ? " from " + from : ""));
         }
+        if ("tube".equals(part) && words.contains("endless")) return endless(words, from);
         String w = words.toLowerCase();
         JSONArray rows = new JSONArray(), films = new JSONArray(), shows = new JSONArray(), more = new JSONArray();
         if (w.contains("slow")) {
@@ -158,6 +159,23 @@ public final class StandIn implements PhoneServer.Tv {
             rows.put(new JSONObject().put("name", "Channels").put("kind", "channel").put("items", new JSONArray().put(PhoneServer.obj("id", "l:00000000000000a2", "title", "Harbor News", "line", "Morning ferry report").put("live", true))));
         }
         return new JSONObject().put("rows", rows);
+    }
+
+    /** (4.85) Tube's videos for "endless" words: 95 of them, 20 at a time ("next": how many the phone has with these); "broken": none after 40, once. */
+    private boolean broke;
+
+    private JSONObject endless(String words, int from) {
+        if (words.contains("broken") && from == 40 && !broke) {
+            broke = true;
+            return new JSONObject().put("rows", new JSONArray()).put("down", true);
+        }
+        JSONArray items = new JSONArray();
+        int to = Math.min(95, from + 20);
+        for (int i = from; i < to; i++) items.put(PhoneServer.obj("id", String.format("v:endless%04d", i), "title", "Lake crossing number " + (i + 1) + (i % 3 == 0 ? ", the long way round by the old mill" : ""),
+                "line", "The Workshop, " + (i + 2) + "K views, 2 years ago", "by", "The Workshop", "length", (i % 50 + 1) + ":02", "art", PhoneNow.number(FILMS[i % 8][1])));
+        JSONObject r = new JSONObject().put("name", "Tube").put("kind", "video").put("items", items);
+        if (to < 95) r.put("next", to);
+        return new JSONObject().put("rows", items.length() == 0 ? new JSONArray() : new JSONArray().put(r));
     }
 
     public JSONObject title(String id, int season) {

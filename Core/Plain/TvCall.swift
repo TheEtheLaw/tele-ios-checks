@@ -131,10 +131,10 @@ struct TvCall: Sendable {
     }
 
     /// What the TV's own search finds in one part of it ("titles", "tube", "live"; `only`: that part is all that's searched, so more of
-    /// it). Nothing of it shows on the TV; an older one refuses.
-    func find(_ at: Address, as who: Signer, _ words: String, in part: String, only: Bool) async throws -> Finds {
+    /// it; `from`: what comes after those many, for a row that said there's more). Nothing of it shows on the TV; an older one refuses.
+    func find(_ at: Address, as who: Signer, _ words: String, in part: String, only: Bool, from: Int = 0) async throws -> Finds {
         let q = words.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
-        return Finds(try await call(at, "GET", "/find?in=\(part)\(only ? "&only=1" : "")&q=\(q)", nil, who, 25))
+        return Finds(try await call(at, "GET", "/find?in=\(part)\(only ? "&only=1" : "")\(from > 0 ? "&from=\(from)" : "")&q=\(q)", nil, who, 25))
     }
 
     /// A title's page by its id; `season`: a show's episodes of it (0: where he's up to).

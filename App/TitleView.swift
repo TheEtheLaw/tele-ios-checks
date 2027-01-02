@@ -212,6 +212,10 @@ struct FoundRow: View {
     let tv: Tv
     /// Of a list of channels, this many.
     var most = 40
+    /// Videos one under the other, their words beside them (Tube picked: that's all there is).
+    var down = false
+    /// He's near the last of them, and there are more (`Finds.Row.next`).
+    var more: () -> Void = {}
     let pick: (Finds.Item) -> Void
 
     var body: some View {
@@ -219,14 +223,64 @@ struct FoundRow: View {
             Text(row.name).font(.headline.weight(.bold)).foregroundStyle(Look.text).padding(.leading, 20).accessibilityAddTraits(.isHeader)
             if row.kind == .channel {
                 VStack(spacing: 2) { ForEach(row.items.prefix(most)) { channel($0) } }.padding(.horizontal, 18).padding(.top, -4)
+            } else if down {
+                LazyVStack(alignment: .leading, spacing: 14) {
+                    ForEach(row.items) { i in line(i).onAppear { near(i) } }
+                    if row.next > 0 { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Look.tile).frame(width: 152, height: 86).accessibilityHidden(true) }
+                }
+                .padding(.horizontal, 18)
             } else {
                 ScrollView(.horizontal) {
-                    LazyHStack(alignment: .top, spacing: 12) { ForEach(row.items) { card($0) } }.padding(.horizontal, 18)
+                    LazyHStack(alignment: .top, spacing: 12) {
+                        ForEach(row.items) { i in card(i).onAppear { near(i) } }
+                        if row.next > 0 { RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Look.tile).frame(width: 200, height: 112).accessibilityHidden(true) }
+                    }
+                    .padding(.horizontal, 18)
                 }
                 .scrollIndicators(.hidden)
             }
         }
         .padding(.top, 20)
+    }
+
+    /// The next ones are asked for well before he's at the last of these.
+    private func near(_ i: Finds.Item) {
+        if row.next > 0, row.items.suffix(12).contains(where: { $0.id == i.id }) { more() }
+    }
+
+    /// A video's picture, with its length (or Live) in the corner; let go again once it's out of sight, so a long list stays light.
+    private func picture(_ i: Finds.Item, _ w: CGFloat, _ h: CGFloat, _ radius: CGFloat) -> some View {
+        PictureCard(title: "", done: i.done, radius: radius, pad: 10, shaded: false) { TvPicture(tv: tv, number: i.art, brief: row.kind == .video) }
+            .frame(width: w, height: h)
+            .overlay(alignment: .bottomTrailing) {
+                if i.live || !i.length.isEmpty {
+                    Text(i.live ? "Live" : i.length).font(.caption.weight(.semibold)).foregroundStyle(Look.onPicture).padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(hex: i.live ? 0xA6442E : 0x0A0E0C).opacity(i.live ? 0.94 : 0.78)))
+                        .padding(7).padding(.bottom, i.done == nil ? 0 : 13)
+                }
+            }
+    }
+
+    private func line(_ i: Finds.Item) -> some View {
+        let under = !i.by.isEmpty && i.line.hasPrefix(i.by + ", ") ? [i.by, String(i.line.dropFirst(i.by.count + 2))] : [i.line]
+        return Button {
+            Feel.press()
+            pick(i)
+        } label: {
+            HStack(alignment: .top, spacing: 13) {
+                picture(i, 152, 86, 14)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(i.title).font(.subheadline.weight(.semibold)).foregroundStyle(Look.text).lineLimit(3).multilineTextAlignment(.leading).padding(.bottom, 2)
+                    ForEach(under.filter { !$0.isEmpty }, id: \.self) { Text($0).font(.footnote).foregroundStyle(Look.sub).lineLimit(under.count > 1 ? 1 : 2).multilineTextAlignment(.leading) }
+                }
+                Spacer(minLength: 0)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(Shrink())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(i.line.isEmpty ? i.title : "\(i.title), \(i.line)")
+        .accessibilityAddTraits(.isButton)
     }
 
     private func card(_ i: Finds.Item) -> some View {
@@ -236,15 +290,7 @@ struct FoundRow: View {
             pick(i)
         } label: {
             VStack(alignment: .leading, spacing: 0) {
-                PictureCard(title: "", done: i.done, radius: 16, pad: 10, shaded: false) { TvPicture(tv: tv, number: i.art) }
-                    .frame(width: w, height: h)
-                    .overlay(alignment: .bottomTrailing) {
-                        if i.live || !i.length.isEmpty {
-                            Text(i.live ? "Live" : i.length).font(.caption.weight(.semibold)).foregroundStyle(Look.onPicture).padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(hex: i.live ? 0xA6442E : 0x0A0E0C).opacity(i.live ? 0.94 : 0.78)))
-                                .padding(7).padding(.bottom, i.done == nil ? 0 : 13)
-                        }
-                    }
+                picture(i, w, h, 16)
                 Text(i.title).font(.footnote.weight(.semibold)).foregroundStyle(Look.text).lineLimit(video ? 2 : 1).multilineTextAlignment(.leading).padding(.top, 8)
                 if !i.line.isEmpty { Text(i.line).font(.footnote).foregroundStyle(Look.sub).lineLimit(1) }
             }

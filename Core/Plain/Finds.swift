@@ -11,6 +11,8 @@ struct Finds: Equatable, Sendable {
         let art: String?
         /// A video's length ("14:02"); how much is left of what's on a channel.
         var length = "", left = ""
+        /// A video's channel, when `line` begins with it: the line in two, where there's room.
+        var by = ""
         var live = false
         var done: Int?
 
@@ -21,7 +23,9 @@ struct Finds: Equatable, Sendable {
     struct Row: Equatable, Identifiable, Sendable {
         let name: String
         let kind: Kind
-        let items: [Item]
+        var items: [Item]
+        /// How many there are with these, when the TV has more after them (a TV's app from 4.85 on; 0: these are all).
+        var next = 0
         var id: String { "\(kind.rawValue) \(name)" }
     }
 
@@ -36,14 +40,14 @@ struct Finds: Equatable, Sendable {
         for x in r["rows"] as? [[String: Any]] ?? [] {
             guard let k = Kind(rawValue: x["kind"] as? String ?? "") else { continue }
             let items = (x["items"] as? [[String: Any]] ?? []).compactMap(Self.item)
-            if !items.isEmpty { rows.append(Row(name: x["name"] as? String ?? "", kind: k, items: items)) }
+            if !items.isEmpty { rows.append(Row(name: x["name"] as? String ?? "", kind: k, items: items, next: (x["next"] as? NSNumber)?.intValue ?? 0)) }
         }
     }
 
     static func item(_ i: [String: Any]) -> Item? {
         guard let id = i["id"] as? String, !id.isEmpty, let title = i["title"] as? String, !title.isEmpty else { return nil }
         return Item(id: id, title: title, line: i["line"] as? String ?? "", art: Self.text(i["art"]), length: i["length"] as? String ?? "", left: i["left"] as? String ?? "",
-                    live: i["live"] as? Bool ?? false, done: (i["done"] as? NSNumber)?.intValue)
+                    by: i["by"] as? String ?? "", live: i["live"] as? Bool ?? false, done: (i["done"] as? NSNumber)?.intValue)
     }
 
     static func text(_ x: Any?) -> String? { (x as? String).flatMap { $0.isEmpty ? nil : $0 } }
