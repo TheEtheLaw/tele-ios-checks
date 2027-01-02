@@ -1,0 +1,20 @@
+02:47:09 Android 16 (36) is up, Physical size: 720x1600
+02:47:10 on the phone: version 23
+02:47:38 before it may install apps:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  text="Update Tele"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:47:40 pressed: Update Tele (at 157 306)
+02:47:47 Android:  text="Tele"  text="1.22"  text="Allow from this source"  text="Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use."  content-desc="Navigate up"  text="Install unknown apps" 
+02:47:49 pressed: Allow from this source|Always allow (at 258 907)
+02:47:53 allowed: REQUEST_INSTALL_PACKAGES: allow 
+02:47:59 back:  content-desc="At a glance"  text="Sat, Jan 2"  content-desc="Sat, Jan 2"  content-desc="Home"  text="Phone"  content-desc="Phone"  text="Messages"  content-desc="Messages"  text="Tele"  content-desc="Predicted app: Tele"  text="Chrome"  content-desc="Chrome"  text="Camera"  content-desc="Camera"  content-desc="Google search"  content-desc="Google app"  content-desc="Voice search"  content-desc="Google Lens" 
+02:47:59 in front: ResumedActivity=ActivityRecord{149000186 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+02:47:59 tapped: version 24, 0 s after that; in front: ResumedActivity=ActivityRecord{149000186 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+02:47:59 its words:
+02:48:19 the next one, in use:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:48:19 version while it's in use: 24
+02:48:25 left: version 25 after 6 s; in front: ResumedActivity=ActivityRecord{149000186 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+02:48:25 its words:
+02:48:05.420  4743  4841 I HomeRemote: update 25 is here, in once Tele isn't in use
+02:48:23.817  4743  5109 I HomeRemote: update 25 goes in
+02:48:34 opened again:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:48:34 the TV: here at 18791;a phone asks for a code;paired=true;here at 18791;
+02:48:37 crashes: 0
