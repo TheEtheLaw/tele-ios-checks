@@ -1,0 +1,23 @@
+00:25:50 Android 16 (36) is up, Physical size: 720x1600
+00:26:03 installed: package:com.qwerno.tele  installer=com.android.vending
+00:26:03 Google Play: versionName=45.3.21-31[0][PR]736181551
+00:26:22 it shows:  text="Pick your TV"  text="Your phone becomes its remote."  text="No TVs yet. Is this phone on the TV's Wi-Fi? On the TV, Settings, then Phone shows its address."  text="Add a TV by its address"  text="No TV here? Try the demo"  content-desc="Show my screen"  content-desc="Power"  content-desc="Rewind"  content-desc="Play or pause"  content-desc="Forward"  content-desc="Where it is"  content-desc="Back"  content-desc="Home"  content-desc="Quick settings"  content-desc="Up"  content-desc="Left"  content-desc="OK"  content-desc="Right"  content-desc="Down"  content-desc="Type"  content-desc="Volume down"  content-desc="Mute"  content-desc="Volume up"  content-desc="Remote"  content-desc="Brow
+00:26:22 what was said:
+00:26:06.535  3314  3314 I PlayCore: UID: [10218]  PID: [3314] AppUpdateService : requestUpdateInfo(com.qwerno.tele)
+00:26:06.591  3314  3483 I PlayCore: UID: [10218]  PID: [3314] AppUpdateService : Initiate binding to the service.
+00:26:06.696  3314  3314 I PlayCore: UID: [10218]  PID: [3314] AppUpdateService : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.installservice.DevTriggeredUpdateService})
+00:26:06.697  3314  3483 I PlayCore: UID: [10218]  PID: [3314] AppUpdateService : linkToDeath
+00:26:06.939  3314  3461 I PlayCore: UID: [10218]  PID: [3314] OnRequestInstallCallback : onRequestInfo
+00:26:06.939  3314  3483 I PlayCore: UID: [10218]  PID: [3314] AppUpdateService : Unbind from service.
+00:26:06.952  3314  3314 I TeleUpdate: no answer from Google Play (-6)
+00:26:37 opened again:
+00:26:37.010  2067  4539 I PlayCore: UID: [10146]  PID: [2067] StandardIntegrity : Unbind from service.
+00:26:37.047  2067  4539 I PlayCore: UID: [10146]  PID: [2067] StandardIntegrity : Initiate binding to the service.
+00:26:37.059  2067  2067 I PlayCore: UID: [10146]  PID: [2067] StandardIntegrity : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.expressintegrityservice.ExpressIntegrityService})
+00:26:37.063  2067  4539 I PlayCore: UID: [10146]  PID: [2067] StandardIntegrity : linkToDeath
+00:26:37.078  2067  2233 I PlayCore: UID: [10146]  PID: [2067] OnRequestIntegrityTokenCallback : onRequestExpressIntegrityToken
+00:26:37.079  2067  4539 I PlayCore: UID: [10146]  PID: [2067] StandardIntegrity : Unbind from service.
+00:26:40 it shows:  text="Pick your TV"  text="Your phone becomes its remote."  text="No TVs yet. Is this phone on the TV's Wi-Fi? On the TV, Settings, then Phone shows its address."  text="Add a TV by its address"  text="No TV here? Try the demo"  content-desc="Show my screen"  content-desc="Power"  content-desc="Rewind"  content-desc="Play or pause"  content-desc="Forward"  content-desc="Where it is"  content-desc="Back"  content-desc="Home"  content-desc="Quick settings"  content-desc="Up"  content-desc="Left"  content-desc="OK"  content-desc="Right"  content-desc="Down"  content-desc="Type"  content-desc="Volume down"  content-desc="Mute"  content-desc="Volume up"  content-desc="Remote"  content-desc="Brow
+00:26:40 in front: ResumedActivity=ActivityRecord{251564044 u0 com.qwerno.tele/.MainActivity t8}
+00:26:56 its page: ResumedActivity=ActivityRecord{115221467 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivi;  content-desc="Options"  text="Sign in to find the latest Android apps, games, movies, music, &amp; more"  text="Sign in" 
+00:27:00 crashes: 0

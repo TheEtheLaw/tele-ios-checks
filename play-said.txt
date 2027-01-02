@@ -1,0 +1,20 @@
+00:26:47.787  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:47.787  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:47.788  2067  2067 I Finsky  : [2] ahvx.f(89): SU: Received onStateUpdate with status: 2
+00:26:47.801  3020  3684 I Finsky:background: [65] ardf.l(30): DS::IDC: updateWith: <1:RUNNING:49%[49%]>
+00:26:49.266  2067  2067 I Finsky  : [2] aqvc.g(42): IQ::HLD: Get the following profiles from PauseUpdatesProfilesValueStore [].
+00:26:49.736  2067  2067 I Finsky  : [2] rji.c(106): DSC::L: Update all listeners for download <1:RUNNING:53%[53%]> in group Google Play:jxjm3Eq6RkKcOZrZWBTD3w
+00:26:49.740  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:49.741  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:49.742  2067  2067 I Finsky  : [2] ahvx.f(89): SU: Received onStateUpdate with status: 2
+00:26:49.746  3020  3684 I Finsky:background: [65] ardf.l(30): DS::IDC: updateWith: <1:RUNNING:53%[53%]>
+00:26:51.838  2067  2067 I Finsky  : [2] rji.c(106): DSC::L: Update all listeners for download <1:RUNNING:60%[60%]> in group Google Play:jxjm3Eq6RkKcOZrZWBTD3w
+00:26:51.842  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:51.843  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:51.843  2067  2067 I Finsky  : [2] ahvx.f(89): SU: Received onStateUpdate with status: 2
+00:26:51.855  3020  3684 I Finsky:background: [65] ardf.l(30): DS::IDC: updateWith: <1:RUNNING:60%[60%]>
+00:26:53.961  2067  2067 I Finsky  : [2] rji.c(106): DSC::L: Update all listeners for download <1:RUNNING:64%[64%]> in group Google Play:jxjm3Eq6RkKcOZrZWBTD3w
+00:26:53.961  3020  3684 I Finsky:background: [65] ardf.l(30): DS::IDC: updateWith: <1:RUNNING:64%[64%]>
+00:26:53.961  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:53.961  2067  2067 I Finsky  : [2] rdn.f(177): DSM::L:status update is skipped for non-installer download.
+00:26:53.961  2067  2067 I Finsky  : [2] ahvx.f(89): SU: Received onStateUpdate with status: 2
