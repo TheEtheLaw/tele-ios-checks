@@ -1,0 +1,76 @@
+=== 03:54:06
+01-02 03:53:48.573  2129  2129 I Finsky  : [2] VerifyApps: Install-time verification requested for package com.ethan.homeremote, PackageManager id = 1, Verifier id = 930f96f7-0d6a-44b3-9599-98e3554387b6
+01-02 03:53:48.752  2129  4097 I Finsky  : [131] VerifyApps: Anti-malware verification task started for package=com.ethan.homeremote
+01-02 03:53:48.865  2129  4097 I Finsky  : [131] VerifyApps: APK is not malformed
+01-02 03:53:48.881  2129  4097 I Finsky  : [131] VerifyApps: Installer app: com.qwerno.tryout
+01-02 03:53:48.892  2129  4097 I Finsky  : [131] VerifyApps: chooseScanResult for package=com.ethan.homeremote with timeout=15000ms
+01-02 03:53:48.893  2129  3535 I Finsky  : [61] VerifyApps: Starting APK Analysis scan for com.ethan.homeremote.
+01-02 03:53:48.895  2129  3540 E Finsky  : [63] VerifyApps: APK Analysis scan failed for com.ethan.homeremote
+01-02 03:53:48.895  2129  3540 I Finsky  : [63] VerifyApps: APK Analysis scan finished for com.ethan.homeremote. Verdict: 0
+01-02 03:53:48.897  2129  4097 I Finsky  : [131] VerifyApps: firstScanResult for package=com.ethan.homeremote: 0
+01-02 03:53:48.897  2129  4097 I Finsky  : [131] VerifyApps: firstScanResult verdict is 0. Checking for extended timeout.
+01-02 03:53:48.897  2129  4097 I Finsky  : [131] VerifyApps: Timeout for second result: 14994ms
+01-02 03:53:49.191  2129  2474 I Finsky  : [44] VerifyApps: Verification package=com.ethan.homeremote, id=1, response=9, upload_requested=false, enable_ecm=true
+01-02 03:53:49.192  2129  4097 I Finsky  : [131] VerifyApps: overallScanResult for package=com.ethan.homeremote: 9
+01-02 03:53:49.192  2129  4097 I Finsky  : [131] VerifyApps: chooseScanResult returning verdict 9 for package=com.ethan.homeremote
+01-02 03:53:49.196  2129  4097 I Finsky  : [131] VerifyApps: Preparing for JIT scan
+01-02 03:53:52.903  2129  3475 I Finsky  : [51] VerifyApps: JIT scan starting
+01-02 03:53:52.908  2129  3475 I Finsky  : [51] VerifyApps: Stripped APK Bundle upload starting
+01-02 03:53:53.478  2129  3535 I Finsky  : [61] VerifyApps: SAB build time PT0.569931992S
+01-02 03:53:57.774  2129  5820 I Finsky  : [205] VerifyApps: JIT scan response: {"verdict":"SAFE"}
+01-02 03:53:57.780  2129  5820 I Finsky  : [205] VerifyApps: JIT scan completed successfully with response code: 200
+01-02 03:53:57.780  2129  5820 I Finsky  : [205] VerifyApps: Error tracking SAB build time
+01-02 03:53:57.780  2129  5820 I Finsky  : [205] VerifyApps: Error tracking SAB upload time
+01-02 03:53:57.780  2129  5820 I Finsky  : [205] VerifyApps: JIT latency: Latency(buildAndUploadSabTime=PT0S, scanTime=PT4.877187027S)
+01-02 03:54:02.561  2129  3498 I Finsky  : [57] VerifyApps: waiting for app installation for com.ethan.homeremote
+01-02 03:54:02.676  2129  4097 I Finsky  : [131] VerifyApps AdvancedProtection: Verify AP install started
+01-02 03:54:02.677  2129  4097 I Finsky  : [131] VerifyApps AdvancedProtection: Allowing install because there are no Advanced Protection users
+01-02 03:54:02.694  2129  2129 I Finsky  : [2] VerifyApps AdvancedProtection: Reported Advanced Protection verification result: ALLOW
+01-02 03:54:02.702  2129  4097 I Finsky  : [131] VerifyApps: Returning package verification result id=1, result=ALLOW
+01-02 03:54:02.709  2129  2129 I Finsky  : [2] VerifyApps: Install-time verification complete: id=1, package_name=com.ethan.homeremote
+01-02 03:54:03.192  2129  2129 I Finsky  : [2] VerifyApps: app installation complete for com.ethan.homeremote
+01-02 03:54:03.246  2129  3535 I Finsky  : [61] VerifyApps: running post install verification task for package: com.ethan.homeremote, install ID: 930f96f7-0d6a-44b3-9599-98e3554387b6
+01-02 03:54:03.254  2129  3535 I Finsky  : [61] VerifyApps: Putting package com.ethan.homeremote in ECM mode succeeded
+=== 03:59:00
+01-02 03:58:56.404  6439  6439 I Finsky  : [2] VerifyApps: Install-time verification requested for package com.ethan.homeremote, PackageManager id = 3, Verifier id = 4a376b56-e102-42d1-8440-c3d3bd312204
+01-02 03:58:56.430  6439  6464 W Finsky  : [58] VerifyApps: [ADV] AdvReportCollector not found in coroutine context.
+01-02 03:58:56.437  6439  6464 W Finsky  : [58] VerifyApps: [ADV] No verification policy was set for user 0. Using default policy.
+01-02 03:58:56.437  6439  6464 I Finsky  : [58] VerifyApps: [ADV] Initial fallback verdict decided: 1
+01-02 03:58:56.437  6439  6464 I Finsky  : [58] VerifyApps: [ADV] Starting verification task for com.ethan.homeremote (id=3)
+01-02 03:58:56.441  6439  6464 I Finsky  : [58] VerifyApps: [ADV] Calling Verifier app on newer Android version for com.ethan.homeremote
+01-02 03:58:56.456  6439  6468 W Finsky  : [59] VerifyApps: [ADV] AdvReportCollector not found in coroutine context.
+01-02 03:58:56.457  6439  6468 I Finsky  : [59] VerifyApps: [ADV] Calling Verifier app on newer Android version for com.ethan.homeremote
+01-02 03:58:56.457  6439  6468 I Finsky  : [59] VerifyApps: [ADV] Call Strategy for com.ethan.homeremote (id=3): CALL_VERIFIER_APP
+01-02 03:58:56.457  6439  6468 W Finsky  : [59] VerifyApps: [ADV] No verification policy was set for user 0. Using default policy.
+01-02 03:58:56.457  6439  6468 I Finsky  : [59] VerifyApps: [ADV] Calling Verifier app for com.ethan.homeremote (id=3)
+01-02 03:58:56.461  6439  6468 I Finsky  : [59] VerifyApps: [ADV] Added the Verifier app to the temp allowlist for PT30S
+01-02 03:58:56.471  6439  6463 I Finsky  : [57] VerifyApps: [ADV] Verifier app is not installed. Passing by default for com.ethan.homeremote (id=3)
+01-02 03:58:56.471  6439  6463 I Finsky  : [57] VerifyApps: [ADV] Scan finished for com.ethan.homeremote (id=3) with verdict 0
+01-02 03:58:56.472  6439  6463 W Finsky  : [57] VerifyApps: [ADV] AdvReportCollector not found in coroutine context.
+01-02 03:58:56.472  6439  6463 W Finsky  : [57] VerifyApps: [ADV] AdvReportCollector not found in coroutine context.
+01-02 03:58:56.472  6439  6463 W Finsky  : [57] VerifyApps: [ADV] No verification policy was set for user 0. Using default policy.
+01-02 03:58:56.472  6439  6463 I Finsky  : [57] VerifyApps: [ADV] Enforcing policy 0 for com.ethan.homeremote. Scan verdict: 0
+01-02 03:58:56.472  6439  6463 I Finsky  : [57] VerifyApps: [ADV] Enforced verdict for com.ethan.homeremote: VERIFICATION_ALLOW
+01-02 03:58:56.472  6439  6463 I Finsky  : [57] VerifyApps: [ADV] Policy enforced for com.ethan.homeremote (id=3). Verdict: VERIFICATION_ALLOW
+01-02 03:58:56.473  6439  7986 I Finsky  : [132] VerifyApps: Anti-malware verification task started for package=com.ethan.homeremote
+01-02 03:58:56.498  6439  7986 I Finsky  : [132] VerifyApps: APK is not malformed
+01-02 03:58:56.510  6439  7986 I Finsky  : [132] VerifyApps: Installer app: com.qwerno.tryout
+01-02 03:58:56.515  6439  7986 I Finsky  : [132] VerifyApps: chooseScanResult for package=com.ethan.homeremote with timeout=15000ms
+01-02 03:58:56.515  6439  6468 I Finsky  : [59] VerifyApps: Starting APK Analysis scan for com.ethan.homeremote.
+01-02 03:58:56.534  6439  6468 E Finsky  : [59] VerifyApps: APK Analysis scan failed for com.ethan.homeremote
+01-02 03:58:56.534  6439  6468 I Finsky  : [59] VerifyApps: APK Analysis scan finished for com.ethan.homeremote. Verdict: 0
+01-02 03:58:56.534  6439  7986 I Finsky  : [132] VerifyApps: firstScanResult for package=com.ethan.homeremote: 0
+01-02 03:58:56.534  6439  7986 I Finsky  : [132] VerifyApps: firstScanResult verdict is 0. Checking for extended timeout.
+01-02 03:58:56.534  6439  7986 I Finsky  : [132] VerifyApps: Timeout for second result: 14980ms
+01-02 03:58:57.574  6439  7990 I Finsky  : [133] VerifyApps: Verification package=com.ethan.homeremote, id=3, response=15, upload_requested=false, enable_ecm=true
+01-02 03:58:57.577  6439  7986 I Finsky  : [132] VerifyApps: overallScanResult for package=com.ethan.homeremote: 15
+01-02 03:58:57.577  6439  7986 I Finsky  : [132] VerifyApps: chooseScanResult returning verdict 15 for package=com.ethan.homeremote
+01-02 03:58:57.578  6439  7986 I Finsky  : [132] VerifyApps AdvancedProtection: Verify AP install started
+01-02 03:58:57.578  6439  7986 I Finsky  : [132] VerifyApps AdvancedProtection: Allowing install because there are no Advanced Protection users
+01-02 03:58:57.578  6439  6464 I Finsky  : [58] VerifyApps: waiting for app installation for com.ethan.homeremote
+01-02 03:58:57.580  6439  6439 I Finsky  : [2] VerifyApps AdvancedProtection: Reported Advanced Protection verification result: ALLOW
+01-02 03:58:57.581  6439  7986 I Finsky  : [132] VerifyApps: Returning package verification result id=3, result=ALLOW
+01-02 03:58:57.584  6439  6439 I Finsky  : [2] VerifyApps: Install-time verification complete: id=3, package_name=com.ethan.homeremote
+01-02 03:58:57.866  6439  6439 I Finsky  : [2] VerifyApps: app installation complete for com.ethan.homeremote
+01-02 03:58:57.902  6439  6463 I Finsky  : [57] VerifyApps: running post install verification task for package: com.ethan.homeremote, install ID: 4a376b56-e102-42d1-8440-c3d3bd312204
+01-02 03:58:57.955  6439  6463 I Finsky  : [57] VerifyApps: Putting package com.ethan.homeremote in ECM mode succeeded
