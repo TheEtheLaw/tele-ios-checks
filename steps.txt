@@ -1,0 +1,25 @@
+03:38:52 Android 16 (36) is up, Physical size: 720x1600
+03:38:55 installed
+03:39:05 pressed: No TV here? Try the demo (at 360 1464)
+03:39:13 pressed: Show my screen (at 532 204)
+03:39:18 pressed: Allow (at 360 904)
+03:39:22 Android:  text="Allow Tele to send you notifications?"  text="Allow"  text="Don’t allow" 
+03:39:24 pressed: A single app|Share one app (at 360 794)
+03:39:28 pressed: Share entire screen|Entire screen|Share your entire screen (at 360 937)
+03:39:32 pressed: Share screen|Start|Start now|Next (at 527 1200)
+03:39:37 the service: isForeground=true foregroundId=7 types=0x00000020
+03:39:42 the work:  3176 u0_a216 10 -10 16G 172M 83M S 10.0 4.3 0:02.37 com.qwerno.tele
+03:39:50 in front: ResumedActivity=ActivityRecord{89582754 u0 com.android.settings/.homepage.SettingsHomepageActivity t9}, the work:  3176 u0_a216 20 0 15G 164M 83M S 0.0 4.1 0:03.05 com.qwerno.tele
+03:39:59 pressed: Stop (at 165 865)
+03:40:08 pressed: Show my screen (at 532 204)
+03:40:13 pressed: A single app|Share one app (at 360 794)
+03:40:16 pressed: Share entire screen|Entire screen|Share your entire screen (at 360 937)
+03:40:21 pressed: Share screen|Start|Start now|Next (at 527 1200)
+03:40:37 pressed: Stop (at 111 627)
+03:40:42 pressed: Show my screen (at 532 204)
+03:40:52 NOT there: Share entire screen|Entire screen|Share your entire screen. What is:  text="Share your screen with Tele?"  text="Share one app"  text="When you’re sharing an app, anything shown or played in that app is visible to Tele. So be careful with things like passwords, payment details, messages, photos, and audio and video."  text="Cancel"  text="Next" 
+03:40:54 pressed: Share screen|Start|Start now|Next (at 579 1200)
+03:40:59 pressed: Show test|showtest|Flash|Settings (at 154 631)
+03:41:11 pressed: Stop (at 111 627)
+03:41:15 its lines: 17
+03:41:18 crashes: 0
