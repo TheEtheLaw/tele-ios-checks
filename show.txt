@@ -1,0 +1,40 @@
+01-02 03:02:17.255   670   702 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService
+01-02 03:02:17.255   670   702 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+01-02 03:03:58.978   670   758 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity} with LAUNCH_SINGLE_TOP from uid 10216 (rr=155891152) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 03:03:58.987  1092  1161 V WindowManagerShell: Transition requested (#16): android.os.BinderProxy@54188cf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.MainActi
+01-02 03:03:59.261   670  1797 D MediaProjectionMetricsLogger: logInitiated
+01-02 03:03:59.301   670  2204 D MediaProjectionMetricsLogger: logPermissionRequestDisplayed
+01-02 03:04:00.375   670  2204 D CoreBackPreview: Window{80f755c u0 com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e5d5678, mPriority=-
+01-02 03:04:00.389  1092  1161 V WindowManagerShell:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity)/@0xda05c67 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 160
+01-02 03:04:00.400  1092  1161 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=16 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.Me
+01-02 03:04:00.400  1092  1161 V WindowManagerShell: start default transition animation, info = {id=16 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActi
+01-02 03:04:00.409   670   693 I ActivityTaskManager: Displayed com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity for user 0: +1s420ms
+01-02 03:04:00.410   670   693 V WindowManager: Sent Transition (#16) createdAt=01-02 03:03:58.966 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.MainActiv
+01-02 03:04:00.410   670   693 V WindowManager:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity)/@0x618bdb6 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=
+01-02 03:04:13.740  3047  3047 I TeleShow: Android's answer: yes
+01-02 03:04:13.741  1092  1161 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity)/@0x8ad8a7a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(72
+01-02 03:04:13.742   670   693 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity)/@0x618bdb6 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 16
+01-02 03:04:13.742  1092  1161 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.
+01-02 03:04:13.747  1092  1161 V WindowManagerShell: start default transition animation, info = {id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{73427257 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionAc
+01-02 03:04:13.765   670  1487 V MediaProjectionManagerService: Start the token instance com.android.server.media.projection.MediaProjectionManagerService$MediaProjection@6ab18fa
+01-02 03:04:13.778  3047  3047 I TeleShow: to a TV, the screen is ours to send
+01-02 03:04:14.034  1092  1092 D VRI[MediaProjectionPermissionActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-02 03:04:14.395  3047  6066 I TeleShow: the screen, 720 x 1600, goes as 486 x 1080, H.264 (c2.android.avc.encoder), at most 15.6 Mbit/s
+01-02 03:04:15.040   670  1229 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 720, 1600) position= Point(360, 800)
+01-02 03:04:15.040   670  1229 D MediaProjectionMetricsLogger: targetChangeType= changeBounds
+01-02 03:04:15.041   670  1229 D MediaProjectionMetricsLogger: logChangedWindowingMode: windowingMode= fullscreen
+01-02 03:04:15.042   670  1229 D MediaProjectionMetricsLogger: targetChangeType= changeWindowingMode
+01-02 03:04:15.042   670  1229 D MediaProjectionMetricsLogger: logInProgress
+01-02 03:04:15.055   670  1229 D DisplayManagerService: Content Recording: notifying MediaProjection of successful VirtualDisplay creation.
+01-02 03:04:15.178  3047  6066 I TeleShow: Android shows 720 x 1600 of this phone
+01-02 03:04:15.186   670  1229 D CoreBackPreview: Window{80f755c u0 com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity}: Setting back callback null
+01-02 03:04:16.204  3047  6080 I TeleShow: the phone's sound is heard -26 ms after it's caught, caught at 100% of its loudness
+01-02 03:04:40.156  3047  3047 I TeleShow: over: stopped here, 220 pictures, 0 left out, 1067 KB, 15552 kbit/s meant, 0 times less, longest wait 0 ms, 486 x 1080 H.264, 675 ms from the screen to the line, its sound caught at 100%, the loudest 0
+01-02 03:04:40.166   670   694 D MediaProjectionManagerService: Content Recording: Stopped MediaProjection due to foreground service change
+01-02 03:04:40.167   670   694 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 175339 countStarts= 1
+01-02 03:04:40.167   670   694 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+01-02 03:04:40.167   670   694 D MediaProjectionMetricsLogger: logStopped: wasCaptureInProgress=true stopReason=7
+01-02 03:04:40.175  3047  6095 V MediaProjection: Dispatch stop to 1 callbacks.
+01-02 03:04:40.197  3047  6066 D MediaProjection: Content Recording: stopping projection
+01-02 03:04:40.211   670  1676 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10216, pid=3047)
+01-02 03:04:40.348   670   670 W Looper  : Slow dispatch took 175ms main app=system_server main=true group=FOREGROUND h=android.os.Handler c=com.android.server.media.projection.MediaProjectionManagerService$ClientStopCallback@cb3a7b3 m=0

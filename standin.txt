@@ -1,0 +1,5 @@
+Living Room (84cce20ad0483f547aa896bc28984fb2): link on 8791, remote on 6467 and 6466, control on 18799
+Living Room: pairing Google sdk_gphone64_x86_64: code on screen
+Living Room: paired Google sdk_gphone64_x86_64
+Living Room: phone link: sdk_gphone64_x86_64 says: remote: paired
+Living Room: phone link: sdk_gphone64_x86_64 says: remote: connected to Qwerno Living Room, its remote 6.3
