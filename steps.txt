@@ -1,0 +1,26 @@
+02:46:27 Android 14 (34) is up, Physical size: 720x1600
+02:46:31 both on the phone: 2
+02:46:56 the old one:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:46:56 the TV so far: here at 18791;a phone asks for a code;paired=true;
+02:47:06 the new one:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  text="Your TV came along"  content-desc="Close"  text="It's all set up here, with no code to type. The Tele you had before is still on this phone, and isn't needed anymore."  text="Later"  text="Remove it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:47:06 the TV now: here at 18791;a phone asks for a code;paired=true;
+02:47:09 pressed: Later (at 193 1464)
+02:47:14 after Later:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:47:25 opened again:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:47:42 two days later:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  text="Two Teles"  content-desc="Close"  text="The Tele you had before is still on this phone, and isn't needed anymore."  text="Later"  text="Remove it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:47:45 pressed: Remove it (at 527 1464)
+02:47:50 Android:  text="Tele"  text="Do you want to uninstall this app?"  text="Cancel"  text="OK" 
+02:47:53 pressed: OK|Uninstall (at 582 945)
+02:47:58 left on the phone: package:com.qwerno.tele 
+02:48:06 the new one alone:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:48:06 both again: 2
+02:48:16 the one from a TV again:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  text="Your TV came along"  content-desc="Close"  text="It's all set up here, with no code to type. The Tele you had before is still on this phone, and isn't needed anymore."  text="Later"  text="Remove it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:48:18 pressed: Remove it (at 527 1464)
+02:48:23 pressed: OK|Uninstall (at 582 945)
+02:48:28 left on the phone: package:com.ethan.homeremote 
+02:48:36 it alone:  content-desc="PC check: change the TV"  text="PC check"  content-desc="Show my screen"  content-desc="PC check"  content-desc="It takes searches and links from this phone, and keeps its keys to its own remote."  text="Search on it"  content-desc="Remote"  content-desc="Browse"  content-desc="TVs" 
+02:48:36 the TV at the end of it: here at 18791;a phone asks for a code;paired=true;
+02:48:45 adb asks for the TVs: Error while accessing provider:com.ethan.homeremote.move java.lang.IllegalStateException: Could not find provider: com.ethan.homeremote.move 	at com.android.commands.content.Content$Command.execute(Co
+02:48:54 one that isn't ours:  text="Mon, Jan 4"  content-desc="Mon, Jan 4"  content-desc="Home"  text="Phone"  content-desc="Phone"  text="Messages"  content-desc="Messages"  text="Gmail"  content-desc="Predicted app: Gmail"  text="Chrome"  content-desc="Chrome"  text="Camera"  content-desc="Camera"  content-desc="Search"  content-desc="Google app"  content-desc="Voice search"  content-desc="Google Lens" 
+01-02 02:46:56.510  5062  5075 I HomeRemote: the TVs go to the Tele from Google Play
+02:48:57 crashes: 0
