@@ -1,0 +1,12 @@
+09:39:21 Tele-phone-27.apk, SHA-256 d2c386e9770c75de7fbe294ba79dd7878a2943a2a1330fb3ea8aa72926bdcd5b
+09:42:05 Phone 1: Android 17, Play Store 53.0.45
+09:43:55  Install this app? | Tele | Cancel | Install
+09:43:59  Google Play Protect | App scan recommended | Tele | Play Protect hasn’t seen this app before. To protect your device and data, send this app to Google for a security scan. | More details | Scan app | Don't install app
+09:44:06  Working | Installer
+09:44:10  In place | Installer
+09:44:10  (the Play Store restarted in between, so that doesn't count)
+09:44:10 Google's answer: none, asked: 1, scan: none
+09:45:56  Install this app? | Tele | Cancel | Install
+09:46:00  In place | Installer
+09:46:00 Google's answer: 15, asked: no, scan: none
+09:46:00 Google knows this version: phone 1, brand-new, got it without a question
