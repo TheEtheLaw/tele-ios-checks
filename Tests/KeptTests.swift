@@ -72,6 +72,23 @@ final class KeptTests: XCTestCase {
         XCTAssertNil(read.tvs.first?.own)
     }
 
+    /// A TV that has a remote of its own isn't one that only takes what's sent to it, whatever an older version took it for while it was starting.
+    func testHasRemote() {
+        func t(_ id: String, _ kind: String? = nil, pin: String? = nil, own: Bool? = nil) -> Tv {
+            var x = tv(id, 1)
+            x.kind = kind
+            x.pin = pin
+            x.own = own
+            x.sendOnly = true
+            return x
+        }
+        var k = Kept()
+        k.tvs = [t("a", "projector"), t("b", pin: "12"), t("c", own: true), t("d", "tv"), t("e")]
+        XCTAssertEqual(k.tvs.map(\.hasRemote), [true, true, true, false, false])
+        k.putRight()
+        XCTAssertEqual(k.tvs.map(\.sendOnly), [false, false, false, true, true])
+    }
+
     /// The TV's answer in words: what it did, or why not.
     func testAnswers() {
         func a(_ ok: Bool, _ name: String, _ said: String) -> [String] {

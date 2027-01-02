@@ -66,6 +66,7 @@ final class RemoteModel: ObservableObject {
         volume = Volume()
         wanted = nil
         front = ""
+        startingSince = nil
         state = t?.sendOnly == true ? .sendOnly : .connecting
         demo = t?.isDemo == true ? DemoTv(self) : nil
         if connect { self.connect() }
@@ -74,12 +75,14 @@ final class RemoteModel: ObservableObject {
     /// The same TV, changed (its name or address, or that it has no remote).
     private func update(_ t: Tv) {
         if t != tv { tv = t }
-        if t.sendOnly, session == nil, state == .connecting { state = .sendOnly }
+        if t.sendOnly, session == nil, state == .connecting, !t.hasRemote { state = .sendOnly }
+        if !t.sendOnly, state == .sendOnly { state = .connecting }
     }
 
     /// The app came on screen.
     func wake() {
         awake = true
+        startingSince = nil
         demo?.look()
         connect()
     }
@@ -129,9 +132,11 @@ final class RemoteModel: ObservableObject {
                 var line: SecureLine
                 do {
                     line = try await me.line(at.host, port: Atv.remotePort)
-                } catch let e as LinkError where e == .unreachable || e == .timedOut {
+                } catch let e as LinkError where e == .unreachable || e == .timedOut || e == .nobodyHome {
+                    // Tele answers there, and its own remote doesn't: it's the TV all right.
+                    if e == .nobodyHome, (try? await TvLink.call.hello(at, seconds: 3))?.id == t.id { throw e }
                     // Its address may have changed: wherever it is on the Wi-Fi now.
-                    guard let f = await Finder.find(t.id, seconds: 4), f.address != at else { throw e }
+                    guard let f = await Finder.find(t.id, seconds: 4), f.address != at else { throw e == .nobodyHome ? LinkError.unreachable : e }
                     at = f.address
                     Store.shared.change { $0.change(t.id) { $0.address = at } }
                     line = try await me.line(at.host, port: Atv.remotePort)
@@ -165,6 +170,7 @@ final class RemoteModel: ObservableObject {
 
     private func connected(_ s: AtvSession, _ t: Tv, _ at: Address) {
         connecting = false
+        startingSince = nil
         session = s
         lastNote = ""
         if t.pin == nil || t.address != at || t.sendOnly {
@@ -192,10 +198,25 @@ final class RemoteModel: ObservableObject {
         }
     }
 
+    /// Since when Tele on the TV answers but its own remote doesn't yet: the TV is starting (nil: it isn't). That long it's "Connecting", then it's said.
+    private var startingSince: Date?
+    private static let starts: TimeInterval = 60
+
+    private func starting() {
+        if startingSince == nil { note("remote: nothing there yet, though Tele is up: the TV is starting") }
+        let since = startingSince ?? Date(), late = Date().timeIntervalSince(since) >= Self.starts
+        startingSince = since
+        state = late ? .trouble("Tele is up on it, but the TV’s own remote isn’t. Turn the TV off and on again.") : .connecting
+        again(after: late ? 4 : 1.5)
+    }
+
     private func failed(_ e: Error, _ t: Tv) {
         connecting = false
+        if t.hasRemote, case LinkError.nobodyHome = e { return starting() }
+        startingSince = nil
         if t.sendOnly, case LinkError.nobodyHome = e {} else if t.sendOnly, e is LinkError { // a Samsung TV that's off, say
             state = .sendOnly
+            again(after: 10)
             return
         }
         switch e {
@@ -210,6 +231,7 @@ final class RemoteModel: ObservableObject {
                 Store.shared.change { $0.change(t.id) { $0.sendOnly = true } }
                 home?.reload()
             }
+            again(after: 10) // (asked now and then all the same)
         default:
             note("remote: \(e)")
             state = .trouble(Words.remote(e, t.name))

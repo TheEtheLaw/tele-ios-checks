@@ -43,6 +43,8 @@ final class Store: @unchecked Sendable {
 
     private static func load(_ at: URL) -> Kept? {
         guard let d = try? Data(contentsOf: at) else { return nil }
-        return try? JSONDecoder().decode(Kept.self, from: d)
+        var k = try? JSONDecoder().decode(Kept.self, from: d)
+        k?.putRight()
+        return k
     }
 }

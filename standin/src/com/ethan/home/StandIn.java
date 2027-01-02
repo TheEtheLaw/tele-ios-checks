@@ -40,7 +40,7 @@ public final class StandIn implements PhoneServer.Tv {
     private static File films = new File("films");
     private volatile int film = -1;
     private volatile long at, since;
-    private volatile boolean paused, asleep, old;
+    private volatile boolean paused, asleep, old, samsung;
     private volatile int arts;
 
     private StandIn(String name) {
@@ -125,7 +125,7 @@ public final class StandIn implements PhoneServer.Tv {
         return null;
     }
 
-    public String kind() { return "box"; }
+    public String kind() { return samsung ? "" : "box"; }
 
     private static JSONObject item(int i) {
         return PhoneServer.obj("id", "t:tt000000" + i + (i == 1 ? ":series" : ":movie"), "title", FILMS[i][0], "line", String.valueOf(2024 - i), "art", PhoneNow.number(FILMS[i][1]));
@@ -298,6 +298,7 @@ public final class StandIn implements PhoneServer.Tv {
             else if ("clock".equals(what)) offset[0] = Long.parseLong(q.get("ms"));
             else if ("play".equals(what)) tv.play(Integer.parseInt(q.get("film")), Long.parseLong(q.getOrDefault("at", "0")));
             else if ("old".equals(what)) tv.old = "1".equals(q.get("on"));
+            else if ("noremote".equals(what)) tv.samsung = true;
             else if ("seals".equals(what)) link.seals = "1".equals(q.get("on")); // (4.82) 0: a TV from before, which takes no encrypted requests
             else if ("game".equals(what)) tv.game = "1".equals(q.get("on"));
             else if ("hevc".equals(what)) tv.hevc = "1".equals(q.get("on"));

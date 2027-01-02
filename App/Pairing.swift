@@ -179,8 +179,8 @@ final class Pairing: ObservableObject, Identifiable {
             remote = try await AtvPairing(line, mine: me.key, name: "Tele on \(UIDevice.current.name)")
             step = .remote
         } catch LinkError.nobodyHome {
-            // No remote service on this TV: sending is what it takes, and that's paired.
-            Store.shared.change { $0.change(t.id) { $0.sendOnly = true } }
+            // No remote service on this TV: sending is what it takes, and that's paired. (Or it's starting: the remote's page asks it again.)
+            Store.shared.change { $0.change(t.id) { $0.sendOnly = !$0.hasRemote } }
             home?.pairingDone()
         } catch {
             if !Task.isCancelled { stop(Words.remote(error, name)) }

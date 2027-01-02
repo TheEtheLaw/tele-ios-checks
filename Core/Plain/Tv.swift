@@ -23,6 +23,10 @@ struct Tv: Codable, Equatable, Identifiable, Sendable {
     /// It has taken encrypted requests with this key: nothing goes to it in any other way again (nil: not yet).
     var sealed: Bool?
 
+    /// It has a remote of its own, whatever its port says just now: this iPhone has used it, or it's a thing that runs Android TV. (One that was
+    /// just turned on answers as Tele before its own remote is up, and was taken for a Samsung TV then: its keys went away.)
+    var hasRemote: Bool { pin != nil || own == true || ["box", "stick", "projector", "portable"].contains(kind ?? "") }
+
     /// The demo: a TV that's only in the app, for anyone without a TV that runs Tele.
     static let demoId = String(repeating: "0", count: 32)
     static func demo() -> Tv { Tv(id: demoId, name: "Demo TV", address: Address(host: "0.0.0.0", port: 0), key: [], used: Date()) }
@@ -57,6 +61,11 @@ struct Kept: Codable, Equatable {
 
     /// Where this iPhone's screen goes ("Show my screen"): the TV in use, or the last one used that can take it.
     var screenTv: Tv? { inOrder.first { !$0.isDemo && !$0.sendOnly } }
+
+    /// Taken for one without a remote by an older version, which it isn't.
+    mutating func putRight() {
+        for i in tvs.indices where tvs[i].sendOnly && tvs[i].hasRemote { tvs[i].sendOnly = false }
+    }
 
     /// Adds a TV, or takes the place of the one with its id.
     mutating func put(_ tv: Tv) {

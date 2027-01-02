@@ -1,1 +1,3 @@
-iPhone 17 Pro|HomeRemoteUITests/ScreensTests/testShowing HomeRemoteUITests/ScreensTests/testTv HomeRemoteUITests/ScreensTests/testTwoPhones|26.5 by 27.2|
+iPhone 16 Pro Max|HomeRemoteTests HomeRemoteUITests/ScreensTests/testStarting HomeRemoteUITests/ScreensTests/testTv HomeRemoteUITests/ScreensTests/testZSendOnly|27.2|
+iPhone 17 Pro|HomeRemoteUITests/ScreensTests/testStarting HomeRemoteUITests/ScreensTests/testTv HomeRemoteUITests/ScreensTests/testTwoPhones|26.5 by 27.2|
+archive||27.2|

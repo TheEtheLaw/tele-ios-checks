@@ -63,9 +63,13 @@ public final class StandInRemote {
     private volatile Socket sessionSocket;
     private final List<ServerSocket> open = new ArrayList<>();
 
+    private final int pairPort, remotePort;
+
     public StandInRemote(String name, int pairPort, int remotePort, boolean plain) throws Exception {
         this.name = name;
         this.plain = plain;
+        this.pairPort = pairPort;
+        this.remotePort = remotePort;
         id = AtvCert.make("atvremote-tv");
         field.heard = fresh -> {
             OutputStream out = session;
@@ -75,7 +79,13 @@ public final class StandInRemote {
                 else if (field.there()) send(out, new Proto.Out().msg(22, new Proto.Out().msg(2, fieldNow())));
             } catch (IOException ignored) { } // the phone went
         };
+        up();
+    }
+
+    /** Listens (again): a TV's remote comes up a while after the TV. */
+    private void up() throws Exception {
         ServerSocket pair = listen(pairPort), remote = listen(remotePort);
+        open.clear();
         open.add(pair);
         open.add(remote);
         run("pair", () -> {
@@ -292,6 +302,10 @@ public final class StandInRemote {
                 case "silent":
                     silent = !"off".equals(q.get("to"));
                     break;
+                case "remoteup":
+                    up();
+                    break;
+                case "remotedown": // a TV that was just turned on: its remote isn't up yet
                 case "noremote": // a TV without a remote service (Samsung's): nobody answers there
                     for (ServerSocket s : open) s.close();
                     if (sessionSocket != null) sessionSocket.close();
@@ -311,7 +325,7 @@ public final class StandInRemote {
                 default:
                     break;
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             System.out.println("stand-in remote, " + what + ": " + e);
         }
     }

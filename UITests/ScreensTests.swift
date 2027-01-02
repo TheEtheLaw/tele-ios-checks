@@ -425,6 +425,27 @@ final class ScreensTests: XCTestCase {
         try await state("a key") { ($0["keys"] as? [String] ?? []).last == "19" }
     }
 
+    /// A TV that was just turned on: Tele there answers before its own remote does. The keys stay, and it connects by itself.
+    func testStarting() async throws {
+        try await standIn("/do?what=forget")
+        try await standIn("/do?what=newremote")
+        try await standIn("/do?what=clear")
+        app.launch()
+        try await pairLivingRoom(remote: true)
+        wait(line, 15) { !$0.contains("Connecting") }
+        try await standIn("/do?what=remotedown")
+        wait(line, 12) { $0.contains("Connecting") }
+        try await Task.sleep(nanoseconds: 8_000_000_000)
+        see(app.buttons["OK"].firstMatch)
+        XCTAssertFalse(app.buttons["Search on it"].exists, "taken for a TV without a remote")
+        wait(line, 2) { $0.contains("Connecting") }
+        picture("29 a TV that is starting")
+        try await standIn("/do?what=remoteup")
+        wait(line, 12) { !$0.contains("Connecting") }
+        press("OK")
+        try await state("a key after it") { ($0["keys"] as? [String] ?? []).contains("23") }
+    }
+
     func testTv() async throws {
         try await standIn("/do?what=forget")
         try await standIn("/do?what=newremote")
