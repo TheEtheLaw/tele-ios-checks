@@ -1,0 +1,20 @@
+03:29:27 Android 17 (37) is up, Physical size: 720x1600
+03:29:34 installed
+03:29:44 pressed: No TV here? Try the demo (at 360 1464)
+03:29:51 pressed: Show my screen (at 532 204)
+03:29:57 pressed: Allow (at 360 924)
+03:30:02 Android:  text="Allow Tele to send you notifications?"  text="Allow"  text="Don’t allow" 
+03:30:04 pressed: A single app|Share one app (at 360 794)
+03:30:08 pressed: Share entire screen|Entire screen|Share your entire screen (at 360 937)
+03:30:13 pressed: Share screen|Start|Start now|Next (at 527 1200)
+03:30:20 the service: isForeground=true foregroundId=7 types=0x00000020
+03:30:24 the work:  3412 u0_a237 10 -10 14G 176M 92M S 14.7 4.4 0:04.51 com.qwerno.tele
+03:30:33 in front: ResumedActivity=ActivityRecord{161621450 u0 com.android.settings/.homepage.SettingsHomepageActivity t9}, the work:  3412 u0_a237 20 0 14G 167M 92M S 0.5 4.2 0:05.53 com.qwerno.tele
+03:30:46 pressed: Stop (at 205 760)
+03:30:57 pressed: Show my screen (at 532 204)
+03:31:02 pressed: A single app|Share one app (at 360 794)
+03:31:05 pressed: Share entire screen|Entire screen|Share your entire screen (at 360 937)
+03:31:09 pressed: Share screen|Start|Start now|Next (at 527 1200)
+03:31:27 pressed: Stop (at 111 627)
+03:31:30 its lines: 10
+03:31:33 crashes: 0

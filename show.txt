@@ -1,0 +1,127 @@
+01-02 03:29:41.674   656   686 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService
+01-02 03:29:41.674   656   686 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.media.projection.MediaProjectionManagerService took to complete: 0ms
+01-02 03:29:57.024   656  2320 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{7cf955 #8 type=standard A=10237:com.qwerno.tele} activity=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t-1} display-from-task=0 display-i
+01-02 03:29:57.024   656  2320 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity} with LAUNCH_SINGLE_TOP from uid 10237 (com.qwerno.tele) (rr=185863180) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 03:29:57.199  1158  1219 V WindowManagerShell: Transition requested (#18): android.os.BinderProxy@86b2248 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10237 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.
+01-02 03:29:57.208   656  2321 D MediaProjectionMetricsLogger: logInitiated
+01-02 03:29:57.247  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:29:57.247  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:29:57.258  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:29:57.258  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:29:57.259  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:29:57.259  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:29:57.281  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:29:57.281  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:29:57.308  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:27)
+01-02 03:29:57.308  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:29:57.308  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:29:57.311  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:27)
+01-02 03:29:57.311  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:29:57.311  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:29:57.386  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity$$ExternalSyntheticLambda0.run(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:11)
+01-02 03:29:57.386  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:1039)
+01-02 03:29:57.391   656  1354 D MediaProjectionMetricsLogger: logPermissionRequestDisplayed
+01-02 03:29:57.797  1158  1158 D VRI[MediaProjectionPermissionActivity]: WindowInsets changed: 720x1416 mandatorySystemGestures:[0,24,0,16] 
+01-02 03:29:57.821   656  1221 D CoreBackPreview: Window{961c4ae u0 com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@30ae396, mPriority=-
+01-02 03:29:57.827   656  1371 D WindowManager: setClientSurface Surface(name=VRI-com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity#142)/@0x8fecb17 for 961c4ae com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPer
+01-02 03:29:57.836  1158  1158 I Surface : Creating surface for consumer VRI[MediaProjectionPermissionActivity]#7(BLAST Consumer)7 with slotExpansion=1 for 64 slots
+01-02 03:29:57.839  1158  1158 D VRI[MediaProjectionPermissionActivity]: WindowInsets changed: 0x0 mandatorySystemGestures:null 
+01-02 03:29:57.940   656   677 I ActivityTaskManager: Displayed com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity for user 0: +969ms
+01-02 03:29:57.943   656   677 V WindowManager: Sent Transition (#18) createdAt=01-02 03:29:56.994 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10237 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.M
+01-02 03:29:57.944   656   677 V WindowManager:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#135)/@0xfa7569c sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 
+01-02 03:29:57.983  1158  1219 V WindowManagerShell:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#135)/@0x818a933 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(
+01-02 03:29:57.985  1158  1219 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.Me
+01-02 03:29:57.985  1158  1219 V WindowManagerShell: start default transition animation, info = {id=18 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActi
+01-02 03:30:12.238  3412  3412 I TeleShow: Android's answer: yes
+01-02 03:30:12.241  1158  1219 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#135)/@0x71aaba4 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=
+01-02 03:30:12.243  1158  1219 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=19 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.
+01-02 03:30:12.244  1158  1219 V WindowManagerShell: start default transition animation, info = {id=19 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionAc
+01-02 03:30:12.245   656   677 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{47139204 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#135)/@0xfa7569c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point
+01-02 03:30:12.275  1158  1158 D VRI[MediaProjectionPermissionActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-02 03:30:12.344   656   671 V MediaProjectionManagerService: Start the token instance com.android.server.media.projection.MediaProjectionManagerService$MediaProjection@f9ee8d7
+01-02 03:30:12.351  3412  3412 I TeleShow: to a TV, the screen is ours to send
+01-02 03:30:12.436   656  1371 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 720, 1600) position= Point(360, 800)
+01-02 03:30:12.436   656  1371 D MediaProjectionMetricsLogger: targetChangeType= changeBounds
+01-02 03:30:12.437   656  1371 D MediaProjectionMetricsLogger: logChangedWindowingMode: windowingMode= fullscreen
+01-02 03:30:12.437   656  1371 D MediaProjectionMetricsLogger: targetChangeType= changeWindowingMode
+01-02 03:30:12.437   656  1371 D MediaProjectionMetricsLogger: logInProgress
+01-02 03:30:12.438   656  1371 D DisplayManagerService: Content Recording: notifying MediaProjection of successful VirtualDisplay creation.
+01-02 03:30:12.485  3412  4844 I TeleShow: Android shows 720 x 1600 of this phone
+01-02 03:30:46.324   656   678 D MediaProjectionManagerService: Content Recording: Stopped MediaProjection due to foreground service change
+01-02 03:30:46.324   656   678 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 97034 countStarts= 1
+01-02 03:30:46.324   656   678 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+01-02 03:30:46.324   656   678 D MediaProjectionMetricsLogger: logStopped: wasCaptureInProgress=true stopReason=7
+01-02 03:30:46.355   656   678 D MediaProjectionManagerService: IAppContentProjectionCallback:null
+01-02 03:30:46.486  3412  4844 D MediaProjection: Content Recording: stopping projection
+01-02 03:30:46.487   656  2323 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10237, pid=3412)
+01-02 03:30:46.670  3412  4846 V MediaProjection: Dispatch stop to 1 callbacks.
+01-02 03:30:46.670  3412  4846 W LegacyMessageQueue: 	at android.media.projection.MediaProjection$CallbackRecord.onStop(MediaProjection.java:532)
+01-02 03:30:46.670  3412  4846 W LegacyMessageQueue: 	at android.media.projection.MediaProjection$MediaProjectionCallback.onStop(MediaProjection.java:501)
+01-02 03:30:46.670  3412  4846 W LegacyMessageQueue: 	at android.media.projection.IMediaProjectionCallback$Stub.onTransact(IMediaProjectionCallback.java:95)
+01-02 03:30:56.268   656  1459 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{7cf955 #8 type=standard A=10237:com.qwerno.tele} activity=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t-1} display-from-task=0 display-i
+01-02 03:30:56.268   656  1459 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity} with LAUNCH_SINGLE_TOP from uid 10237 (com.qwerno.tele) (rr=185863180) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 03:30:56.271  1158  1219 V WindowManagerShell: Transition requested (#23): android.os.BinderProxy@63a42fc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10237 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.
+01-02 03:30:56.542   656  2296 D MediaProjectionMetricsLogger: logInitiated
+01-02 03:30:56.551  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:30:56.551  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:30:56.551  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:30:56.551  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:30:56.551  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.createDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:4)
+01-02 03:30:56.551  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:983)
+01-02 03:30:56.555  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:30:56.555  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:30:56.601  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:27)
+01-02 03:30:56.601  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:30:56.601  1158  1158 E ContextImpl: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:30:56.608  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.BaseMediaProjectionPermissionDialogDelegate.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:27)
+01-02 03:30:56.608  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.setUpDialog(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:20)
+01-02 03:30:56.608  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:989)
+01-02 03:30:56.652  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity$$ExternalSyntheticLambda0.run(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:11)
+01-02 03:30:56.652  1158  1158 E StrictMode: 	at com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity.onCreate(go/retraceme 60dc040a53acb631af0f833f3081d09025179d7b25b69afb3e9624e2443c6f5b:1039)
+01-02 03:30:56.654   656  2323 D MediaProjectionMetricsLogger: logPermissionRequestDisplayed
+01-02 03:30:57.317  1158  1158 D VRI[MediaProjectionPermissionActivity]: WindowInsets changed: 720x1416 mandatorySystemGestures:[0,24,0,16] 
+01-02 03:30:57.324   656  1377 D WindowManager: setClientSurface Surface(name=VRI-com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity#218)/@0x4817db6 for de6f065 com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPer
+01-02 03:30:57.334   656  2296 D CoreBackPreview: Window{de6f065 u0 com.android.systemui/com.android.systemui.mediaprojection.permission.MediaProjectionPermissionActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@342ab7, mPriority=-1
+01-02 03:30:57.334  1158  1158 I Surface : Creating surface for consumer VRI[MediaProjectionPermissionActivity]#12(BLAST Consumer)12 with slotExpansion=1 for 64 slots
+01-02 03:30:57.335  1158  1158 D VRI[MediaProjectionPermissionActivity]: WindowInsets changed: 0x0 mandatorySystemGestures:null 
+01-02 03:30:57.664   656   677 I ActivityTaskManager: Displayed com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity for user 0: +1s338ms
+01-02 03:30:57.686   656   677 V WindowManager: Sent Transition (#23) createdAt=01-02 03:30:56.252 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10237 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qwerno.tele/.M
+01-02 03:30:57.686   656   677 V WindowManager:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#211)/@0x3ef2fa7 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 
+01-02 03:30:57.709  1158  1219 V WindowManagerShell:         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#211)/@0x93b0d2e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 720, 1600) epz=Point(
+01-02 03:30:57.722  1158  1219 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.Me
+01-02 03:30:57.722  1158  1219 V WindowManagerShell: start default transition animation, info = {id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActi
+01-02 03:31:08.818  3412  3412 I TeleShow: Android's answer: yes
+01-02 03:31:08.825   656   677 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#211)/@0x3ef2fa7 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point
+01-02 03:31:08.831   656  2291 V MediaProjectionManagerService: Start the token instance com.android.server.media.projection.MediaProjectionManagerService$MediaProjection@fd7a160
+01-02 03:31:08.832  3412  3412 I TeleShow: to a TV, the screen is ours to send
+01-02 03:31:08.839  1158  1219 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionActivity t8}#211)/@0x979ab sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Po
+01-02 03:31:08.840  1158  1219 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=24 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.
+01-02 03:31:08.844  1158  1219 V WindowManagerShell: start default transition animation, info = {id=24 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{64045008 u0 com.android.systemui/.mediaprojection.permission.MediaProjectionPermissionAc
+01-02 03:31:09.085   656  1233 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 720, 1600) position= Point(360, 800)
+01-02 03:31:09.085   656  1233 D MediaProjectionMetricsLogger: targetChangeType= changePosition
+01-02 03:31:09.101   656  1233 D MediaProjectionMetricsLogger: logChangedWindowingMode: windowingMode= fullscreen
+01-02 03:31:09.101   656  1233 D MediaProjectionMetricsLogger: targetChangeType= changeWindowingMode
+01-02 03:31:09.101   656  1233 D MediaProjectionMetricsLogger: logInProgress
+01-02 03:31:09.102   656  1233 D DisplayManagerService: Content Recording: notifying MediaProjection of successful VirtualDisplay creation.
+01-02 03:31:09.123  3412  5649 I TeleShow: Android shows 720 x 1600 of this phone
+01-02 03:31:09.376  1158  1158 D VRI[MediaProjectionPermissionActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-02 03:31:13.862   656   680 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 1600, 720) position= Point(800, 360)
+01-02 03:31:13.862   656   680 D MediaProjectionMetricsLogger: targetChangeType= changeBounds
+01-02 03:31:13.919  3412  5649 I TeleShow: Android shows 1600 x 720 of this phone
+01-02 03:31:14.016   656   678 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 1600, 720) position= Point(800, 360)
+01-02 03:31:14.016   656   678 D MediaProjectionMetricsLogger: targetChangeType= changePosition
+01-02 03:31:14.022  3412  5649 I TeleShow: Android shows 1600 x 720 of this phone
+01-02 03:31:18.963   656   678 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 1600, 720) position= Point(800, 360)
+01-02 03:31:18.963   656   678 D MediaProjectionMetricsLogger: targetChangeType= changePosition
+01-02 03:31:18.967  3412  5649 I TeleShow: Android shows 1600 x 720 of this phone
+01-02 03:31:19.286   656   680 D MediaProjectionMetricsLogger: logChangedCaptureBounds: captureBounds= Rect(0, 0 - 720, 1600) position= Point(360, 800)
+01-02 03:31:19.286   656   680 D MediaProjectionMetricsLogger: targetChangeType= changeBounds
+01-02 03:31:19.400  3412  5649 I TeleShow: Android shows 720 x 1600 of this phone
+01-02 03:31:25.986  3412  5649 D MediaProjection: Content Recording: stopping projection
+01-02 03:31:25.986   656   678 D MediaProjectionManagerService: Content Recording: Stopped MediaProjection due to foreground service change
+01-02 03:31:25.986   656   678 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 153614 countStarts= 1
+01-02 03:31:25.986   656   678 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+01-02 03:31:25.986   656   678 D MediaProjectionMetricsLogger: logStopped: wasCaptureInProgress=true stopReason=7
+01-02 03:31:25.987  3412  3420 V MediaProjection: Dispatch stop to 1 callbacks.
+01-02 03:31:25.987   656   678 D MediaProjectionManagerService: IAppContentProjectionCallback:null
+01-02 03:31:25.989   656   756 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10237, pid=3412)
