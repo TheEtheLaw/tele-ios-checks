@@ -1,0 +1,28 @@
+00:25:55 Android 15 (35) is up, Physical size: 720x1600
+00:25:57 installed: package:com.qwerno.tele  installer=com.android.vending
+00:25:58 Google Play: versionName=41.3.25-31[0][PR]640531013
+00:26:17 it shows:  text="Pick your TV"  text="Your phone becomes its remote."  text="No TVs yet. Is this phone on the TV's Wi-Fi? On the TV, Settings, then Phone shows its address."  text="Add a TV by its address"  text="No TV here? Try the demo"  content-desc="Show my screen"  content-desc="Power"  content-desc="Rewind"  content-desc="Play or pause"  content-desc="Forward"  content-desc="Where it is"  content-desc="Back"  content-desc="Home"  content-desc="Quick settings"  content-desc="Up"  content-desc="Left"  content-desc="OK"  content-desc="Right"  content-desc="Down"  content-desc="Type"  content-desc="Volume down"  content-desc="Mute"  content-desc="Volume up"  content-desc="Remote"  content-desc="Brow
+00:26:17 what was said:
+00:26:10.730  1675  3755 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : warmUpIntegrityToken(815409574534)
+00:26:10.730  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : Initiate binding to the service.
+00:26:10.838  1675  1675 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.expressintegrityservice.ExpressIntegrityService})
+00:26:10.839  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : linkToDeath
+00:26:11.688  1675  2130 I PlayCore: UID: [10142]  PID: [1675] OnWarmUpIntegrityTokenCallback : onWarmUpExpressIntegrityToken
+00:26:11.689  1675  1806 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : requestExpressIntegrityToken(-1327282596942243304)
+00:26:11.712  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : Unbind from service.
+00:26:11.732  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : Initiate binding to the service.
+00:26:11.769  1675  1675 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.expressintegrityservice.ExpressIntegrityService})
+00:26:11.783  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : linkToDeath
+00:26:11.813  1675  1806 I PlayCore: UID: [10142]  PID: [1675] OnRequestIntegrityTokenCallback : onRequestExpressIntegrityToken
+00:26:11.819  1675  4227 I PlayCore: UID: [10142]  PID: [1675] StandardIntegrity : Unbind from service.
+00:26:32 opened again:
+00:26:21.771  3491  3599 I PlayCore: UID: [10210]  PID: [3491] AppUpdateService : Initiate binding to the service.
+00:26:21.806  3491  3491 I PlayCore: UID: [10210]  PID: [3491] AppUpdateService : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.installservice.DevTriggeredUpdateService})
+00:26:21.806  3491  3599 I PlayCore: UID: [10210]  PID: [3491] AppUpdateService : linkToDeath
+00:26:21.820  3491  3499 I PlayCore: UID: [10210]  PID: [3491] OnRequestInstallCallback : onRequestInfo
+00:26:21.820  3491  3599 I PlayCore: UID: [10210]  PID: [3491] AppUpdateService : Unbind from service.
+00:26:21.821  3491  3491 I TeleUpdate: no answer from Google Play (-6)
+00:26:35 it shows:  text="Pick your TV"  text="Your phone becomes its remote."  text="No TVs yet. Is this phone on the TV's Wi-Fi? On the TV, Settings, then Phone shows its address."  text="Add a TV by its address"  text="No TV here? Try the demo"  content-desc="Show my screen"  content-desc="Power"  content-desc="Rewind"  content-desc="Play or pause"  content-desc="Forward"  content-desc="Where it is"  content-desc="Back"  content-desc="Home"  content-desc="Quick settings"  content-desc="Up"  content-desc="Left"  content-desc="OK"  content-desc="Right"  content-desc="Down"  content-desc="Type"  content-desc="Volume down"  content-desc="Mute"  content-desc="Volume up"  content-desc="Remote"  content-desc="Brow
+00:26:35 in front: ResumedActivity=ActivityRecord{feccc32 u0 com.qwerno.tele/.MainActivity t8}
+00:26:50 its page: ResumedActivity=ActivityRecord{723049f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity;  content-desc="Options"  text="Sign in to find the latest Android apps, games, movies, music, &amp; more"  text="Sign in" 
+00:26:54 crashes: 0
