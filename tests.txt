@@ -1,0 +1,51 @@
+10:16:23 iPhone 16 Pro Max is up, with iOS 27.2
+Test Case '-[HomeRemoteTests.KeptTests testAnswers]' passed (0.004 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testHasRemote]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testKept]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testPlaces]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testWords]' passed (0.036 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.047 (0.050) seconds
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testApps]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testFinds]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.NowTests testOthers]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testShelf]' passed (0.015 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.022 (0.024) seconds
+Test Case '-[HomeRemoteTests.ScreenTests testNotTheOtherSides]' passed (0.010 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testOrder]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testSizes]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testSlow]' passed (0.052 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testWire]' passed (0.001 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.066 (0.068) seconds
+Test Case '-[HomeRemoteTests.ShowTests testNot]' passed (6.044 seconds).
+Test Case '-[HomeRemoteTests.ShowTests testScreenOnATv]' passed (30.061 seconds).
+Test Case '-[HomeRemoteTests.ShowTests testSmallerTv]' passed (6.000 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 42.105 (42.108) seconds
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' passed (0.125 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testEncrypted]' passed (8.638 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testLookingThingsUp]' passed (5.066 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' passed (4.011 seconds).
+Tests/TalkTests.swift:36: error: -[HomeRemoteTests.TalkTests testRemote] : failed - the typing: ["keys": <__NSArrayI 0x10a411770>(
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' failed (12.762 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' passed (0.628 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTwoPhones]' passed (1.195 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTypeLink]' passed (3.685 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' passed (4.349 seconds).
+	 Executed 10 tests, with 1 failure (0 unexpected) in 40.464 (40.474) seconds
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCurve]' passed (0.058 seconds).
+Test Case '-[HomeRemoteTests.WireTests testHashes]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessages]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' passed (0.181 seconds).
+Test Case '-[HomeRemoteTests.WireTests testReplies]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testRequest]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.WireTests testSealed]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testStraight]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testTyping]' passed (0.002 seconds).
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.256 (0.265) seconds
+	 Executed 41 tests, with 1 failure (0 unexpected) in 82.959 (82.993) seconds
+	 Executed 41 tests, with 1 failure (0 unexpected) in 82.959 (82.997) seconds

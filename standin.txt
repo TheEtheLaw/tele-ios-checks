@@ -1,0 +1,31 @@
+Living Room (5cfbb821b69fa4a4bdb91a4dacc1b31c): link on 18791, remote on 6467 and 6466, control on 18799
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: A phone says: screen: 1918 x 886, HEVC, held 6, 93 pictures, 5 left out, 1617 packets of sound at 44100 Hz
+Living Room: phone link: A phone says: screen: 886 x 1918, H.264, held 3, 92 pictures, 0 left out, 462 packets of sound at 44100 Hz
+Living Room: phone link: A phone says: screen: over (onTv): 886 x 1918, H.264, held 3, 120 pictures, 0 left out, 597 packets of sound at 44100 Hz
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: forgot A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: A phone says: remote: a check
+Living Room: forgot A phone
+Living Room: pairing A phone: code on screen
+Living Room: pairing A phone: out of tries
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: pairing A phone: code on screen
+Living Room: paired A phone
+Living Room: phone link: IllegalStateException
+Living Room: forgot A phone

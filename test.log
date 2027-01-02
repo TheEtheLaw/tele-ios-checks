@@ -1,0 +1,217 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project HomeRemote.xcodeproj -scheme HomeRemote -derivedDataPath build -destination id=47997F18-FEA1-47D0-AAF8-C70BDA9605B0 -resultBundlePath out/tests.xcresult "-only-testing:HomeRemoteTests"
+
+Writing result bundle at path:
+	/Users/runner/work/tele-ios-checks/tele-ios-checks/out/tests.xcresult
+
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2027-01-02 10:16:55.582303+0000 HomeRemote[9623:32864] fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-02 10:16:56.169565+0000 HomeRemote[9623:32864] fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-02 10:16:56.188028+0000 HomeRemote[9623:32864] [error] building pipeline primitive_color-fma10ca4feba4 took 0.606058 seconds
+Test Suite 'All tests' started at 2027-01-02 10:16:57.673.
+Test Suite 'HomeRemoteTests.xctest' started at 2027-01-02 10:16:57.677.
+Test Suite 'KeptTests' started at 2027-01-02 10:16:57.677.
+Test Case '-[HomeRemoteTests.KeptTests testAnswers]' started.
+Test Case '-[HomeRemoteTests.KeptTests testAnswers]' passed (0.004 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' started.
+Test Case '-[HomeRemoteTests.KeptTests testDemo]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testHasRemote]' started.
+Test Case '-[HomeRemoteTests.KeptTests testHasRemote]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testKept]' started.
+Test Case '-[HomeRemoteTests.KeptTests testKept]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testPlaces]' started.
+Test Case '-[HomeRemoteTests.KeptTests testPlaces]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.KeptTests testWords]' started.
+Test Case '-[HomeRemoteTests.KeptTests testWords]' passed (0.036 seconds).
+Test Suite 'KeptTests' passed at 2027-01-02 10:16:57.728.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.047 (0.050) seconds
+Test Suite 'NowTests' started at 2027-01-02 10:16:57.729.
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' started.
+Test Case '-[HomeRemoteTests.NowTests testAFilm]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testApps]' started.
+Test Case '-[HomeRemoteTests.NowTests testApps]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testFinds]' started.
+Test Case '-[HomeRemoteTests.NowTests testFinds]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.NowTests testOthers]' started.
+Test Case '-[HomeRemoteTests.NowTests testOthers]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.NowTests testShelf]' started.
+Test Case '-[HomeRemoteTests.NowTests testShelf]' passed (0.015 seconds).
+Test Suite 'NowTests' passed at 2027-01-02 10:16:57.753.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.022 (0.024) seconds
+Test Suite 'ScreenTests' started at 2027-01-02 10:16:57.753.
+Test Case '-[HomeRemoteTests.ScreenTests testNotTheOtherSides]' started.
+Test Case '-[HomeRemoteTests.ScreenTests testNotTheOtherSides]' passed (0.010 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testOrder]' started.
+Test Case '-[HomeRemoteTests.ScreenTests testOrder]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testSizes]' started.
+Test Case '-[HomeRemoteTests.ScreenTests testSizes]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testSlow]' started.
+Test Case '-[HomeRemoteTests.ScreenTests testSlow]' passed (0.052 seconds).
+Test Case '-[HomeRemoteTests.ScreenTests testWire]' started.
+Test Case '-[HomeRemoteTests.ScreenTests testWire]' passed (0.001 seconds).
+Test Suite 'ScreenTests' passed at 2027-01-02 10:16:57.821.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.066 (0.068) seconds
+Test Suite 'ShowTests' started at 2027-01-02 10:16:57.821.
+Test Case '-[HomeRemoteTests.ShowTests testNot]' started.
+2027-01-02 10:16:58.258945+0000 HomeRemote[9623:33314] [show] over (cant("Living Room doesn’t know this iPhone anymore. Pair it again.")): no encoder yet, held ?, 0 pictures, 0 left out, 0 packets of sound at 0 Hz
+2027-01-02 10:16:58.278217+0000 HomeRemote[9623:33317] [connection] nw_socket_handle_socket_event [C9:1] Socket SO_ERROR [61: Connection refused]
+2027-01-02 10:16:58.278548+0000 HomeRemote[9623:33317] [connection] nw_endpoint_flow_failed_with_error [C9 127.0.0.1:18790 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2027-01-02 10:17:03.294772+0000 HomeRemote[9623:33315] [show] over (cant("Couldn’t reach Living Room. Is it on, and is this iPhone on the same Wi-Fi?")): no encoder yet, held ?, 0 pictures, 0 left out, 0 packets of sound at 0 Hz
+2027-01-02 10:17:03.802301+0000 HomeRemote[9623:33313] [show] over (cant("Tele on Living Room is too old for this. It updates by itself within a day.")): no encoder yet, held ?, 0 pictures, 0 left out, 0 packets of sound at 0 Hz
+Test Case '-[HomeRemoteTests.ShowTests testNot]' passed (6.044 seconds).
+Test Case '-[HomeRemoteTests.ShowTests testScreenOnATv]' started.
+2027-01-02 10:17:06.325463+0000 HomeRemote[9623:33314] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:06.325570+0000 HomeRemote[9623:33314] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+unrecognised property key2027-01-02 10:17:06.330861+0000 HomeRemote[9623:33314] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+unrecognised property key2027-01-02 10:17:10.272541+0000 HomeRemote[9623:33315] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:10.272670+0000 HomeRemote[9623:33315] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+unrecognised property key2027-01-02 10:17:10.273297+0000 HomeRemote[9623:33315] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+unrecognised property key2027-01-02 10:17:10.860130+0000 HomeRemote[9623:33314] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2027-01-02 10:17:14.072514+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2027-01-02 10:17:15.875998+0000 HomeRemote[9623:33316] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2027-01-02 10:17:16.710669+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2027-01-02 10:17:19.461605+0000 HomeRemote[9623:33316] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:19.461820+0000 HomeRemote[9623:33316] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+unrecognised property key2027-01-02 10:17:19.462237+0000 HomeRemote[9623:33316] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+unrecognised property key2027-01-02 10:17:21.737798+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2027-01-02 10:17:24.790325+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+show: ["packets": 2298, "end": , "sizes": 886x1918 HEVC, 1918x886 HEVC, 886x1918 HEVC, "kind": iphone, "pictures": 139, "turn": 1, "wholes": 5, "here": 2, "sound": 1 44100 480]
+show: phone link: A phone says: screen: 1918 x 886, HEVC, held 6, 93 pictures, 5 left out, 1617 packets of sound at 44100 Hz
+2027-01-02 10:17:25.599600+0000 HomeRemote[9623:34035] [show] over (here): 886 x 1918, HEVC, held 3, 139 pictures, 5 left out, 2541 packets of sound at 44100 Hz
+2027-01-02 10:17:26.384535+0000 HomeRemote[9623:33316] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:26.384648+0000 HomeRemote[9623:33316] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+2027-01-02 10:17:26.388358+0000 HomeRemote[9623:33316] [] (Fig) signalled err=-12900 at <>:2705
+2027-01-02 10:17:27.634934+0000 HomeRemote[9623:33314] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:27.635092+0000 HomeRemote[9623:33314] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+2027-01-02 10:17:27.635287+0000 HomeRemote[9623:33314] [] (Fig) signalled err=-12900 at <>:2705
+2027-01-02 10:17:29.905479+0000 HomeRemote[9623:34035] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:29.905693+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+2027-01-02 10:17:29.906116+0000 HomeRemote[9623:34035] [] (Fig) signalled err=-12900 at <>:2705
+show: ["turn": 2, "sound": 1 44100 480, "packets": 597, "pictures": 120, "here": 0, "end": , "wholes": 4, "sizes": 886x1918 H.264, 1918x886 H.264, 886x1918 H.264, "kind": iphone]
+show: phone link: A phone says: screen: 886 x 1918, H.264, held 3, 92 pictures, 0 left out, 462 packets of sound at 44100 Hz
+2027-01-02 10:17:33.485049+0000 HomeRemote[9623:34035] [show] over (onTv): 886 x 1918, H.264, held 3, 120 pictures, 0 left out, 597 packets of sound at 44100 Hz
+Test Case '-[HomeRemoteTests.ShowTests testScreenOnATv]' passed (30.061 seconds).
+Test Case '-[HomeRemoteTests.ShowTests testSmallerTv]' started.
+2027-01-02 10:17:34.576436+0000 HomeRemote[9623:34035] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:34.576574+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+unrecognised property key2027-01-02 10:17:34.577577+0000 HomeRemote[9623:34035] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+unrecognised property key2027-01-02 10:17:36.351475+0000 HomeRemote[9623:33313] [VTCompression] <<<< VTVideoEncoderSelection >>>> signalled err=-12908 at <>:3356
+2027-01-02 10:17:36.351758+0000 HomeRemote[9623:33313] [VTCompression] <<<< VT-CS >>>> signalled err=-12908 at <>:2904
+unrecognised property key2027-01-02 10:17:36.352404+0000 HomeRemote[9623:33313] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+unrecognised property key2027-01-02 10:17:39.897235+0000 HomeRemote[9623:33314] [show] over (here): 1918 x 886, HEVC, held 8, 46 pictures, 0 left out, 0 packets of sound at 0 Hz
+Test Case '-[HomeRemoteTests.ShowTests testSmallerTv]' passed (6.000 seconds).
+Test Suite 'ShowTests' passed at 2027-01-02 10:17:39.929.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 42.105 (42.108) seconds
+Test Suite 'TalkTests' started at 2027-01-02 10:17:39.930.
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' started.
+Test Case '-[HomeRemoteTests.TalkTests testCertificate]' passed (0.125 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testEncrypted]' started.
+Test Case '-[HomeRemoteTests.TalkTests testEncrypted]' passed (8.638 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testLookingThingsUp]' started.
+Test Case '-[HomeRemoteTests.TalkTests testLookingThingsUp]' passed (5.066 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' started.
+2027-01-02 10:17:53.763746+0000 HomeRemote[9623:33319] [connection] nw_socket_handle_socket_event [C151:1] Socket SO_ERROR [61: Connection refused]
+2027-01-02 10:17:53.765398+0000 HomeRemote[9623:33319] [connection] nw_endpoint_flow_failed_with_error [C151 127.0.0.1:18790 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+Test Case '-[HomeRemoteTests.TalkTests testNobodyThere]' passed (0.005 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' started.
+Test Case '-[HomeRemoteTests.TalkTests testPairingAndSending]' passed (4.011 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' started.
+Thread Performance Checker: Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+PID: 9623, TID: 33313
+Backtrace
+=================================================================
+0   HomeRemote.debug.dylib              0x00000001059f0830 $s10HomeRemote10AtvSessionC5await33_683FA188A74C9A8F34B127E83C5293A6LLyySd_SbyXEtF + 456
+1   HomeRemote.debug.dylib              0x00000001059eff04 $s10HomeRemote10AtvSessionC6change33_683FA188A74C9A8F34B127E83C5293A6LLyyAA8TypeDiffVF + 3252
+2   HomeRemote.debug.dylib              0x00000001059ef128 $s10HomeRemote10AtvSessionC4typeyySSFyyYbcfU_ + 260
+3   HomeRemote.debug.dylib              0x00000001059b0894 $sIegh_IeyBh_TR + 48
+4   libdispatch.dylib                   0x00000001e67256a0 _dispatch_call_block_and_release + 24
+5   libdispatch.dylib                   0x00000001e673ffb8 _dispatch_client_callout + 12
+6   libdispatch.dylib                   0x00000001e672e600 _dispatch_lane_serial_drain + 984
+7   libdispatch.dylib                   0x00000001e672f0c8 _dispatch_lane_invoke + 396
+8   libdispatch.dylib                   0x00000001e6739fd4 _dispatch_root_queue_drain_deferred_wlh + 288
+9   libdispatch.dylib                   0x00000001e673971c _dispatch_workloop_worker_thread + 692
+10  libsystem_pthread.dylib             0x0000000104532c7c _pthread_wqthread + 288
+11  libsystem_pthread.dylib             0x0000000104531a7c start_wqthread + 8
+<unknown>:0: warning: -[HomeRemoteTests.TalkTests testRemote] : Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+/Users/runner/work/tele-ios-checks/tele-ios-checks/Tests/TalkTests.swift:36: error: -[HomeRemoteTests.TalkTests testRemote] : failed - the typing: ["keys": <__NSArrayI 0x10a411770>(
+67,
+67,
+67
+)
+, "remoteNames": <__NSSingleObjectArrayI 0x1072be6f0>(
+CN=atvremote/0123456789abcdef
+)
+, "boxPuts": 0, "code": , "box": <null>, "client": Tele on iPhone, "field": Blueسلام, "on": 1, "film": 1, "at": 4620197, "phones": 6, "volume": 35, "shelves": 0, "remote": 0, "boxAt": 8, "remoteCode": , "log": <__NSArray0 0x2222a37a0>(
+
+)
+, "typing": 0, "muted": 0, "name": Living Room, "boxWent": <__NSArray0 0x2222a37a0>(
+
+)
+, "id": 5cfbb821b69fa4a4bdb91a4dacc1b31c, "remotes": 1, "arts": 0, "opened": <__NSArray0 0x2222a37a0>(
+
+)
+, "paused": 0, "screen": {
+    end = bye;
+    here = 0;
+    kind = iphone;
+    packets = 0;
+    pictures = 46;
+    sizes = "498x1080 HEVC, 1918x886 HEVC";
+    turn = 3;
+    wholes = 3;
+}, "port": 18791]
+Test Case '-[HomeRemoteTests.TalkTests testRemote]' failed (12.762 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' started.
+Test Case '-[HomeRemoteTests.TalkTests testTooManyTries]' passed (0.628 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTwoPhones]' started.
+Test Case '-[HomeRemoteTests.TalkTests testTwoPhones]' passed (1.195 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testTypeLink]' started.
+Test Case '-[HomeRemoteTests.TalkTests testTypeLink]' passed (3.685 seconds).
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' started.
+Test Case '-[HomeRemoteTests.TalkTests testWhatsOn]' passed (4.349 seconds).
+Test Suite 'TalkTests' failed at 2027-01-02 10:18:20.403.
+	 Executed 10 tests, with 1 failure (0 unexpected) in 40.464 (40.474) seconds
+Test Suite 'WireTests' started at 2027-01-02 10:18:20.404.
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' started.
+Test Case '-[HomeRemoteTests.WireTests testAddresses]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' started.
+Test Case '-[HomeRemoteTests.WireTests testCodeAndSignature]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testCurve]' started.
+Test Case '-[HomeRemoteTests.WireTests testCurve]' passed (0.058 seconds).
+Test Case '-[HomeRemoteTests.WireTests testHashes]' started.
+Test Case '-[HomeRemoteTests.WireTests testHashes]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessages]' started.
+Test Case '-[HomeRemoteTests.WireTests testMessages]' passed (0.001 seconds).
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' started.
+Test Case '-[HomeRemoteTests.WireTests testMessagesInPieces]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' started.
+Test Case '-[HomeRemoteTests.WireTests testPairingBothWays]' passed (0.181 seconds).
+Test Case '-[HomeRemoteTests.WireTests testReplies]' started.
+Test Case '-[HomeRemoteTests.WireTests testReplies]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testRequest]' started.
+Test Case '-[HomeRemoteTests.WireTests testRequest]' passed (0.003 seconds).
+Test Case '-[HomeRemoteTests.WireTests testSealed]' started.
+Test Case '-[HomeRemoteTests.WireTests testSealed]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testStraight]' started.
+Test Case '-[HomeRemoteTests.WireTests testStraight]' passed (0.002 seconds).
+Test Case '-[HomeRemoteTests.WireTests testTyping]' started.
+Test Case '-[HomeRemoteTests.WireTests testTyping]' passed (0.002 seconds).
+Test Suite 'WireTests' passed at 2027-01-02 10:18:20.669.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.256 (0.265) seconds
+Test Suite 'HomeRemoteTests.xctest' failed at 2027-01-02 10:18:20.670.
+	 Executed 41 tests, with 1 failure (0 unexpected) in 82.959 (82.993) seconds
+Test Suite 'All tests' failed at 2027-01-02 10:18:20.670.
+	 Executed 41 tests, with 1 failure (0 unexpected) in 82.959 (82.997) seconds
+2027-01-02 10:19:14.253 xcodebuild[8469:29858] [MT] IDETestOperationsObserverDebug: 160.397 elapsed -- Testing started completed.
+2027-01-02 10:19:14.254 xcodebuild[8469:29858] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:19:14.254 xcodebuild[8469:29858] [MT] IDETestOperationsObserverDebug: 160.397 sec, +160.397 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/tele-ios-checks/tele-ios-checks/out/tests.xcresult
+
+Failing tests:
+	TalkTests.testRemote()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,27 @@
+failed - the typing: ["keys": <__NSArrayI 0x10a411770>(
+67,
+67,
+67
+)
+, "remoteNames": <__NSSingleObjectArrayI 0x1072be6f0>(
+CN=atvremote/0123456789abcdef
+)
+, "boxPuts": 0, "code": , "box": <null>, "client": Tele on iPhone, "field": Blueسلام, "on": 1, "film": 1, "at": 4620197, "phones": 6, "volume": 35, "shelves": 0, "remote": 0, "boxAt": 8, "remoteCode": , "log": <__NSArray0 0x2222a37a0>(
+
+)
+, "typing": 0, "muted": 0, "name": Living Room, "boxWent": <__NSArray0 0x2222a37a0>(
+
+)
+, "id": 5cfbb821b69fa4a4bdb91a4dacc1b31c, "remotes": 1, "arts": 0, "opened": <__NSArray0 0x2222a37a0>(
+
+)
+, "paused": 0, "screen": {
+    end = bye;
+    here = 0;
+    kind = iphone;
+    packets = 0;
+    pictures = 46;
+    sizes = "498x1080 HEVC, 1918x886 HEVC";
+    turn = 3;
+    wholes = 3;
+}, "port": 18791]
